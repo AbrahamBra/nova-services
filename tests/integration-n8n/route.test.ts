@@ -325,6 +325,22 @@ describe("correspondance des catégories", () => {
     expect(choisirCategorie([COMMERCIAL, A_TRIER], "Commercial")).toEqual(COMMERCIAL);
   });
 
+  it("catégories livrées avec l'application : correspondance, puis « Autre » en dernier repli", () => {
+    const info: Categorie = { id: "44444444-4444-4444-8444-444444444444", nom: "Demande d'information" };
+    const technique: Categorie = { id: "55555555-5555-4555-8555-555555555555", nom: "Problème technique" };
+    const admin: Categorie = { id: "66666666-6666-4666-8666-666666666666", nom: "Question administrative" };
+    const autre: Categorie = { id: "77777777-7777-4777-8777-777777777777", nom: "Autre" };
+    const livrees = [info, technique, admin, autre];
+    expect(choisirCategorie(livrees, "Commercial")).toEqual(info);
+    expect(choisirCategorie(livrees, "Support")).toEqual(technique);
+    expect(choisirCategorie(livrees, "Administratif")).toEqual(admin);
+    expect(choisirCategorie(livrees, "À trier")).toEqual(autre);
+    // Catégorie de la correspondance désactivée : « Autre ».
+    expect(choisirCategorie([info, autre], "Support")).toEqual(autre);
+    // Une catégorie du même nom passe avant la correspondance.
+    expect(choisirCategorie([...livrees, SUPPORT], "Support")).toEqual(SUPPORT);
+  });
+
   it("catégorie inconnue sans « À trier » → 400 CATEGORIE_INVALIDE, rien n'est enregistré", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const { deps, appels } = simuler({ categories: [COMMERCIAL] });

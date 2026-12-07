@@ -27,3 +27,19 @@ Chaque cas est visible dans l'onglet *Executions* de N8N, et son numéro est not
 ## Point d'attention relevé
 
 À la création du nœud de notification, N8N a proposé d'office le seul identifiant « Header Auth » existant, c'est-à-dire la clé Claude. Le workflow aurait alors envoyé la clé Claude à Resend. L'erreur a été vue avant toute exécution, puis un identifiant séparé a été créé pour Resend. À vérifier à chaque nouvel identifiant : chaque nœud doit utiliser **sa** clé.
+
+## Essai du lien avec l'application (07/12/2026)
+
+Copie du workflow publiée dans N8N 2.47.3, application lancée en local sur la base de développement, route `POST /api/integrations/demandes`. Trois envois, données fictives.
+
+| Exécution N8N | Envoi | Catégorie proposée | Réponse de l'application | Résultat |
+|---|---|---|---|---|
+| n° 156 | Demande complète, accord donné | Support | 201, référence `NOVA-2026-69569` | Conforme : demande créée, catégorie « Problème technique » dans l'application |
+| n° 157 | La même, même clé d'envoi | Support | 200, `deja_recue`, même référence | Conforme : aucun doublon |
+| n° 158 | Demande sans accord du client | Commercial | 400 `DONNEES_INVALIDES` | Conforme : rien n'est enregistré dans l'application |
+
+Traces du serveur de l'application : « demande créée : origine=workflow execution=156 », puis « demande déjà reçue : origine=workflow execution=157 ».
+
+Défaut trouvé avant l'essai : les catégories du workflow n'ont pas les mêmes noms que celles de l'application. Sans correspondance, chaque demande aurait été refusée. Corrigé dans la route, avec un test.
+
+Non essayé : l'application en ligne, le refus après 5 envois en 10 minutes (prouvé seulement par des tests simulés), l'application injoignable.

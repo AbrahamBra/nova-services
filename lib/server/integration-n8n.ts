@@ -209,17 +209,40 @@ export function verifierDemandeN8n(corps: unknown): VerificationDemandeN8n {
 
 // --- Catégories -------------------------------------------------------------------
 
+/** Dernier repli : catégorie livrée avec l'application (migration 0002). */
+export const NOM_REPLI = "Autre";
+
 /**
- * Catégorie active de l'application pour la catégorie reçue : celle du même
- * nom (sans tenir compte de la casse ni des accents), sinon « À trier »,
- * sinon null.
+ * Correspondance, version 1, entre les catégories du workflow N8N et les
+ * catégories livrées avec l'application (migration 0002). Écrite dans le
+ * code : le contrat prévoit une table modifiable par un administrateur.
+ * Si un administrateur renomme ou désactive une de ces catégories, la
+ * demande va dans « À trier », puis dans « Autre ».
+ */
+const CORRESPONDANCE_CATEGORIES: Record<string, string> = {
+  [normaliserNom("Commercial")]: "Demande d'information",
+  [normaliserNom("Support")]: "Problème technique",
+  [normaliserNom("Administratif")]: "Question administrative",
+  [normaliserNom("À trier")]: "Autre",
+};
+
+/**
+ * Catégorie active de l'application pour la catégorie reçue, dans cet ordre :
+ * celle du même nom (sans tenir compte de la casse ni des accents), celle de
+ * la correspondance ci-dessus, « À trier », « Autre », sinon null.
  */
 export function choisirCategorie(actives: readonly Categorie[], recue: string): Categorie | null {
-  const parNom = (nom: string) => {
+  const parNom = (nom: string | undefined) => {
+    if (nom === undefined) return null;
     const cherche = normaliserNom(nom);
     return actives.find((categorie) => normaliserNom(categorie.nom) === cherche) ?? null;
   };
-  return parNom(recue) ?? parNom(NOM_A_TRIER);
+  return (
+    parNom(recue) ??
+    parNom(CORRESPONDANCE_CATEGORIES[normaliserNom(recue)]) ??
+    parNom(NOM_A_TRIER) ??
+    parNom(NOM_REPLI)
+  );
 }
 
 // --- Traitement d'une requête -----------------------------------------------------

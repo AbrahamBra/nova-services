@@ -118,6 +118,40 @@ Exemple d'appel unitaire :
 curl -X POST http://localhost:5678/webhook/nova-demande -H "content-type: application/json" -d '{"nom":"Claire Martin","email":"claire.martin@example.com","message":"Je souhaite connaître vos tarifs."}'
 ```
 
+## Lien avec l'application (essayé le 07/12/2026)
+
+Depuis le 07/12/2026, le fichier du workflow contient deux nœuds de plus, placés après « Prévenir le service » :
+
+| Nœud | Ce qu'il fait |
+|---|---|
+| **Préparer l'envoi à l'application** (Code) | Construit l'envoi : nom, email, message, catégorie, numéro d'exécution, accord du client, et une clé d'envoi unique par demande |
+| **Enregistrer dans l'application** (HTTP Request) | `POST /api/integrations/demandes` sur l'application, avec un secret partagé. L'application enregistre la demande par la même fonction que son formulaire public |
+
+La réponse du webhook contient alors un bloc `application` : `enregistree`, `statut_http`, `reference`, `deja_recue`, `code`.
+
+**Ce qui a été essayé**, sur l'application lancée en local (base de développement) et une copie du workflow publiée dans N8N :
+
+| Envoi | Réponse de l'application | Constat |
+|---|---|---|
+| Demande complète, avec `consentement: true` | 201, référence `NOVA-2026-69569` | La demande est visible dans l'espace équipe, statut Nouvelle, catégorie « Problème technique » ([capture](captures/4-demande-dans-l-application.png)) |
+| La même demande, même `cle_envoi` | 200, `deja_recue`, même référence | Aucun doublon |
+| Demande sans `consentement` | 400 `DONNEES_INVALIDES` | Rien n'est enregistré dans l'application ; la feuille et l'email du service sont quand même faits |
+
+**À régler pour l'utiliser** :
+
+- nœud « Réglages » : `url_application`, l'adresse de l'application (en local depuis Docker : `http://host.docker.internal:3000/api/integrations/demandes`) ;
+- nœud « Enregistrer dans l'application » : un identifiant *Header Auth*, nom `Authorization`, valeur `Bearer` suivi du secret `INTEGRATION_N8N_SECRET` de l'application ;
+- l'expéditeur doit envoyer `consentement: true` quand le client a donné son accord, et peut envoyer sa propre `cle_envoi` (un UUID).
+
+**Limites** :
+
+- essayé en local seulement : en production, la variable `INTEGRATION_N8N_SECRET` n'est pas créée, donc la route refuse tout appel ;
+- N8N tourne sur un PC : il ne peut appeler l'application en ligne que si ce PC est allumé ;
+- les catégories du workflow sont traduites par l'application : Commercial → « Demande d'information », Support → « Problème technique », Administratif → « Question administrative », À trier → « Autre » ;
+- au plus 5 demandes en 10 minutes pour tout le workflow ; au-delà, l'application répond 429 et la demande n'existe que dans la feuille ;
+- si l'application ne répond pas, le workflow continue et le signale dans sa réponse (`APPLICATION_INJOIGNABLE`) : rien ne rejoue l'envoi plus tard ;
+- dans l'application, la demande porte le canal « Formulaire » : rien ne dit qu'elle vient de N8N.
+
 ## Pourquoi Resend plutôt que Gmail
 
 Le connecteur Gmail de N8N demande l'accès complet à la boîte mail (lire, envoyer, supprimer). Pour une simple notification, c'est trop. Une clé Resend « Sending access » ne permet que d'envoyer des emails. Sans domaine vérifié, Resend n'envoie qu'à l'adresse du compte : en test, toutes les notifications arrivent donc à cette adresse, avec le service dans l'objet. En production, on vérifie le domaine de Nova Services et on met les vraies adresses des services dans le nœud 2.
