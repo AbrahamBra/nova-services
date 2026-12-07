@@ -16,7 +16,7 @@ Demande utilisateur → Agent IA N8N → Base de connaissances → Réponse ou o
 | [`cadrage.md`](cadrage.md) | Rôle, objectif, classement des demandes, données et outils autorisés, validation, formats de réponse, choix de conception |
 | [`instructions-systeme.md`](instructions-systeme.md) | Les instructions système complètes de l'agent (règles et garde-fous) |
 | [`base-connaissances/`](base-connaissances/) | Les 6 ressources de Nova Services (fictives, écrites pour l'exercice) |
-| [`plan-de-tests.md`](plan-de-tests.md) | 12 scénarios avec résultat attendu et obtenu, anomalies corrigées, coût, transcription |
+| [`plan-de-tests.md`](plan-de-tests.md) | 13 scénarios avec résultat attendu et obtenu, anomalies corrigées, coût, transcription |
 | `workflow-agent-nova.json` | Le workflow de l'agent, à importer dans N8N (généré) |
 | `workflow-alertes-erreurs.json` | Le workflow d'alerte en cas d'erreur (généré) |
 | `generer-workflow-agent.mjs` | Construit les deux workflows à partir des instructions et de la base |
@@ -37,7 +37,7 @@ Demande utilisateur → Agent IA N8N → Base de connaissances → Réponse ou o
 | **Fiche de suivi (IA)** + **Format de la fiche** | Après chaque réponse, un appel court classe l'échange dans un format fixe : type de réponse, catégorie, priorité, information manquante, base trouvée, raison |
 | **Journal agent (Sheets)** | Inscrit la fiche dans l'onglet « Journal agent » de la feuille Google |
 | **Router selon la fiche** (Switch) + 3 alertes Telegram | Aiguille chaque échange : 🚨 priorité élevée → alerte urgente, 📚 absence → question sans réponse, 🛡️ hors périmètre ou manipulation → surveillance. Le reste n'alerte personne |
-| *Workflow* **Alertes d'erreur** | Toute exécution en erreur, de l'agent ou du workflow des demandes, envoie une alerte Telegram avec le nœud fautif et le numéro d'exécution |
+| *Workflow* **Alertes d'erreur** | Toute exécution en erreur de l'agent envoie une alerte Telegram avec le nœud fautif et le numéro d'exécution. Le branchement se fait à la main dans les réglages de N8N : il est testé pour l'agent (test n° 12), pas pour le workflow des demandes |
 
 Le rôle, les règles et les choix de conception sont détaillés dans [`cadrage.md`](cadrage.md).
 

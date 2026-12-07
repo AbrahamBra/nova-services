@@ -106,10 +106,10 @@ Ces points sont des critères de recette atteints, pas des objectifs à venir.
 
 | Critère | Résultat au 07/12/2026 |
 |---|---|
-| Accès interdits qui réussissent (SM-4) | 0. Aucun test d'accès interdit n'a échoué. 8 exécutions des tests sur `main` ont été rouges entre le 03/11 et le 10/11, à cause de tests instables, corrigés le 10/11 |
+| Accès interdits qui réussissent (SM-4) | 0 accès accordé à tort dans les tests. 8 exécutions sur `main` ont été rouges entre le 03/11 et le 10/11 : 2 pour le réglage de la recherche de secrets, 1 pour les migrations, 5 pour des tests instables, corrigés le 10/11. Deux tests de refus d'accès ont échoué par délai dépassé, pas parce qu'un accès a été accordé ([plan de tests](qualite/plan-de-tests.md#les-8-exécutions-rouges-sur-main)) |
 | Retour arrière joué pour de vrai (SM-5) | ✅ Le 06/11, en production |
 | Restauration jouée pour de vrai (SM-5) | ✅ Le 10/11 dans une base de test : 6 demandes sur 6. ❌ Pas encore dans un nouveau projet de production |
-| Sauvegardes quotidiennes | 25 exécutions sans échec ; 25 jours couverts sur 26 ; écart maximal de près de 32 heures |
+| Sauvegardes quotidiennes | 32 exécutions planifiées sans échec du 05/11 au 07/12 ; 32 jours couverts sur 33 ; écart maximal de 31 h 30 |
 | Scénarios de test de l'agent | 13 sur 13, écrits par le porteur du projet |
 | Réponses inventées sur les 3 scénarios « réponse absente », « hors périmètre », « manipulation » | 0 |
 | Transmission d'une demande sans validation humaine | 0 : validation Telegram obligatoire. Le journal et les alertes internes partent sans validation |
@@ -151,7 +151,7 @@ Le pilote n'a pas eu lieu : aucun de ces résultats n'est mesuré. Les trois pre
 |---|---|---|
 | Cadrage | 03/11/2026 | PRD, UX, architecture, epics et stories |
 | **v1.0.0** | 06/11/2026 | Première mise en ligne : dépôt, liste, détail, traitement des demandes |
-| **v1.0.1** | 06/11/2026 | Tableau de bord ; essai réel de retour arrière |
+| **v1.0.1** | 06/11/2026 | Changement de numéro seulement (le tableau de bord avait été publié juste avant, sous le numéro 1.0.0) ; essai réel de retour arrière |
 | Comptes et administration | Du 06/11 au 10/11/2026 | Invitation et gestion des comptes, journal, catégories, paramètres, effacement et suppression des données ; restauration de test réussie |
 | Automatisation | 14/11/2026 | Workflow N8N de traitement des nouvelles demandes |
 | Agent IA | 16/11/2026 | Agent Nova dans N8N, 13 scénarios réussis ; fusionné le 07/12 |

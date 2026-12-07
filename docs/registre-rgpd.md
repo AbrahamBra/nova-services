@@ -87,7 +87,7 @@ Ce traitement tourne **sur le PC du responsable technique seulement**, avec des 
 | Personnes concernées | Clients et prospects qui écrivent à l'agent ou envoient une demande |
 | Données | Nom, email, message ; pour l'agent : toute la conversation, qui peut contenir des données personnelles |
 | Base légale | La même que le traitement 1 : articles 6.1.b et 6.1.f |
-| Transparence | La personne doit savoir qu'elle parle à une IA (règlement européen sur l'IA, article 50). À vérifier dans le message d'accueil avant ouverture |
+| Transparence | La personne doit savoir qu'elle parle à une IA (règlement européen sur l'IA, article 50). Vérifié le 07/12/2026 : le message d'accueil dit « l'assistant de Nova Services », sans le mot IA. Écart à corriger avant ouverture ([garde-fous](../n8n/agent/garde-fous.md)) |
 | Minimisation | Le workflow des demandes n'envoie au modèle que le message, ni le nom ni l'email. L'agent ne demande jamais de mot de passe ni de coordonnées bancaires |
 | Durée | Exécutions N8N : 14 jours, appliquée automatiquement. Feuille Google et messages Telegram : **aucune durée fixée** |
 | Effacement | L'écran d'effacement de l'application ne couvre ni la feuille Google, ni Telegram, ni les exécutions N8N : à faire à la main |
@@ -100,7 +100,7 @@ Ce traitement tourne **sur le PC du responsable technique seulement**, avec des 
 | Netlify (États-Unis) | Hébergement du site et du serveur | Contenu des formulaires, email et mot de passe à la connexion, adresses IP : en transit, sans stockage | États-Unis sur l'offre gratuite | Non vérifié |
 | GitHub (États-Unis) | Sauvegardes chiffrées ; détient l'adresse de la base de production | Traitement 4 | Peut être hors UE | Non vérifié |
 | Sentry | Suivi des erreurs | Traitement 5 | Allemagne | Non vérifié |
-| Resend (États-Unis) | Emails de confirmation et d'invitation | Adresse email et texte de l'email | — | **Pas activé en production** : aucun email ne part |
+| Resend (États-Unis) | Emails de confirmation et de mot de passe oublié | Adresse email et texte de l'email | — | **Pas activé en production** : aucun email ne part |
 | Anthropic (États-Unis) | Modèle Claude de N8N | Message de la demande ; conversation avec l'agent | États-Unis | Non vérifié ; traitement 6 non ouvert |
 | Google (États-Unis) | Feuille de suivi de N8N | Demandes classées ; journal complet des conversations de l'agent | — | Non vérifié ; traitement 6 non ouvert |
 | Telegram (hors UE) | Validation et alertes de l'agent | Nom, email, objet de la demande ; texte des messages dans les alertes | Hors UE | Aucune garantie identifiée : **flux à remplacer ou à réduire à la seule référence avant ouverture** |
@@ -144,6 +144,10 @@ Tous sont à lever avant le premier dépôt d'un vrai client.
 | Aucune durée pour la feuille Google et Telegram | Conservation sans limite | À fixer avant d'ouvrir l'agent |
 | Telegram reçoit des données de clients | Transfert sans garantie | Valider dans l'application, ou n'envoyer que la référence |
 | Demandes de contrôle restées en production | Données d'essai dans la base | Les effacer par l'écran d'effacement |
+| L'agent ne dit pas qu'il est une IA | La personne peut croire qu'elle écrit à un humain (règlement sur l'IA, article 50) | L'écrire dans le message d'accueil et les instructions, puis tester |
+| Aucune mention sur les données sensibles | Le champ libre peut en recevoir | Une phrase sous le champ « description » |
+| Aucune note d'information pour les membres | Ils ne savent pas que leurs actions sont tracées | Note remise avec l'invitation |
+| Aucune procédure pour l'accès, la rectification, l'opposition et la limitation | Demande traitée à la main, sans mode d'emploi | Fiche d'une page pour l'administrateur |
 
 ## Registre des violations de données
 

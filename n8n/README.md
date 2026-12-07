@@ -124,7 +124,7 @@ Le connecteur Gmail de N8N demande l'accès complet à la boîte mail (lire, env
 
 ## Données personnelles
 
-Le nom, l'email et le message partent chez Anthropic (classification), chez Google (feuille) et chez Resend (email). En production, il faudra le mentionner dans l'information RGPD de Nova Services. Seules des données fictives (`@example.com`) servent aux essais.
+Seul le message part chez Anthropic (classification), sans le nom ni l'email. Le nom, l'email et le message partent chez Google (feuille) et chez Resend (email). En production, il faudra le mentionner dans l'information RGPD de Nova Services. Seules des données fictives (`@example.com`) servent aux essais.
 
 ## Sécurité
 
@@ -132,7 +132,7 @@ Le nom, l'email et le message partent chez Anthropic (classification), chez Goog
 
 | Mesure | Détail |
 |---|---|
-| Aucun secret dans le dépôt | Les clés (Claude, Google, Resend) sont saisies dans N8N, qui les garde chiffrées sur le PC. Le fichier du workflow ne contient que leur nom |
+| Aucun secret dans le dépôt | Les clés (Claude, Google, Resend) sont saisies dans N8N, qui les garde chiffrées sur le PC. Le fichier du workflow n'en contient aucune trace |
 | N8N fermé à l'extérieur | Le port est publié sur `127.0.0.1` seulement : ni le webhook ni l'éditeur ne sont joignables depuis internet |
 | Droits minimaux | Resend : clé « Sending access » (envoi seulement), pas d'accès à une boîte mail. Google : seule l'API Sheets est activée dans le projet Google Cloud (Gmail et Drive coupées) |
 | N8N bridé | API publique coupée, paquets communautaires interdits, nœuds dangereux retirés (commandes système, SSH, lecture et écriture de fichiers), accès aux variables d'environnement bloqué depuis les nœuds |

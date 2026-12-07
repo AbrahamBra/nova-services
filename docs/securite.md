@@ -5,7 +5,7 @@
 - **Deux rôles** : collaborateur et administrateur. Le rôle de chaque personne est lu dans la table `membres` de la base, à chaque action ; il n'est pas stocké dans le navigateur.
 - **L'espace équipe (`/equipe`) est protégé** : sans connexion, toute page de `/equipe` renvoie vers la page de connexion. Un compte qui n'est pas actif est refusé. La zone `/equipe/admin` est réservée aux administrateurs.
 - **Les droits sont vérifiés là où sont les données** (dans la base et sur le serveur), pas seulement en cachant un bouton. Des tests automatiques essaient les accès interdits à chaque demande de fusion (*pull request*) et à chaque envoi sur `main`.
-- **Pas d'inscription libre** : personne ne peut se créer un compte seul. Les inscriptions sont désactivées dans Supabase. Aujourd'hui, les comptes sont créés par le responsable technique avec le script `npm run admin:creer`. L'écran de création de compte par un administrateur : À compléter (story 4.1).
+- **Pas d'inscription libre** : personne ne peut se créer un compte seul. Les inscriptions sont désactivées dans Supabase. Le tout premier administrateur est créé par le responsable technique avec le script `npm run admin:creer`. Ensuite, un administrateur invite chaque membre depuis l'écran Administration → « Comptes » (bouton « Inviter un membre »). Le détail des droits est dans [matrice-des-droits.md](matrice-des-droits.md).
 - Un visiteur non connecté peut seulement **déposer** une demande ; il ne peut rien lire.
 
 ## Secrets
@@ -18,14 +18,14 @@ Un secret est une clé, un mot de passe ou une adresse de connexion qui donne ac
 | Secrets GitHub (*Settings → Secrets and variables → Actions*) | `DEV_SUPABASE_URL`, `DEV_SUPABASE_PUBLISHABLE_KEY`, `DEV_SUPABASE_SECRET_KEY`, `DEV_SUPABASE_DB_URL` (envoyés par `npm run secrets:github`), `SAUVEGARDE_PHRASE` (phrase de chiffrement des sauvegardes), et `PROD_SUPABASE_DB_URL` (adresse du pooler de la base de production, envoyée par `npm run secrets:github -- --production`). Une fois enregistrés, ils ne peuvent plus être relus. |
 | `.env.scripts-production.local` (sur le poste du responsable technique seulement) | Les clés de la **production**, utilisées seulement pour appliquer les migrations, créer le premier administrateur et envoyer le secret GitHub `PROD_SUPABASE_DB_URL` (voir [deploiement.md](exploitation/deploiement.md#le-fichier-envscripts-productionlocal-poste-du-responsable-technique)). Exclu de Git (règle `.env*`). |
 | Variables Netlify | Par contexte : clés de la **production** pour le site de production, clés du **développement** pour les prévisualisations et les branches, `HMAC_SECRET` différent en production, DSN Sentry (liste dans [deploiement.md](exploitation/deploiement.md#ce-quon-saisit-dans-netlify-par-contexte)). Jamais `SUPABASE_DB_URL` ni `IP_DE_TEST_AUTORISEE`. Pas de `SENTRY_AUTH_TOKEN` pour l'instant. |
-| Fichier `Documents\nova-phrase-sauvegardes.txt` d'Abraham et sa copie de secours | La phrase de chiffrement des sauvegardes. Sans elle, aucune sauvegarde ne peut être relue. |
+| Fichier `Documents\nova-phrase-sauvegardes.txt` du responsable technique et sa copie de secours | La phrase de chiffrement des sauvegardes. Sans elle, aucune sauvegarde ne peut être relue. |
 
 - **Recherche automatique de secrets** : à chaque demande de fusion et à chaque envoi sur `main`, la tâche « Tests » lance gitleaks sur tout l'historique Git. Si elle trouve un secret, la tâche est rouge et on ne fusionne pas.
 - Les clés secrètes (Supabase, Resend, HMAC) ne sont lues que par le serveur, jamais par le navigateur.
 
 ## Mots de passe
 
-- Chaque personne **saisit elle-même** son mot de passe. Aujourd'hui, le premier administrateur l'a saisi lui-même dans `npm run admin:creer`. Choix du mot de passe à l'invitation et lien « mot de passe oublié » : À compléter (stories 4.1 et 4.3). L'administrateur ne le verra et ne le saisira jamais.
+- Chaque personne **saisit elle-même** son mot de passe. Le premier administrateur l'a saisi lui-même dans `npm run admin:creer`. Un membre invité choisit le sien en ouvrant son lien d'invitation, valable 24 heures. En cas d'oubli, il utilise « Mot de passe oublié » sur la page de connexion, ou un administrateur lui génère un lien (« Générer un lien de mot de passe »). L'administrateur ne voit et ne saisit jamais le mot de passe d'un autre.
 - Un mot de passe n'est **jamais** écrit dans le code, dans un fichier du dépôt, dans un email, ni dans une conversation avec l'IA.
 - Les comptes de test du développement ont des mots de passe tirés au hasard par `npm run comptes:test`, écrits seulement dans `.env.local`.
 
@@ -68,4 +68,4 @@ Il y a violation quand des données personnelles (demandeurs ou équipe) ont pu 
 1. **Évaluer** : quelles données ont pu être exposées, combien de personnes, pendant combien de temps, et quel risque pour elles.
 2. **Prévenir la CNIL sous 72 heures** après la découverte, s'il y a un risque pour les personnes (sur le site de la CNIL, notification de violation).
 3. **Prévenir les personnes concernées** si le risque est élevé, en termes simples : ce qui s'est passé, ce qui a été fait, ce qu'elles peuvent faire.
-4. **Noter l'incident dans le registre des violations**, même si on ne prévient pas la CNIL : date, faits, données concernées, conséquences, mesures prises. Où se trouve ce registre : À compléter (fin de projet).
+4. **Noter l'incident dans le registre des violations**, même si on ne prévient pas la CNIL : date, faits, données concernées, conséquences, mesures prises. Ce registre est à la fin de [registre-rgpd.md](registre-rgpd.md#registre-des-violations-de-données).
