@@ -53,6 +53,12 @@
               "name": "email_a_trier",
               "value": "accueil@exemple.fr",
               "type": "string"
+            },
+            {
+              "id": "566e065d-3fd3-4515-90d6-a3ff581663b9",
+              "name": "url_application",
+              "value": "http://host.docker.internal:3000/api/integrations/demandes",
+              "type": "string"
             }
           ]
         },
@@ -309,12 +315,12 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1780,
+        2220,
         180
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: true, categorie: $('Lire la catégorie').item.json.categorie, execution: $('Lire la catégorie').item.json.execution }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: true, categorie: $('Lire la catégorie').item.json.categorie, execution: $('Lire la catégorie').item.json.execution, application: { enregistree: [200, 201].includes($json.statusCode), statut_http: $json.statusCode || null, reference: ($json.body || {}).reference || null, deja_recue: ($json.body || {}).deja_recue === true, code: ($json.body || {}).code || ($json.error ? 'APPLICATION_INJOIGNABLE' : null) } }) }}",
         "options": {}
       }
     },
@@ -456,6 +462,49 @@
           "responseCode": 400
         }
       }
+    },
+    {
+      "id": "5f517bff-619d-44d2-adeb-aab24ce548df",
+      "name": "Préparer l'envoi à l'application",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1780,
+        180
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Prépare l'envoi à l'application (contrat : docs/conception/specifications-integration.md, chapitre 10).\nconst demande = $('Lire la catégorie').item.json;\nconst corps = $('Nouvelle demande').item.json.body ?? {};\nconst reglages = $('Réglages (emails des services)').item.json;\n\n// Clé d'envoi : celle de l'expéditeur si elle a la forme d'un UUID, sinon une clé\n// calculée à partir de l'exécution. Elle est calculée une seule fois ici : si l'appel\n// suivant est rejoué, l'application reconnaît la même demande et ne la crée pas deux fois.\nfunction empreinte(texte, graine) {\n  let h = graine >>> 0;\n  for (let i = 0; i < texte.length; i++) {\n    h ^= texte.charCodeAt(i);\n    h = Math.imul(h, 16777619) >>> 0;\n  }\n  return h.toString(16).padStart(8, '0');\n}\nconst source = [demande.execution, demande.date_reception, demande.email, demande.message].join('|');\nconst hex = [2166136261, 3339675911, 2654435761, 40503].map((g) => empreinte(source, g)).join('');\nconst calculee = hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-4' + hex.slice(13, 16) + '-8' + hex.slice(17, 20) + '-' + hex.slice(20, 32);\nconst forme = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;\nconst recue = typeof corps.cle_envoi === 'string' ? corps.cle_envoi.trim().toLowerCase() : '';\n\nreturn {\n  json: {\n    url: reglages.url_application,\n    envoi: {\n      cle_envoi: forme.test(recue) ? recue : calculee,\n      origine: 'workflow',\n      execution: String(demande.execution),\n      nom: demande.nom,\n      email: demande.email,\n      description: demande.message,\n      categorie: demande.categorie,\n      // L'accord du client vient de l'expéditeur. Sans accord, l'application refuse (400).\n      consentement: corps.consentement === true,\n    },\n  },\n};"
+      }
+    },
+    {
+      "id": "26b4460c-8da8-495b-a240-37df7d8cf270",
+      "name": "Enregistrer dans l'application",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2000,
+        180
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.envoi) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      }
     }
   ],
   "connections": {
@@ -547,7 +596,7 @@
       "main": [
         [
           {
-            "node": "Répondre : demande reçue",
+            "node": "Préparer l'envoi à l'application",
             "type": "main",
             "index": 0
           }
@@ -559,6 +608,28 @@
         [
           {
             "node": "Répondre : demande incomplète",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer l'envoi à l'application": {
+      "main": [
+        [
+          {
+            "node": "Enregistrer dans l'application",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enregistrer dans l'application": {
+      "main": [
+        [
+          {
+            "node": "Répondre : demande reçue",
             "type": "main",
             "index": 0
           }

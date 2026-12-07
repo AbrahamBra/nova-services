@@ -19,7 +19,7 @@ import { createHmac, randomBytes } from "node:crypto";
 export type Environnement = Record<string, string | undefined>;
 
 /** Domaines séparés : la même IP et le même email n'ont jamais la même empreinte. */
-export type DomaineEmpreinte = "ip" | "email";
+export type DomaineEmpreinte = "ip" | "email" | "integration";
 
 const FORMAT_EMPREINTE = /^[0-9a-f]{64}$/;
 
@@ -76,6 +76,17 @@ export function empreinteIp(ip: string, env: Environnement = process.env): strin
 export function empreinteEmail(email: string, env: Environnement = process.env): string | null {
   const cle = lireCleHmac(env);
   return cle === null ? null : calculerEmpreinte("email", email.trim().toLowerCase(), cle);
+}
+
+/**
+ * Empreinte fixe d'une intégration (HMAC de `integration:<nom>`, par exemple
+ * `integration:n8n`), ou null si aucun secret n'est disponible (production).
+ * Elle tient la place de l'empreinte d'IP dans `deposer_demande` : la limite
+ * d'envois s'applique alors à toute l'intégration, pas à une adresse.
+ */
+export function empreinteIntegration(nom: string, env: Environnement = process.env): string | null {
+  const cle = lireCleHmac(env);
+  return cle === null ? null : calculerEmpreinte("integration", nom, cle);
 }
 
 /** Tests seulement : oublie la clé de repli (comme un redémarrage du serveur). */

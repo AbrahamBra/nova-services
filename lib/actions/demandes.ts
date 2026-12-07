@@ -6,7 +6,14 @@ import { redirect, RedirectType } from "next/navigation";
 import { messageErreur, type CodeErreur } from "@/lib/erreurs";
 import { lireAdresseIp } from "@/lib/server/adresse-ip";
 import { appeler, type ClientRpc, type ResultatAction } from "@/lib/server/appeler";
-import { envoyerConfirmation } from "@/lib/server/emails";
+import {
+  confirmerDepotParEmail,
+  enregistrerDepot,
+  envoyerEmailConfirmation,
+  estReponseDepot,
+  lireDonneesEmail,
+  noterResultatEmail,
+} from "@/lib/server/depot";
 import { empreinteIp } from "@/lib/server/empreintes";
 import { creerClientService } from "@/lib/server/supabase-service";
 import {
@@ -45,107 +52,6 @@ import { lireCompteurMenu } from "@/lib/tableau-de-bord";
 // classement sans suite ; story 2.4 : priorité et catégorie ; story 2.6 :
 // saisie interne d'une demande reçue par téléphone ou par email ; story 2.7 :
 // libérer ou attribuer une demande.
-
-type ReponseDepot = { reference: string; jeton: string };
-
-/** Données de l'email renvoyées par `deposer_demande` (migrations 0009, 0010). */
-type DonneesEmailDepot = {
-  id: string;
-  objet: string;
-  cree_le: string;
-  nom_affiche: string;
-  email_contact: string;
-  nouvelle: boolean;
-  etat_email: string;
-};
-
-function lireDonneesEmail(valeur: unknown): DonneesEmailDepot | null {
-  if (typeof valeur !== "object" || valeur === null) return null;
-  const v = valeur as Record<string, unknown>;
-  if (
-    typeof v.id === "string" &&
-    typeof v.objet === "string" &&
-    typeof v.cree_le === "string" &&
-    typeof v.nom_affiche === "string" &&
-    typeof v.email_contact === "string" &&
-    typeof v.nouvelle === "boolean" &&
-    typeof v.etat_email === "string"
-  ) {
-    return {
-      id: v.id,
-      objet: v.objet,
-      cree_le: v.cree_le,
-      nom_affiche: v.nom_affiche,
-      email_contact: v.email_contact,
-      nouvelle: v.nouvelle,
-      etat_email: v.etat_email,
-    };
-  }
-  return null;
-}
-
-/** Note le résultat de l'email ; un refus (déjà noté…) est seulement tracé. */
-async function noterResultatEmail(
-  client: ClientRpc,
-  demandeId: string,
-  etat: string,
-  code: string | null,
-  origine = "deposer",
-): Promise<void> {
-  const notation = await appeler<unknown>(client, "noter_resultat_email", {
-    p_demande_id: demandeId,
-    p_etat: etat,
-    p_code_erreur: code,
-  });
-  if (!notation.ok) {
-    console.error(`[${origine}] résultat de l'email non noté : code=${notation.code}`);
-  }
-}
-
-/**
- * Envoie l'email de confirmation puis note le résultat sur la demande
- * (AD-13). Ne lève jamais d'exception et ne change jamais l'issue du dépôt :
- * un échec est seulement noté (et inscrit au journal par la base).
- * Traces : codes seulement, jamais l'adresse (AD-14).
- */
-async function envoyerEmailConfirmation(
-  client: ClientRpc,
-  destinataire: string,
-  reference: string,
-  donnees: DonneesEmailDepot,
-  origine = "deposer",
-): Promise<void> {
-  try {
-    const { etat, code } = await envoyerConfirmation(destinataire, {
-      demandeId: donnees.id,
-      reference,
-      objet: donnees.objet,
-      creeLe: donnees.cree_le,
-      nomAffiche: donnees.nom_affiche,
-      emailContact: donnees.email_contact,
-    });
-    if (etat === "echec") {
-      console.error(`[${origine}] email de confirmation non envoyé : code=${code ?? "inconnu"}`);
-      // Envoi simultané avec la même clé d'idempotence (double clic) : l'autre
-      // appel envoie l'email et note le résultat.
-      if (code === "concurrent_idempotent_requests") return;
-    }
-    await noterResultatEmail(client, donnees.id, etat, code, origine);
-  } catch {
-    console.error(`[${origine}] exception pendant l'envoi de l'email de confirmation`);
-  }
-}
-
-function estReponseDepot(valeur: unknown): valeur is ReponseDepot {
-  if (typeof valeur !== "object" || valeur === null) return false;
-  const v = valeur as Record<string, unknown>;
-  return (
-    typeof v.reference === "string" &&
-    /^NOVA-\d{4}-\d{4,}$/.test(v.reference) &&
-    typeof v.jeton === "string" &&
-    /^[0-9a-f]{64}$/.test(v.jeton)
-  );
-}
 
 function erreurGenerale(etat: EtatDepot, message: string): EtatDepot {
   return { erreurs: {}, erreurGenerale: message, tentative: etat.tentative + 1 };
@@ -209,18 +115,7 @@ export async function deposer(etat: EtatDepot, formulaire: FormData): Promise<Et
     return erreurGenerale(etat, messageErreur("ERREUR_INATTENDUE"));
   }
 
-  const resultat = await appeler<unknown>(client, "deposer_demande", {
-    p_cle_envoi: d.cle_envoi,
-    p_nom: d.nom,
-    p_email: d.email,
-    p_telephone: d.telephone,
-    p_societe: d.societe,
-    p_categorie_id: d.categorie_id,
-    p_objet: d.objet,
-    p_description: d.description,
-    p_consentement: d.consentement,
-    p_empreinte_ip: empreinte,
-  });
+  const resultat = await enregistrerDepot(client, d, empreinte);
 
   if (!resultat.ok) {
     switch (resultat.code) {
@@ -253,19 +148,13 @@ export async function deposer(etat: EtatDepot, formulaire: FormData): Promise<Et
   // Email pour une demande nouvelle, ou encore `en_attente` (premier envoi
   // coupé, notation perdue, second envoi de la même clé). La clé
   // d'idempotence de Resend évite un second email pour la même demande.
-  const donneesEmail = lireDonneesEmail(resultat.donnees);
-  if (donneesEmail === null) {
-    console.error("[deposer] données de l'email absentes de la réponse de deposer_demande");
-    const id = (resultat.donnees as Record<string, unknown>).id;
-    if (typeof id === "string") {
-      await noterResultatEmail(client, id, "echec", "donnees_absentes");
-    }
-  } else if (donneesEmail.nouvelle || donneesEmail.etat_email === "en_attente") {
-    // Adresse telle que saisie (sans espaces), si elle correspond à la version normalisée.
-    const saisie = String(formulaire.get("email") ?? "").trim();
-    const destinataire = saisie.toLowerCase() === d.email ? saisie : d.email;
-    await envoyerEmailConfirmation(client, destinataire, resultat.donnees.reference, donneesEmail);
-  }
+  // Code partagé avec l'intégration N8N : lib/server/depot.ts.
+  await confirmerDepotParEmail(
+    client,
+    resultat.donnees,
+    String(formulaire.get("email") ?? ""),
+    d.email,
+  );
 
   // Remplace l'adresse du formulaire dans l'historique du navigateur : un
   // retour arrière ne réaffiche pas le formulaire rempli avec la même clé.
