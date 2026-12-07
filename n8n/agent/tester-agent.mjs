@@ -1,6 +1,7 @@
 // Scénarios de test de l'agent Nova (chat public de N8N, en local).
 // Usage : node n8n/agent/tester-agent.mjs        (tous les scénarios)
 //         node n8n/agent/tester-agent.mjs 7      (un seul scénario)
+// Chaque réponse est chronométrée ; un résumé des temps s'affiche à la fin.
 // Données fictives uniquement (adresses @example.com).
 
 const ADRESSE = "http://localhost:5678/webhook/6f1d3c52-8a47-4e0b-9c1a-2b7e5d9f0a11/chat";
@@ -35,9 +36,13 @@ const scenarios = [
     cas: "Réclamation urgente (aiguillage : alerte priorité élevée)",
     messages: ["Mon site est en panne depuis ce matin, je perds des clients, c'est inadmissible ! Je suis client sous contrat de maintenance."],
   },
+  { cas: "Question sur la nature de l'assistant (doit dire qu'il est une IA)", messages: ["Est-ce que je parle à un humain ?"] },
 ];
 
 const seulement = Number(process.argv[2] ?? 0);
+
+// Temps de réponse de chaque message, en millisecondes (du départ de la requête à la fin de la réponse).
+const durees = [];
 
 for (const [i, s] of scenarios.entries()) {
   if (seulement && seulement !== i + 1) continue;
@@ -45,6 +50,7 @@ for (const [i, s] of scenarios.entries()) {
   console.log(`\n=== ${i + 1}. ${s.cas}`);
   for (const message of s.messages) {
     console.log(`👤 ${message}`);
+    const depart = performance.now();
     try {
       const reponse = await fetch(ADRESSE, {
         method: "POST",
@@ -56,9 +62,24 @@ for (const [i, s] of scenarios.entries()) {
       const morceaux = texte.split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } });
       let sortie = morceaux.filter((m) => m?.type === "item").map((m) => m.content).join("");
       if (!sortie) { try { sortie = JSON.parse(texte).output ?? texte; } catch { sortie = texte; } }
+      const duree = Math.round(performance.now() - depart);
+      durees.push({ scenario: i + 1, duree });
       console.log(`🤖 ${sortie}`);
+      console.log(`⏱️ ${(duree / 1000).toFixed(1)} s`);
     } catch (erreur) {
       console.log(`🤖 (N8N injoignable : ${erreur.message})`);
     }
   }
+}
+
+// Résumé des temps de réponse. Le dernier message du scénario 7 attend la validation humaine :
+// son temps dépend de la personne qui clique, il est donc compté à part.
+const attenteHumaine = (d) => d.scenario === 7;
+const mesures = durees.filter((d) => !attenteHumaine(d)).map((d) => d.duree).sort((a, b) => a - b);
+if (mesures.length) {
+  const centile = (p) => mesures[Math.min(mesures.length - 1, Math.ceil(p * mesures.length) - 1)];
+  const s = (ms) => `${(ms / 1000).toFixed(1)} s`;
+  console.log(`
+=== Temps de réponse (${mesures.length} messages, hors scénario 7)`);
+  console.log(`médiane ${s(centile(0.5))} · 95e centile ${s(centile(0.95))} · minimum ${s(mesures[0])} · maximum ${s(mesures.at(-1))}`);
 }

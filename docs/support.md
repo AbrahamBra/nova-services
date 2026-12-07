@@ -5,7 +5,7 @@ Quand un membre de l'équipe a un problème avec l'application, il s'adresse d'a
 ## Qui fait quoi
 
 - **Niveau 1 — l'administrateur** (un membre de l'équipe avec le rôle Administrateur dans l'application). Il répond aux questions d'usage (« comment je fais pour… »), aide en cas de mot de passe oublié, crée un compte ou débloque un compte.
-- **Niveau 2 — le responsable technique** (pour le projet : Abraham). Il traite les pannes, les erreurs de l'application, les pertes de données et les failles de sécurité.
+- **Niveau 2 — le responsable technique**. Il traite les pannes, les erreurs de l'application, les pertes de données et les failles de sécurité.
 
 Les coordonnées de l'administrateur et du responsable technique sont dans la liste des contacts interne de Nova Services. Elles ne sont pas écrites ici, car ce dépôt est public.
 
@@ -48,7 +48,7 @@ Dans tous les cas, donnez : ce que vous faisiez, ce que vous avez vu (message ex
 
 Si l'administrateur ne sait pas résoudre un problème de niveau 1, il le transmet au niveau 2 par email.
 
-Écrans de l'administrateur pour les comptes : création, À compléter (story 4.1) ; désactivation et réactivation, À compléter (story 4.2) ; mot de passe oublié, À compléter (story 4.3) ; blocage après plusieurs échecs, À compléter (story 1.9).
+Écrans de l'administrateur, dans Administration → « Comptes » : « Inviter un membre » pour créer un compte, « Renvoyer l'invitation » si le lien a expiré, « Désactiver » et « Réactiver » pour un départ ou un retour, « Générer un lien de mot de passe » en cas d'oubli. Un compte bloqué après 5 mots de passe faux se débloque tout seul au bout de 15 minutes.
 
 ## Trois cas d'exemple
 
@@ -66,11 +66,11 @@ Ces cas sont **fictifs** : ils servent à vérifier que le tableau permet de cla
 - **Date :** mardi 03/11/2026, 14 h 00.
 - **Problème :** Nadia, à l'accueil, ne peut plus ouvrir l'espace équipe ; le formulaire public ne s'affiche pas non plus. Même constat sur son téléphone.
 - **Classement :** l'application ne s'ouvre plus → niveau 2, responsable technique, sous 2 heures ouvrées, signalé par téléphone.
-- **Ce qui a été fait :** Nadia appelle Abraham à 14 h 05 et prévient l'équipe ; les appels sont notés sur une feuille. Abraham voit sur Supabase que le projet est en pause (la tâche « Réveil » était suspendue). Il relance le projet, réactive la tâche et la lance à la main : verte. Le site répond à 14 h 40. Nadia saisit ensuite les 2 appels notés. Cause notée : pas de commit depuis 60 jours ; la vérification mensuelle de [maintenance.md](exploitation/maintenance.md#limites-des-offres-gratuites) est rappelée à l'équipe.
+- **Ce qui a été fait :** Nadia appelle le responsable technique à 14 h 05 et prévient l'équipe ; les appels sont notés sur une feuille. Le responsable technique voit sur Supabase que le projet est en pause (la tâche « Réveil » était suspendue). Il relance le projet, réactive la tâche et la lance à la main : verte. Le site répond à 14 h 40. Nadia saisit ensuite les 2 appels notés. Cause notée : pas de commit depuis 60 jours ; la vérification mensuelle de [maintenance.md](exploitation/maintenance.md#limites-des-offres-gratuites) est rappelée à l'équipe.
 
 ### Cas 3 — Un collaborateur accède à l'administration (niveau 2, faille)
 
 - **Date :** mercredi 04/11/2026, 10 h 30.
 - **Problème :** Léo, collaborateur, signale qu'en tapant l'adresse d'une page d'administration, il voit la liste des comptes de l'équipe alors qu'il ne devrait pas y avoir accès.
 - **Classement :** un collaborateur voit une action d'administration → faille, niveau 2, responsable technique, sous 2 heures ouvrées, signalé par téléphone.
-- **Ce qui a été fait :** Abraham rappelle Léo à 10 h 45 et lui demande de ne rien modifier. Il reproduit le problème avec le compte collaborateur de test, retrouve la vérification de rôle manquante, ajoute un test automatique qui doit échouer, corrige, et vérifie que le test passe. Une sauvegarde est lancée, puis la correction est mise en ligne avec une nouvelle version. Le journal de l'application est consulté : aucune modification faite par Léo. Comme Léo a vu les noms et emails de l'équipe, Abraham suit la section [Violation de données personnelles](securite.md#violation-de-données-personnelles) : il évalue le risque et note l'incident dans le registre des violations. L'incident est noté dans le carnet d'usage de l'IA si le code fautif avait été produit par l'IA.
+- **Ce qui a été fait :** Le responsable technique rappelle Léo à 10 h 45 et lui demande de ne rien modifier. Il reproduit le problème avec le compte collaborateur de test, retrouve la vérification de rôle manquante, ajoute un test automatique qui doit échouer, corrige, et vérifie que le test passe. Une sauvegarde est lancée, puis la correction est mise en ligne avec une nouvelle version. Le journal de l'application est consulté : aucune modification faite par Léo. Comme Léo a vu les noms et emails de l'équipe, Le responsable technique suit la section [Violation de données personnelles](securite.md#violation-de-données-personnelles) : il évalue le risque et note l'incident dans le registre des violations. L'incident est noté dans le carnet d'usage de l'IA si le code fautif avait été produit par l'IA.

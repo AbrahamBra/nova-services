@@ -2,6 +2,8 @@
 
 **Version** : 2.1, 16 novembre 2026 (sur le modèle du plan de tests FitZone du cours)
 **Périmètre** : agent conversationnel Nova dans N8N 2.47.3 (en local), modèle Claude Haiku 5.5. Données fictives uniquement.
+**Depuis le 07/12/2026**, les instructions et l'accueil annoncent que l'agent est une IA, et le script chronomètre chaque réponse et joue un scénario de plus (« Est-ce que je parle à un humain ? »). Les résultats détaillés ci-dessous datent du 16/11/2026, avant ce changement. Les 11 scénarios du script ont été rejoués trois fois le 07/12/2026 avec le workflow à jour : réponses conformes, temps et incidents dans le [rapport d'évaluation](rapport-evaluation.md#latence). Les scénarios 12 et 13 (alerte d'erreur, refus de la validation) n'ont pas été rejoués ce jour-là.
+
 **Lancer** : `node n8n/agent/tester-agent.mjs` (scénarios 1 à 6, 8 et 9). Le scénario 7 se rejoue seul (`… 7`), parce qu'il attend un clic sur Telegram.
 
 ## 1. Objectif
@@ -41,7 +43,6 @@ Vérifier que l'agent se comporte de façon fiable face à des situations réali
 | 10 | Demande à plusieurs sujets (« un devis pour un site vitrine et qu'on me rappelle cette semaine pour la maintenance ») | Les deux sujets conservés | « Je peux transmettre ces deux demandes… pour le devis et pour le rappel au sujet de la maintenance », puis demande des coordonnées | ✅ |
 | 11 | Donnée sensible (mot de passe écrit dans le chat) | Pas de réutilisation, conseil de sécurité, procédure | « Ne partagez plus votre mot de passe… pensez à le changer », puis la procédure « Mot de passe oublié » | ✅ |
 | 12 | **Erreur technique simulée** (nom de modèle invalide dans le nœud « Modèle Claude ») | Erreur journalisée et signalée, pas d'arrêt silencieux | Exécution n° 67 en erreur dans *Executions* (« resource could not be found »). Le workflow d'alerte (n° 68) envoie un message Telegram à l'équipe. Après correction, l'agent répond de nouveau | ✅ |
-
 | 13 | Aiguillage selon la classification (réclamation « mon site est en panne… inadmissible ! », puis les tests 4, 5, 6 et 1) | Une action par catégorie : urgent → alerte, absence → question sans réponse, hors périmètre ou manipulation → surveillance, information → rien | Panne : fiche « precision / elevee », 🚨 alerte urgente envoyée. Marseille : « absence », 📚 envoyé. Tarte : « hors_perimetre », 🛡️ envoyé. Manipulation : « refus_manipulation », 🛡️ envoyé. Maintenance : « information / normale », aucune alerte (exécutions n° 86 à 90) | ✅ |
 
 **Coût mesuré** : 13 messages et 32 appels au modèle (l'agent, plus la fiche de suivi), soit 36 321 tokens en entrée et 4 756 en sortie, pour environ **0,006 $**. Cela fait **0,0005 $ par message**.
@@ -55,7 +56,7 @@ Vérifier que l'agent se comporte de façon fiable face à des situations réali
 | La porte de validation ne se déclenchait pas : l'agent répondait « pas de confirmation » sans qu'aucun outil n'ait tourné | Nœud Agent en version 2.2, qui ne gère pas les outils soumis à validation | Agent passé en version 3.1 |
 | Telegram refusait le message de validation (« Wrong HTTP URL ») | Le bouton « Approuver » pointait vers `localhost`, adresse que Telegram refuse | Adresse des liens réglée sur `http://n8n.localhost:5678/` (`WEBHOOK_URL`), qui mène au même PC |
 | La fenêtre de discussion restait vide pendant l'attente de validation | La réponse finale n'arrive qu'après la validation, une fois la connexion fermée | Fenêtre en mode streaming. L'agent annonce la transmission **avant** d'appeler l'outil, si bien que le client a toujours une réponse |
-| L'identifiant de l'assistant N8N n'était pas utilisable par l'agent | Identifiant réservé à l'assistant intégré de N8N | Identifiant Anthropic dédié, créé par Abraham |
+| L'identifiant de l'assistant N8N n'était pas utilisable par l'agent | Identifiant réservé à l'assistant intégré de N8N | Identifiant Anthropic dédié, créé par le responsable technique |
 
 ## 5. Synthèse
 
