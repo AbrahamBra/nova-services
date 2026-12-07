@@ -85,9 +85,17 @@ describe("tâche « Restauration de test »", () => {
   it("démarre une base locale jetable, sans les migrations du dépôt ni seed.sql", () => {
     expect(code).not.toContain("actions/checkout");
     expect(code).toContain("uses: supabase/setup-cli@v1");
-    expect(/version: (\d+\.\d+\.\d+)/.exec(code)?.[1]).toBe(
-      paquet.devDependencies?.supabase?.replace(/^[~^]/, ""),
-    );
+    // Version figée, jamais plus ancienne que celle de package.json : la base
+    // jetable doit connaître les tables internes de la production (échec du
+    // 07/12/2026 avec la 3.0.0, colonnes absentes de auth.custom_oauth_providers).
+    const nombres = (version: string | undefined) =>
+      (version ?? "").replace(/^[~^]/, "").split(".").map(Number);
+    const tache = nombres(/^\s*version: (\d+\.\d+\.\d+)$/m.exec(code)?.[1]);
+    const depot = nombres(paquet.devDependencies?.supabase);
+    expect(tache).toHaveLength(3);
+    expect(depot).toHaveLength(3);
+    expect(tache[0]).toBe(depot[0]);
+    expect(tache[1] * 1000 + tache[2]).toBeGreaterThanOrEqual(depot[1] * 1000 + depot[2]);
     // Même version de PostgreSQL que supabase/config.toml.
     const versionDepot = /^major_version = (\d+)$/m.exec(configuration)?.[1];
     expect(versionDepot).toBeDefined();

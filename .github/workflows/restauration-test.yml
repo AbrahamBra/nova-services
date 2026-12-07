@@ -280,8 +280,13 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          # Même version que package.json (supabase ~3.0.0).
-          version: 3.0.0
+          # Plus récente que package.json (supabase ~3.0.0), exprès : la base
+          # jetable doit connaître les tables internes de l'hébergeur telles
+          # qu'elles sont en production. Le 07/12/2026, la 3.0.0 a échoué :
+          # auth.custom_oauth_providers avait deux colonnes de plus en
+          # production. À remonter si la tâche nomme de nouveau une colonne
+          # absente d'une table interne.
+          version: 3.5.0
 
       - name: Démarrer une base Supabase jetable (sans migrations ni seed)
         run: |
