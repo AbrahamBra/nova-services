@@ -13,7 +13,7 @@ Quatre mots à connaître :
 
 ## Schéma d'ensemble
 
-Il y a **deux ensembles séparés**. Ils ne sont pas reliés entre eux.
+Il y a **deux ensembles**. Depuis le 07/12/2026, un seul lien les relie : le workflow des demandes envoie chaque demande classée à l'application ([chapitre 10](#10-contrat-n8n--application-version-1-construite)), essayé en local, pas activé en production.
 
 ```mermaid
 flowchart LR
@@ -629,9 +629,22 @@ Les trois fichiers sont réunis dans une seule archive chiffrée. Les fichiers e
 
 ---
 
-## 10. Contrat prévu : N8N → application (pas construit)
+## 10. Contrat N8N → application (version 1 construite)
 
-**Statut : spécification seulement.** Rien de ce chapitre n'existe dans le code. Il décrit comment relier le workflow des demandes et l'agent à l'application, pour que le produit n'ait plus qu'un seul endroit où vivent les demandes. C'est l'étape 7 de la [roadmap](../business-case.md#roadmap).
+**Statut : version 1 construite le 07/12/2026, essayé de bout en bout le 07/12/2026, en local sur la base de développement ([compte rendu](../../n8n/resultats-tests.md#essai-du-lien-avec-lapplication-07122026)).** La route `POST /api/integrations/demandes` existe (`lib/server/integration-n8n.ts`), et le workflow des demandes l'appelle par deux nœuds de plus. Ce chapitre reste le contrat cible : la version 1 n'en fait qu'une partie.
+
+| Point du contrat | Version 1 |
+|---|---|
+| Secret partagé, mêmes règles que le formulaire, `cle_envoi` contre les doublons | ✅ Fait |
+| Réponses 201, 200, 400, 401, 429, 500 | ✅ Fait (405 en plus pour les autres méthodes) |
+| Correspondance des catégories | 🟠 Écrite dans le code, pas dans une table modifiable : Commercial → « Demande d'information », Support → « Problème technique », Administratif → « Question administrative », À trier → « Autre » |
+| Limite de débit de 30 appels par minute | 🟠 5 envois en 10 minutes pour toute l'intégration (la limite du formulaire public, appliquée à une empreinte fixe) |
+| Colonne `origine`, numéro d'exécution dans l'historique | ❌ Seulement dans la trace du serveur. La demande porte le canal « Formulaire » |
+| Nouvelles tentatives et feuille « à reprendre » dans N8N | ❌ Si l'application ne répond pas, le workflow continue et le signale ; rien ne rejoue l'envoi |
+| Agent : consentement avant la transmission, référence donnée au client | ❌ Pas fait : l'agent appelle encore l'ancien workflow |
+| Activation en production | ❌ La variable `INTEGRATION_N8N_SECRET` n'est pas créée : la route en ligne refuse tout appel |
+
+La suite est à l'étape 7 de la [roadmap](../business-case.md#roadmap).
 
 **Principe.** N8N n'écrit plus dans la feuille Google. Il appelle une adresse de l'application, qui enregistre la demande par la même fonction SQL que le formulaire public (`deposer_demande`). La demande reçoit donc une référence `NOVA-AAAA-NNNN`, apparaît dans la liste de l'équipe et suit les mêmes règles de conservation et d'effacement. N8N ne reçoit aucune clé de la base : la règle « le navigateur et les outils extérieurs ne parlent jamais à la base » reste vraie.
 
@@ -698,7 +711,7 @@ Uniquement ce que le dépôt montre.
 
 **Intégration entre l'application et N8N**
 
-- **L'application et N8N ne sont pas reliés.** Une demande du formulaire en ligne ne passe pas par le workflow. Une demande du workflow ou de l'agent n'entre pas dans la base de l'application. Le contrat pour les relier est écrit au [chapitre 10](#10-contrat-prévu--n8n--application-pas-construit), mais pas construit.
+- **L'application et N8N sont reliés en version 1 seulement.** Depuis le 07/12/2026, une demande classée par le workflow est enregistrée dans l'application ; c'est essayé en local, pas activé en production ([chapitre 10](#10-contrat-n8n--application-version-1-construite)). Une demande du formulaire en ligne ne passe pas par le workflow, et l'agent n'est pas relié.
 - Les catégories ne sont pas les mêmes : trois catégories fixes dans le workflow, une liste gérée par les administrateurs dans l'application.
 - Le workflow n'a ni téléphone, ni société, ni objet séparé, ni consentement : son contrat est plus pauvre que celui du formulaire.
 

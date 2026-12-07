@@ -28,7 +28,7 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 | Chaque échange avec un service extérieur a son contrat | [specifications-integration.md](conception/specifications-integration.md) |
 | Une exigence de performance mesurée : la liste répond en 438 ms au pire, pour une cible de 2 s | [qualite-de-service.md](conception/qualite-de-service.md) |
 
-**Ce qui manque.** Le délai de traitement de 2 jours ouvrés est écrit, mais l'application ne le calcule pas et n'alerte pas. La disponibilité cible (99 % en heures ouvrées) est proposée, mais aucune sonde ne la mesure. Le contrat pour relier N8N à l'application est écrit, pas construit ([chapitre 10](conception/specifications-integration.md#10-contrat-prévu--n8n--application-pas-construit)).
+**Ce qui manque.** Le délai de traitement de 2 jours ouvrés est écrit, mais l'application ne le calcule pas et n'alerte pas. La disponibilité cible (99 % en heures ouvrées) est proposée, mais aucune sonde ne la mesure. Le lien entre N8N et l'application existe en version 1, essayé en local le 07/12/2026 ; il n'est pas activé en production et l'agent n'est pas relié ([chapitre 10](conception/specifications-integration.md#10-contrat-n8n--application-version-1-construite)).
 
 **Suite.** Afficher l'âge de chaque demande, puis alerter au-delà de 2 jours ouvrés.
 
@@ -38,12 +38,12 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 |---|---|
 | L'application est en ligne et utilisable | <https://nova-services-abraham.netlify.app> |
 | 34 migrations, des contraintes dans la base, un jeu d'essai refusé par la production | `supabase/migrations/`, `supabase/essai/` |
-| 1 507 tests du code et de la base, 246 tests dans un navigateur, tous verts à la dernière exécution | [plan-de-tests.md](qualite/plan-de-tests.md), exécution du 07/12/2026 |
+| 1 554 tests du code et de la base, 246 tests dans un navigateur, tous verts à la dernière exécution | [plan-de-tests.md](qualite/plan-de-tests.md), exécution du 07/12/2026 |
 | Une fusion est refusée tant que les tests et la recherche de secrets ne sont pas verts | Règle « Protéger main », active depuis le 06/11/2026 |
 | Un workflow N8N qui reçoit, classe, enregistre et prévient : 7 cas sur 7 | [n8n/resultats-tests.md](../n8n/resultats-tests.md) |
 | Chaque erreur de l'IA repérée est notée, avec sa correction | [exemples-usage-ia.md](exemples-usage-ia.md) |
 
-**Ce qui manque.** Le workflow N8N écrit dans une feuille Google, pas dans l'application. Il n'y a pas de tableau de bord unique. 14 exécutions de tests sur 90 ont été rouges, et un test reste inexpliqué. Deux numéros de version seulement pour 20 fusions sur `main`.
+**Ce qui manque.** Le workflow N8N enregistre ses demandes dans l'application depuis le 07/12/2026, mais seulement en local : en production, le secret n'est pas créé. Il n'y a pas de tableau de bord unique. 14 exécutions de tests sur 95 ont été rouges, et un test reste inexpliqué. Deux numéros de version seulement pour 22 fusions sur `main`.
 
 **Suite.** Relier N8N à l'application, et publier la prochaine version sous le numéro 1.1.0.
 
@@ -58,7 +58,7 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 | 18 actions réparties entre les profils, vérifiées dans la base et par des tests | [matrice-des-droits.md](matrice-des-droits.md) |
 | Un support à deux niveaux et un registre des traitements | [support.md](support.md) ; [registre-rgpd.md](registre-rgpd.md) |
 
-**Ce qui manque.** Ni double authentification ni connexion unique dans l'application. La restauration réelle en production n'a jamais été jouée. Une seule personne détient tous les accès. 15 écarts RGPD sont ouverts sur 16 écrits, dont le serveur du site aux États-Unis.
+**Ce qui manque.** Ni double authentification ni connexion unique dans l'application. La restauration a été jouée à la main le 07/12/2026 sur le poste du responsable technique, mais jamais dans un nouveau projet de l'hébergeur avec bascule du site. Une seule personne détient tous les accès. 15 écarts RGPD sont ouverts sur 16 écrits, dont le serveur du site aux États-Unis.
 
 **Suite.** Restauration réelle chronométrée, suppléant nommé, double authentification, puis les écarts RGPD avant tout client réel.
 

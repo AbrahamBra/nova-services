@@ -48,9 +48,9 @@ Une **story** est une petite fonction à construire, avec ses critères d'accept
 
 | Mesure | Nombre |
 |---|---|
-| Fichiers de test Vitest | 87 |
-| Cas Vitest écrits | 1 234 |
-| Cas Vitest exécutés (dernière exécution sur `main`) | 1 507 |
+| Fichiers de test Vitest | 88 |
+| Cas Vitest écrits | 1 263 |
+| Cas Vitest exécutés (dernière exécution sur `main`) | 1 554 |
 | Fichiers de test Playwright | 28 |
 | Cas Playwright écrits | 124 |
 | Cas Playwright exécutés (dernière exécution sur `main`) | 249 |
@@ -68,7 +68,8 @@ Une **story** est une petite fonction à construire, avec ses critères d'accept
 | 4. Gérer l'équipe | 4 | 14 | 16 | 224 | 4 | 15 |
 | 5. Administrer les paramètres et les données | 5 | 16 | 15 | 223 | 6 | 13 |
 | Sécurité des accès (`tests/securite/`) | — | — | 2 | 19 | 0 | 0 |
-| **Total** | **32** | **106** | **87** | **1 234** | **28** | **124** |
+| Lien N8N → application (`tests/integration-n8n/`) | — | — | 1 | 29 | 0 | 0 |
+| **Total** | **32** | **106** | **88** | **1 263** | **28** | **124** |
 
 L'epic 6 (suggestion de catégorie par l'IA dans l'application, 1 story, 3 critères) n'est pas construit : il n'a aucun test.
 
@@ -123,23 +124,23 @@ Source : `gh run list --workflow tests.yml`, relevé le 07/12/2026. Les heures d
 
 | | Exécutions | Réussies | En échec | Annulées |
 |---|---|---|---|---|
-| Sur `main` (après un envoi ou une fusion) | 40 | 32 | 8 | 0 |
-| Sur les demandes de fusion (branches) | 50 | 37 | 6 | 7 |
-| **Total, du 03/11 au 07/12/2026 à 17 h** | **90** | **69** | **14** | **7** |
+| Sur `main` (après un envoi ou une fusion) | 42 | 33 | 8 | 1 |
+| Sur les demandes de fusion (branches) | 53 | 40 | 6 | 7 |
+| **Total, du 03/11 au 07/12/2026 à 18 h 30** | **95** | **73** | **14** | **8** |
 
-Les 7 exécutions annulées l'ont été par GitHub : un nouvel envoi sur la même branche remplace l'exécution en cours.
+Les 8 exécutions annulées l'ont été par GitHub : un nouvel envoi sur la même branche remplace l'exécution en cours. Celle de `main` est l'exécution de la fusion n° 30, remplacée par celle de la fusion n° 28 faite dans la même minute.
 
 ### Dernière exécution sur `main`
 
 | Point | Valeur |
 |---|---|
-| Exécution | n° 47840355040, commit `0ff9631` (fusion de la demande n° 26) |
-| Date | 07/12/2026, de 14 h 18 à 14 h 37 UTC |
+| Exécution | n° 47875389589, commit `d8f2bed` (fusion de la demande n° 28) |
+| Date | 07/12/2026, de 17 h 09 à 17 h 29 UTC |
 | Durée | 19 minutes |
 | Résultat | ✅ Réussie |
 | Recherche de secrets | ✅ Réussie |
-| Vitest | 87 fichiers, **1 507 tests réussis sur 1 507**, en 219 secondes |
-| Playwright | 249 tests : **246 réussis, 3 ignorés, 0 en échec**, en 11,8 minutes |
+| Vitest | 88 fichiers, **1 554 tests réussis sur 1 554**, en 255 secondes |
+| Playwright | 249 tests : **246 réussis, 3 ignorés, 0 en échec**, en 13,0 minutes |
 
 Les 3 tests ignorés sont prévus : ils ne se jouent que sur le format ordinateur (parcours au clavier, tableau complet).
 

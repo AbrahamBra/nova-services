@@ -45,8 +45,11 @@ describe("tâche « Surveillance »", () => {
   it("échoue si la dernière sauvegarde planifiée réussie a 40 heures ou plus", () => {
     expect(code).toContain('AGE_MAXIMAL_HEURES: "40"');
     expect(code).toContain(
-      "actions/workflows/sauvegarde-nocturne.yml/runs?status=success&event=schedule&per_page=1",
+      "actions/workflows/sauvegarde-nocturne.yml/runs?event=schedule&per_page=20",
     );
+    // Le filtre « status=success » de GitHub a du retard : le tri est fait par la tâche.
+    expect(code).not.toContain("status=success");
+    expect(code).toContain('select(.conclusion == "success")');
     expect(code).toContain('if [ "$age" -ge "$AGE_MAXIMAL_HEURES" ]; then');
     expect(code).toContain("::error::Aucune sauvegarde planifiée réussie trouvée.");
   });

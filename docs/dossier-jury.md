@@ -29,7 +29,7 @@ Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont p
 | Schéma de données, dictionnaire, règles d'intégrité | ✅ | [conception/dictionnaire-de-donnees.md](conception/dictionnaire-de-donnees.md) ; [architecture](../_bmad-output/planning-artifacts/architecture/architecture-coursenia-2026-11-03/architecture.md) §3 |
 | Diagrammes de workflows : états, événements, règles, exceptions, délais | 🟠 | Délais écrits, mais ni mesurés ni surveillés par l'application. [conception/workflows-metier.md](conception/workflows-metier.md) |
 | Guide UX et design system, critères d'accessibilité | ✅ | [DESIGN.md](../_bmad-output/planning-artifacts/ux-designs/ux-coursenia-2026-11-03/DESIGN.md) ; [EXPERIENCE.md](../_bmad-output/planning-artifacts/ux-designs/ux-coursenia-2026-11-03/EXPERIENCE.md) §7 |
-| Spécifications d'intégration : contrats, webhooks, correspondances, authentification | ✅ | [conception/specifications-integration.md](conception/specifications-integration.md). Le lien N8N → application y est spécifié (chapitre 10), pas construit |
+| Spécifications d'intégration : contrats, webhooks, correspondances, authentification | ✅ | [conception/specifications-integration.md](conception/specifications-integration.md). Le lien N8N → application y est spécifié (chapitre 10) ; sa version 1 est construite et essayée en local le 07/12/2026 |
 | Exigences de qualité de service : performance, observabilité, résilience | 🟠 | [conception/qualite-de-service.md](conception/qualite-de-service.md) |
 
 ### Bloc 3 — Construction
@@ -38,7 +38,7 @@ Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont p
 |---|---|---|
 | Interface opérationnelle | ✅ | Application en ligne ; code dans `app/` et `components/` |
 | Schéma de données paramétré, règles et contraintes, jeu d'essai | ✅ | `supabase/migrations/` (34 migrations) ; `supabase/essai/` |
-| Automatisations et intégrations configurées, journalisation | 🟠 | [Workflow N8N](../n8n/README.md) : fonctionne en local, pas relié à l'application |
+| Automatisations et intégrations configurées, journalisation | 🟠 | [Workflow N8N](../n8n/README.md) : fonctionne en local ; relié à l'application depuis le 07/12/2026 ([essai](../n8n/resultats-tests.md#essai-du-lien-avec-lapplication-07122026)), pas activé en production |
 | Plan de tests, rapports d'exécution, corrections | ✅ | [qualite/plan-de-tests.md](qualite/plan-de-tests.md) ; [tests N8N](../n8n/resultats-tests.md) ; [carnet d'usage de l'IA](carnet-ia.md) |
 | Tableau de bord de KPI et documentation | 🟠 | [exploitation/tableau-de-bord.md](exploitation/tableau-de-bord.md) ; [sommaire de la documentation](README.md). Pas de tableau de bord unique |
 
@@ -48,7 +48,7 @@ Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont p
 |---|---|---|
 | Dossier de déploiement, compte rendu de mise en production, retour arrière | 🟠 | Retour arrière joué en production. Compte rendu reconstitué depuis Git ; numéros de version non tenus. [exploitation/deploiement.md](exploitation/deploiement.md) ; [exploitation/compte-rendu-mise-en-production.md](exploitation/compte-rendu-mise-en-production.md) ; [exploitation/retour-arriere.md](exploitation/retour-arriere.md) |
 | Sécurité d'accès : SSO, MFA, matrice des droits, gestion des secrets | 🟠 | [matrice-des-droits.md](matrice-des-droits.md) ; [securite.md](securite.md). MFA et SSO pas en place |
-| Continuité testée : sauvegardes, RPO et RTO, procès-verbal de restauration, PRA et PCA | 🟠 | [exploitation/continuite.md](exploitation/continuite.md) ; [procès-verbaux de restauration de test](exploitation/restauration.md#essai-réel) du 10/11 et du 07/12. Restauration réelle en production pas encore faite |
+| Continuité testée : sauvegardes, RPO et RTO, procès-verbal de restauration, PRA et PCA | 🟠 | [exploitation/continuite.md](exploitation/continuite.md) ; [procès-verbaux de restauration de test](exploitation/restauration.md#essai-réel) du 10/11 et du 07/12, et restauration à la main sur le poste du responsable technique le 07/12. Restauration dans un nouveau projet de l'hébergeur, avec bascule du site, pas encore faite |
 | Exploitation et conformité : tableau de bord, support à deux niveaux, registre RGPD | 🟠 | [exploitation/tableau-de-bord.md](exploitation/tableau-de-bord.md) ; [support.md](support.md) ; [registre-rgpd.md](registre-rgpd.md) |
 
 ### Bloc 7 — Solution pilotée par l'IA
