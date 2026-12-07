@@ -48,9 +48,9 @@ Une **story** est une petite fonction à construire, avec ses critères d'accept
 
 | Mesure | Nombre |
 |---|---|
-| Fichiers de test Vitest | 86 |
-| Cas Vitest écrits | 1 228 |
-| Cas Vitest exécutés (dernière exécution sur `main`) | 1 501 |
+| Fichiers de test Vitest | 87 |
+| Cas Vitest écrits | 1 234 |
+| Cas Vitest exécutés (dernière exécution sur `main`) | 1 507 |
 | Fichiers de test Playwright | 28 |
 | Cas Playwright écrits | 124 |
 | Cas Playwright exécutés (dernière exécution sur `main`) | 249 |
@@ -64,11 +64,11 @@ Une **story** est une petite fonction à construire, avec ses critères d'accept
 |---|---|---|---|---|---|---|
 | 1. Recevoir les demandes et les voir au même endroit | 9 | 30 | 27 | 317 | 8 | 40 |
 | 2. Traiter les demandes | 8 | 29 | 20 | 327 | 8 | 53 |
-| 3. Mettre en ligne et assurer le fonctionnement | 6 | 17 | 6 | 118 | 2 | 3 |
+| 3. Mettre en ligne et assurer le fonctionnement | 6 | 17 | 7 | 124 | 2 | 3 |
 | 4. Gérer l'équipe | 4 | 14 | 16 | 224 | 4 | 15 |
 | 5. Administrer les paramètres et les données | 5 | 16 | 15 | 223 | 6 | 13 |
 | Sécurité des accès (`tests/securite/`) | — | — | 2 | 19 | 0 | 0 |
-| **Total** | **32** | **106** | **86** | **1 228** | **28** | **124** |
+| **Total** | **32** | **106** | **87** | **1 234** | **28** | **124** |
 
 L'epic 6 (suggestion de catégorie par l'IA dans l'application, 1 story, 3 critères) n'est pas construit : il n'a aucun test.
 
@@ -94,7 +94,7 @@ L'epic 6 (suggestion de catégorie par l'IA dans l'application, 1 story, 3 crit�
 | 2.7 Libérer ou attribuer | 4 | 3 | 44 | 1 | 8 |
 | 2.8 Tableau de bord | 4 | 3 | 27 | 1 | 3 |
 | 3.1 Mettre en ligne | 4 | 2 | 38 | 1 | 1 |
-| 3.2 Sauvegarder chaque nuit | 3 | 1 | 19 | 0 | 0 |
+| 3.2 Sauvegarder chaque nuit (et tâche « Surveillance », ajoutée le 07/12) | 3 | 2 | 25 | 0 | 0 |
 | 3.3 Suivre les erreurs | 2 | 1 | 30 | 1 | 2 |
 | 3.4 Restaurer une sauvegarde | 3 | 2 | 31 | 0 | 0 |
 | 3.5 Revenir à la version précédente | 2 | 0 | 0 | 0 | 0 |
@@ -123,23 +123,23 @@ Source : `gh run list --workflow tests.yml`, relevé le 07/12/2026. Les heures d
 
 | | Exécutions | Réussies | En échec | Annulées |
 |---|---|---|---|---|
-| Sur `main` (après un envoi ou une fusion) | 39 | 31 | 8 | 0 |
-| Sur les demandes de fusion (branches) | 39 | 30 | 6 | 3 |
-| **Total, du 03/11 au 07/12/2026** | **78** | **61** | **14** | **3** |
+| Sur `main` (après un envoi ou une fusion) | 40 | 32 | 8 | 0 |
+| Sur les demandes de fusion (branches) | 50 | 37 | 6 | 7 |
+| **Total, du 03/11 au 07/12/2026 à 17 h** | **90** | **69** | **14** | **7** |
 
-Les 3 exécutions annulées l'ont été par GitHub : un nouvel envoi sur la même branche remplace l'exécution en cours.
+Les 7 exécutions annulées l'ont été par GitHub : un nouvel envoi sur la même branche remplace l'exécution en cours.
 
 ### Dernière exécution sur `main`
 
 | Point | Valeur |
 |---|---|
-| Exécution | n° 47794406759, commit `45c8215` (fusion de la demande n° 25) |
-| Date | 07/12/2026, de 09 h 52 à 10 h 12 UTC |
-| Durée | 20 minutes |
+| Exécution | n° 47840355040, commit `0ff9631` (fusion de la demande n° 26) |
+| Date | 07/12/2026, de 14 h 18 à 14 h 37 UTC |
+| Durée | 19 minutes |
 | Résultat | ✅ Réussie |
 | Recherche de secrets | ✅ Réussie |
-| Vitest | 86 fichiers, **1 501 tests réussis sur 1 501**, en 293 secondes |
-| Playwright | 249 tests : **246 réussis, 3 ignorés, 0 en échec**, en 13,4 minutes |
+| Vitest | 87 fichiers, **1 507 tests réussis sur 1 507**, en 219 secondes |
+| Playwright | 249 tests : **246 réussis, 3 ignorés, 0 en échec**, en 11,8 minutes |
 
 Les 3 tests ignorés sont prévus : ils ne se jouent que sur le format ordinateur (parcours au clavier, tableau complet).
 

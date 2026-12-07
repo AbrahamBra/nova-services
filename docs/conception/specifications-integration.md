@@ -631,7 +631,7 @@ Les trois fichiers sont réunis dans une seule archive chiffrée. Les fichiers e
 
 ## 10. Contrat prévu : N8N → application (pas construit)
 
-**Statut : spécification seulement.** Rien de ce chapitre n'existe dans le code. Il décrit comment relier le workflow des demandes et l'agent à l'application, pour que le produit n'ait plus qu'un seul endroit où vivent les demandes. C'est le premier jalon de la [roadmap](../business-case.md#roadmap).
+**Statut : spécification seulement.** Rien de ce chapitre n'existe dans le code. Il décrit comment relier le workflow des demandes et l'agent à l'application, pour que le produit n'ait plus qu'un seul endroit où vivent les demandes. C'est l'étape 7 de la [roadmap](../business-case.md#roadmap).
 
 **Principe.** N8N n'écrit plus dans la feuille Google. Il appelle une adresse de l'application, qui enregistre la demande par la même fonction SQL que le formulaire public (`deposer_demande`). La demande reçoit donc une référence `NOVA-AAAA-NNNN`, apparaît dans la liste de l'équipe et suit les mêmes règles de conservation et d'effacement. N8N ne reçoit aucune clé de la base : la règle « le navigateur et les outils extérieurs ne parlent jamais à la base » reste vraie.
 

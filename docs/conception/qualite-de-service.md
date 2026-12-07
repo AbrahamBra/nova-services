@@ -69,7 +69,7 @@ Ces budgets n'existent dans aucun document du projet. Ce sont des **propositions
 | Envoi du formulaire jusqu'à la page de confirmation | Moins de 3 secondes, email compris | Idem |
 | Réponse du webhook, demande complète | Moins de 15 secondes | Relevé des exécutions dans N8N |
 | Réponse du webhook, demande rejetée | Moins de 3 secondes | Idem |
-| Première réponse de l'agent | Moins de 10 secondes | Idem. Relevé du 07/12/2026 : médiane 5,9 s, 95e centile 8,4 s, sur 30 messages en trois passages ; un message à 74 s, à cause d'une écriture lente dans la feuille Google ([rapport d'évaluation](../../n8n/agent/rapport-evaluation.md#latence)) |
+| Première réponse de l'agent | Moins de 10 secondes | Idem. Relevé du 07/12/2026 : réponse complète (pas le premier texte) : médiane 5,7 s, 95e centile 10,9 s, sur 30 messages en trois passages ; un message à 74 s, à cause d'une écriture lente dans la feuille Google ([rapport d'évaluation](../../n8n/agent/rapport-evaluation.md#latence)) |
 | Disponibilité du site | 99 % par mois, de 8 h à 19 h les jours ouvrés : au plus 2 h 30 d'arrêt par mois sur ces heures | Sonde extérieure toutes les 5 minutes, qui n'existe pas encore |
 
 **Pourquoi 99 % et pas plus.** L'application remplace une boîte email et des fichiers : une heure d'arrêt retarde des demandes, elle n'en perd pas, car le mode dégradé est écrit ([indisponibilite.md](../exploitation/indisponibilite.md)). Les offres gratuites utilisées ne garantissent aucune disponibilité. Promettre davantage demanderait des offres payantes et une astreinte, que le [business case](../business-case.md) ne finance pas. Cette cible reste une proposition tant qu'aucune sonde ne la mesure.
@@ -107,8 +107,8 @@ Le serveur écrit aussi des traces courtes dans sa console (codes seulement, jam
 
 | Manque | Conséquence | Ce qu'il faudrait |
 |---|---|---|
-| **Une sonde simple, pas une mesure de disponibilité** | Tâche GitHub « Surveillance », ajoutée le 07/12/2026 : toutes les 15 minutes, elle ouvre la page publique (3 essais) et vérifie que la dernière sauvegarde a moins de 40 heures. En cas d'échec, la tâche est rouge et GitHub envoie un email. Un passage d'essai a réussi le 07/12 ; elle ne tourne à l'heure qu'une fois fusionnée sur `main`. GitHub peut la lancer en retard : elle ne donne pas un pourcentage de disponibilité et ne remplace pas une astreinte | Un service de sonde dédié, avec historique et alerte par SMS |
-| **Aucune alerte si la sauvegarde est absente** | Une nuit sautée ou une tâche suspendue passe inaperçue jusqu'à la vérification mensuelle | Une alerte si aucune sauvegarde depuis 48 heures |
+| **Une sonde simple, pas une mesure de disponibilité** | Tâche GitHub « Surveillance », ajoutée le 07/12/2026 : elle ouvre la page publique (3 essais) et vérifie que la dernière sauvegarde a moins de 40 heures. En cas d'échec, la tâche est rouge ; l'email que GitHub doit alors envoyer n'a jamais été constaté. Fusionnée sur `main` le 07/12/2026, deux passages réussis. Elle est réglée pour toutes les 15 minutes, mais GitHub lance les tâches planifiées de ce dépôt avec plusieurs heures de retard ([relevé](../exploitation/tableau-de-bord.md#4-longlet-actions-de-github)) : elle ne donne pas un pourcentage de disponibilité et ne remplace pas une astreinte | Un service de sonde dédié, avec historique et alerte par SMS |
+| **Alerte de sauvegarde absente : sur GitHub seulement** | Depuis le 07/12/2026, la tâche « Surveillance » est rouge si la dernière sauvegarde a 40 heures ou plus. Si GitHub suspend les tâches planifiées, elle se tait aussi | Une alerte hébergée ailleurs que sur GitHub |
 | **Aucune mesure des temps de réponse** en production | On ne sait pas si le site ralentit | Activer le suivi des performances, ou relever les temps à intervalle fixe |
 | **Aucune alerte d'erreur pour le workflow des demandes** | Une exécution en erreur n'est vue que si on ouvre N8N | Brancher le workflow sur « Alertes d'erreur », puis le tester |
 | **Un seul canal d'alerte pour N8N** : Telegram | Si Telegram est en panne, aucune alerte ne part | Un second canal |
@@ -174,7 +174,7 @@ La résilience est la capacité à continuer de rendre le service quand une dép
 | Erreur de l'agent : alerte Telegram | ✅ Test n° 12 |
 | Validation refusée : rien n'est envoyé | ✅ Test n° 9 |
 | Retour à la version précédente | ✅ Essai réel du 06/11/2026 |
-| Restauration dans une base de test | ✅ Essai du 10/11/2026 |
+| Restauration dans une base de test | ✅ Essais du 10/11 et du 07/12/2026 |
 | **Exercice de panne simulée** de l'application | ❌ Pas encore fait ([indisponibilite.md](../exploitation/indisponibilite.md#exercice-de-panne-simulée)) |
 | **Panne de Supabase, de Netlify ou de Telegram** | ❌ Jamais provoquée ni simulée |
 
@@ -222,10 +222,10 @@ Ces mesures sont couvertes par les tests automatiques de l'application (dossiers
 | Rapidité de la liste (NFR-7) | ✅ Mesurée, largement sous la cible, en développement |
 | Temps de dépôt et de recherche par un utilisateur (SM-1, SM-3) | ❌ Non mesurés |
 | Temps de réponse en production et du webhook | ❌ Non mesurés |
-| Temps de réponse de l'agent | 🟠 Mesuré sur 30 messages : médiane 5,9 s, sous la cible de 10 s ; un message à 74 s |
+| Temps de réponse de l'agent | 🟠 Mesuré sur 30 messages : médiane 5,7 s, sous la cible de 10 s ; 95e centile 10,9 s, au-dessus ; un message à 74 s |
 | Disponibilité cible | 🟠 Proposée (99 % en heures ouvrées), pas mesurée : la sonde alerte, elle ne calcule pas de pourcentage |
 | Suivi des erreurs de l'application | ✅ En place, sans donnée personnelle |
-| Détection d'un site coupé | 🟠 Tâche « Surveillance » toutes les 15 minutes, essayée le 07/12 ; active après fusion sur `main` |
+| Détection d'un site coupé | 🟠 Tâche « Surveillance », fusionnée le 07/12 ; lancée par GitHub avec plusieurs heures de retard |
 | Alerte sur sauvegarde absente | 🟠 Même tâche : rouge si la dernière sauvegarde a 40 heures ou plus ; active après fusion sur `main` |
 | Un email en échec n'annule pas l'action | ✅ En place et testé |
 | Le workflow survit à une panne du modèle | ✅ En place et observé |

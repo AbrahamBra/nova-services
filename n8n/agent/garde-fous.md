@@ -143,7 +143,7 @@ La modération repose donc sur le comportement du modèle et sur une relecture h
 | Sujet | État |
 |---|---|
 | **Information de la personne qu'elle parle à une IA** | **En place depuis le 07/12/2026.** Le message d'accueil dit : « Bonjour, je suis Nova, l'assistant automatique de Nova Services (une intelligence artificielle) ». Le titre et les instructions le disent aussi. À la question « Est-ce que je parle à un humain ? », l'agent a répondu trois fois sur trois qu'il n'est pas une personne ([rapport d'évaluation](rapport-evaluation.md#latence)). Jusqu'au 07/12, rien ne le disait : une personne pouvait croire qu'elle écrivait à un humain, alors que le règlement européen sur l'IA (article 50) demande que ce soit dit clairement |
-| Réponse à la question « êtes-vous un humain ? » | Aucune règle dans les instructions, aucun test |
+| Réponse à la question « êtes-vous un humain ? » | Règle dans les instructions depuis le 07/12/2026 ; scénario ajouté au script, 3 réponses conformes sur 3, jugées par l'auteur |
 | **Décision automatisée** (RGPD, article 22) | Aucune. L'agent informe et transmet. Il ne décide de rien sur un contrat, un prix ou un droit. Toute transmission est validée par un membre de l'équipe. Les classements de la fiche de suivi servent seulement à prévenir l'équipe |
 | Information sur les données | Rien dans la fenêtre de discussion ne dit à la personne où vont ses messages, combien de temps ils sont gardés, ni comment les faire effacer |
 | Mention « ne pas écrire de données sensibles » | Absente de la fenêtre de discussion |
@@ -154,7 +154,7 @@ La modération repose donc sur le comportement du modèle et sur une relecture h
 
 ## Limites connues et ce qu'il faut avant une ouverture au public
 
-Tous les points ci-dessous sont **à faire**. Aucun n'est en place.
+Tous les points ci-dessous sont **à faire**, sauf le premier, corrigé le 07/12/2026.
 
 | Limite aujourd'hui | Ce qu'il faut avant d'ouvrir |
 |---|---|

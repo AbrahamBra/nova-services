@@ -49,7 +49,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 ### 8. La roadmap
 
 - **À dire** : « Six jalons livrés, du cadrage le 3 novembre à l'agent le 16. Pour la suite, rien de réel n'entre dans l'application avant la continuité prouvée, la conformité et la double authentification. »
-- **Limite** : « Ma règle “une mise en ligne, un numéro de version” n'a pas été tenue : deux numéros pour 19 mises en ligne. »
+- **Limite** : « Ma règle “une mise en ligne, un numéro de version” n'a pas été tenue : deux numéros pour 20 fusions. »
 
 ### 9. Des parcours aux écrans
 
@@ -101,7 +101,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 
 ### 16. Évaluation de l'agent
 
-- **À dire** : « 4 réponses justes sur 4, aucune réponse inventée sur 3 pièges, aucune transmission sans validation. Il annonce qu'il est une IA, trois fois sur trois. Temps de réponse médian : 5,9 secondes. »
+- **À dire** : « 4 réponses justes sur 4, aucune réponse inventée sur 3 pièges, aucune transmission sans validation. Il annonce qu'il est une IA, trois fois sur trois. Temps de réponse médian : 5,7 secondes. »
 - **Limite** : « J'ai écrit ces scénarios moi-même. C'est une recette, pas une preuve statistique. »
 - **Histoire à raconter** : « En rejouant les tests le 7 décembre, 2 fiches de suivi sur 13 étaient coupées : la réflexion du modèle comptait dans un plafond trop bas. Corrigé, puis 26 exécutions sans erreur. »
 
@@ -109,8 +109,8 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 
 ### 17. Tests et qualité
 
-- **À dire** : « 1 501 tests du code et de la base, 246 dans un vrai navigateur, 30 contrôles d'accessibilité. Une fusion est refusée tant que les tests ne sont pas verts. »
-- **Limite** : « 14 exécutions sur 78 ont été rouges, surtout des tests instables sur une base partagée. Un test reste inexpliqué. Pas testés : la charge, les utilisateurs réels, Firefox et Safari, l'intrusion. »
+- **À dire** : « 1 507 tests du code et de la base, 246 dans un vrai navigateur, 30 contrôles d'accessibilité. Une fusion est refusée tant que les tests ne sont pas verts. »
+- **Limite** : « 14 exécutions sur 90 ont été rouges, surtout des tests instables sur une base partagée. Un test reste inexpliqué. Pas testés : la charge, les utilisateurs réels, Firefox et Safari, l'intrusion. »
 
 ### 18. Sécurité
 
@@ -139,7 +139,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 ### 22. Exploitation et support
 
 - **À dire** : « Chaque besoin de suivi a son outil : le tableau de bord pour les demandes, Sentry pour les erreurs, les tâches GitHub pour les tests et les sauvegardes. Le support a deux niveaux. »
-- **Limite** : « Pas de tableau de bord unique. Une tâche vérifie toutes les 15 minutes que le site répond et que la sauvegarde est récente, mais ce n'est ni une mesure de disponibilité ni une astreinte. »
+- **Limite** : « Pas de tableau de bord unique. Une tâche vérifie que le site répond et que la sauvegarde est récente. Elle est réglée pour toutes les 15 minutes, mais GitHub la lance avec des heures de retard : ce n'est ni une mesure de disponibilité ni une astreinte. »
 
 ## Bilan
 

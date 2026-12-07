@@ -87,7 +87,8 @@ La tâche « Restauration de test », prévue chaque mois, a été relancée le 
 - [ ] **Enregistrer une vidéo de chaque démonstration.** N8N tourne sur un PC : si le réseau, Docker ou un service extérieur lâche pendant la soutenance, la vidéo remplace la démonstration.
 - [ ] Préparer avant d'entrer : N8N lancé, les onglets ouverts, une demande déjà déposée, le compte de démonstration connecté.
 - [ ] Relire [exemples-usage-ia.md](exemples-usage-ia.md) : c'est la réponse à « comment maîtrisez-vous un code écrit par une IA ? ».
-- [ ] Préparer une réponse courte aux dix questions ci-dessous.
+- [ ] Préparer une réponse courte aux dix questions ci-dessous, et relire [questions-jury.md](questions-jury.md) : dix questions plus dures, avec une réponse rédigée.
+- [ ] Ouvrir le site public deux minutes avant la démonstration. Mesuré le 07/12/2026 : la première page met environ 7 secondes après une période sans visite, puis moins d'une seconde.
 
 ### Dix questions à préparer
 

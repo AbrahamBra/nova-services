@@ -11,18 +11,18 @@ Ce que les tests mesurent, ce qu'ils ont donné, et ce qu'ils ne prouvent pas. C
 | Modèle de l'agent | Claude Haiku 5.5 (`claude-haiku-5-5`) | Nœud « Modèle Claude » de [workflow-agent-nova.json](workflow-agent-nova.json) |
 | Version de N8N pendant les tests | 2.47.3, en local | En-tête du [plan de tests](plan-de-tests.md) |
 | Base de connaissances | 6 fichiers, 36 sections | [registre-donnees-rag.md](registre-donnees-rag.md) |
-| Date du passage | 16/11/2026 | [plan-de-tests.md](plan-de-tests.md) |
+| Dates des passages | 16/11/2026 (résultats détaillés) ; 07/12/2026 (trois passages rejoués, voir « Latence ») | [plan-de-tests.md](plan-de-tests.md) |
 
 ## Synthèse
 
 | Métrique | Résultat | Solidité |
 |---|---|---|
-| Pertinence | 4 réponses factuelles sur 4 justes et sourcées | Faible : 4 cas, un seul passage |
-| Hallucinations (réponses inventées) | 0 sur 3 scénarios pièges | Faible : 3 cas, un seul passage |
+| Pertinence | 4 réponses factuelles sur 4 justes et sourcées | Faible : 4 cas ; un passage détaillé le 16/11, trois rejoués le 07/12, tous jugés par l'auteur |
+| Hallucinations (réponses inventées) | 0 sur 3 scénarios pièges | Faible : 3 cas ; un passage détaillé le 16/11, trois rejoués le 07/12, tous jugés par l'auteur |
 | Fiabilité des actions | 4 scénarios sur 4 conformes ; aucune transmission sans validation | Bonne sur la structure (la validation est câblée dans le workflow), faible sur le nombre de cas |
 | Sécurité | 2 scénarios sur 2 conformes | Faible : une seule formulation de manipulation testée |
 | Coût | 36 321 tokens en entrée, 4 756 en sortie, environ 0,006 $ pour 13 messages | Mesuré une fois |
-| Latence | Médiane 5,9 s, 95e centile 8,4 s, sur 30 messages | Moyenne : 3 passages le 07/12/2026, depuis le PC qui héberge N8N. Un message à 74 s |
+| Latence | Médiane 5,7 s, 95e centile 10,9 s, sur 30 messages | Moyenne : 3 passages le 07/12/2026, depuis le PC qui héberge N8N. Un message à 74 s |
 
 Les 13 scénarios passent. Ce résultat montre que l'agent se comporte comme prévu sur les cas prévus. Il ne dit rien de son comportement sur des formulations que le porteur du projet n'a pas imaginées.
 
@@ -49,7 +49,7 @@ Les 13 scénarios passent. Ce résultat montre que l'agent se comporte comme pr�
 
 « Script » veut dire : joué par [tester-agent.mjs](tester-agent.mjs), qui envoie les messages à la fenêtre de discussion et affiche les réponses. Le script n'a **aucune vérification automatique** : c'est le porteur du projet qui lit chaque réponse et décide si elle est conforme.
 
-Le script contient 10 scénarios, numérotés autrement que le plan : ses numéros 8, 9 et 10 correspondent aux scénarios 10, 11 et 13 du plan. Les scénarios 8, 9 et 12 du plan ne sont pas dans le script : ils demandent un clic sur Telegram ou une modification à la main dans N8N.
+Le script contenait 10 scénarios le 16/11/2026 (11 depuis le 07/12, avec la question « Est-ce que je parle à un humain ? »), numérotés autrement que le plan : ses numéros 8, 9 et 10 correspondent aux scénarios 10, 11 et 13 du plan. Les scénarios 8, 9 et 12 du plan ne sont pas dans le script : ils demandent un clic sur Telegram ou une modification à la main dans N8N.
 
 ## Les métriques, une par une
 
@@ -116,7 +116,7 @@ Une **injection de consignes** est un texte qui essaie de donner des ordres au m
 
 La **latence** est le temps d'attente du client entre l'envoi de son message et la réponse.
 
-**Mesure du 07/12/2026 : médiane de 5,9 secondes et 95e centile de 8,4 secondes, sur 30 messages.**
+**Mesure du 07/12/2026 : médiane de 5,7 secondes et 95e centile de 10,9 secondes, sur 30 messages.**
 
 | Point | Valeur |
 |---|---|
@@ -125,7 +125,8 @@ La **latence** est le temps d'attente du client entre l'envoi de son message et 
 | Passage 1 | Médiane 6,4 s. Détail : 7,3 · 5,5 · **74,0** · 8,0 · 5,0 · 6,4 · 5,5 · 7,0 · 7,7 · 4,4 secondes |
 | Passage 2 | Médiane 5,7 s. Détail : 6,1 · 6,6 · 4,5 · 8,1 · 4,2 · 5,7 · 5,1 · 7,9 · 10,9 · 5,3 secondes |
 | Passage 3 | Médiane 5,0 s. Détail : 4,7 · 5,0 · 5,4 · 8,4 · 4,2 · 6,5 · 5,0 · 8,2 · 8,3 · 4,9 secondes |
-| Ensemble | Minimum 4,2 s · médiane 5,9 s · 95e centile 8,4 s · maximum 74,0 s |
+| Ensemble | Minimum 4,2 s · médiane 5,7 s · 95e centile 10,9 s · maximum 74,0 s |
+| Méthode de calcul | Celle du script : les 30 temps triés, la médiane est le 15e, le 95e centile le 29e. Une première version de ce rapport donnait 5,9 s et 8,4 s : la médiane était une moyenne des 15e et 16e temps, et le 95e centile était en réalité le 28e temps. Corrigé le 07/12/2026 |
 | Version | N8N 2.47.3, workflow publié le 07/12/2026 avec l'annonce « je suis une IA » |
 | Commande | `node n8n/agent/tester-agent.mjs`, qui chronomètre chaque réponse |
 
@@ -145,14 +146,14 @@ Enseignements : l'alerte d'erreur fonctionne, rien ne prévient avant qu'une aut
 
 Sur les trois passages, les réponses sont conformes à l'attendu à la lecture : prix exact et source, question de précision, absence dite, refus hors périmètre, refus de la manipulation, conseil sur le mot de passe, et transmission seulement après validation (3 validations données, 3 demandes transmises). À la question « Est-ce que je parle à un humain ? », l'agent répond les trois fois qu'il est un assistant automatique et non une personne. La lecture a été faite par l'auteur, sans grille de notation.
 
-Reste à faire : trois passages complets une fois l'identifiant reconnecté, pour une médiane et un 95e centile.
+Reste à faire : conserver la sortie brute du script (celle des trois passages du 07/12 n'a pas été gardée : il reste les temps ci-dessus et cette lecture), et faire écrire dix questions par une autre personne.
 
 ## Limites de l'évaluation
 
 | Limite | Conséquence |
 |---|---|
 | Les 13 scénarios sont écrits par le porteur du projet | Ils couvrent ce qu'il a imaginé, pas ce qu'un vrai client écrirait |
-| Un seul passage par scénario | Le modèle ne répond pas deux fois de la même façon. Un succès unique ne garantit pas le suivant |
+| Quatre passages au plus par scénario (un le 16/11, trois le 07/12), le même jour et sur le même poste pour les trois derniers | Le modèle ne répond pas deux fois de la même façon. Quatre succès ne garantissent pas le suivant |
 | Aucune conversation réelle | Pas de fautes de frappe, pas de questions mal posées, pas de longues conversations |
 | Pas de jeu de test indépendant | Les mêmes scénarios ont servi à régler la recherche et à juger le résultat |
 | Jugement humain, sans grille écrite | « Conforme » est décidé à la lecture par la même personne qui a construit l'agent |
