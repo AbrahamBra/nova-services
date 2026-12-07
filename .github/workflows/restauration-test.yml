@@ -324,6 +324,7 @@ jobs:
         run: |
           debut=$(date +%s)
           dossier="$RUNNER_TEMP/restauration"
+          erreurs="$RUNNER_TEMP/erreurs-restauration"
           # Une seule transaction, arrêt à la première erreur. VERBOSITY=sqlstate
           # et SHOW_CONTEXT=never : en cas d'erreur, seul le code est affiché
           # (jamais une valeur de la sauvegarde).
@@ -336,7 +337,23 @@ jobs:
               --file "$dossier/structure.sql" \
               --command 'SET session_replication_role = replica' \
               --file "$dossier/donnees.sql" \
-              --dbname "$BASE_JETABLE" > /dev/null; then
+              --dbname "$BASE_JETABLE" > /dev/null 2> "$erreurs"; then
+            cat "$erreurs" >&2
+            # Diagnostic sans donnée : nom de la table et des colonnes que la
+            # base jetable ne connaît pas. Seul l'en-tête COPY est lu, jamais
+            # une ligne de valeurs.
+            ligne=$(grep -oE 'donnees[.]sql:[0-9]+' "$erreurs" | head -1 | cut -d: -f2)
+            if [ -n "$ligne" ]; then
+              entete=$(head -n "$ligne" "$dossier/donnees.sql" | grep -E '^COPY "[a-z_0-9]+"[.]"[a-z_0-9]+" [(]"[a-z_0-9", ]+[)] FROM stdin;$' | tail -1)
+              if [ -n "$entete" ]; then
+                schema=$(printf '%s' "$entete" | cut -d'"' -f2)
+                table=$(printf '%s' "$entete" | cut -d'"' -f4)
+                printf '%s' "$entete" | cut -d'(' -f2 | cut -d')' -f1 | tr -d '" ' | tr ',' '[\n*]' | sort > "$RUNNER_TEMP/colonnes-sauvegarde"
+                psql --quiet --no-psqlrc --tuples-only --no-align --dbname "$BASE_JETABLE" --command "select column_name from information_schema.columns where table_schema = '$schema' and table_name = '$table'" | sort > "$RUNNER_TEMP/colonnes-jetable" || true
+                absentes=$(comm -23 "$RUNNER_TEMP/colonnes-sauvegarde" "$RUNNER_TEMP/colonnes-jetable" | paste -sd' ' -)
+                echo "::error::Ligne $ligne de donnees.sql, table $schema.$table : colonne(s) de la sauvegarde absente(s) de la base jetable : ${absentes:-aucune trouvée}"
+              fi
+            fi
             echo "::error::Restauration interrompue à la première erreur (code SQL ci-dessus) : rien n'a été gardé."
             exit 1
           fi
