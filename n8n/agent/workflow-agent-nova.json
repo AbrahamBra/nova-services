@@ -186,7 +186,7 @@
           "value": "claude-haiku-5-5"
         },
         "options": {
-          "maxTokensToSample": 512,
+          "maxTokensToSample": 2048,
           "temperature": 1
         }
       }

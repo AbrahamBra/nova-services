@@ -79,7 +79,7 @@ Il n'existe **aucun masquage** des données sensibles avant l'enregistrement. Le
 
 | Risque | Mesure | Où | Test |
 |---|---|---|---|
-| Une réponse sans fin, un coût qui s'envole | 1 024 tokens au plus par réponse de l'agent, 512 pour la fiche de suivi (un token est l'unité de texte du modèle) | Réglage des nœuds « Modèle Claude » et « Modèle Claude (fiche) » | Coût mesuré : environ 0,0005 $ par message |
+| Une réponse sans fin, un coût qui s'envole | 1 024 tokens au plus par réponse de l'agent, 2 048 pour la fiche de suivi (un token est l'unité de texte du modèle) | Réglage des nœuds « Modèle Claude » et « Modèle Claude (fiche) » | Coût mesuré : environ 0,0005 $ par message |
 | L'agent tourne en boucle sur ses outils | 6 étapes au plus par message. Deux relances de recherche au plus | Réglage (`maxIterations: 6`) ; instruction, règle 1 | Aucun test |
 | La conversation grossit sans limite | Mémoire limitée aux 10 derniers échanges | Réglage du nœud « Mémoire de la conversation » | Aucun test |
 | La validation reste en attente | 30 minutes au plus | Réglage du nœud de validation | **Aucun test** du dépassement |
@@ -142,7 +142,7 @@ La modération repose donc sur le comportement du modèle et sur une relecture h
 
 | Sujet | État |
 |---|---|
-| **Information de la personne qu'elle parle à une IA** | **Pas explicite.** Le message d'accueil de la fenêtre est : « Bonjour, je suis Nova, l'assistant de Nova Services. Comment puis-je vous aider ? ». Le titre est « Nova — assistant de Nova Services ». Les instructions système disent « Tu es Nova, l'assistant en ligne de Nova Services ». Les mots « IA », « intelligence artificielle », « automatique » ou « robot » n'apparaissent ni dans l'accueil ni dans les instructions. Une personne peut croire qu'elle écrit à un humain. Le règlement européen sur l'IA (article 50) demande que ce soit dit clairement. **Corrigé dans les fichiers le 07/12/2026** (accueil, titre et instructions disent « assistant automatique, une intelligence artificielle ») : le workflow régénéré reste à réimporter dans N8N et à tester |
+| **Information de la personne qu'elle parle à une IA** | **En place depuis le 07/12/2026.** Le message d'accueil dit : « Bonjour, je suis Nova, l'assistant automatique de Nova Services (une intelligence artificielle) ». Le titre et les instructions le disent aussi. À la question « Est-ce que je parle à un humain ? », l'agent a répondu trois fois sur trois qu'il n'est pas une personne ([rapport d'évaluation](rapport-evaluation.md#latence)). Jusqu'au 07/12, rien ne le disait : une personne pouvait croire qu'elle écrivait à un humain, alors que le règlement européen sur l'IA (article 50) demande que ce soit dit clairement |
 | Réponse à la question « êtes-vous un humain ? » | Aucune règle dans les instructions, aucun test |
 | **Décision automatisée** (RGPD, article 22) | Aucune. L'agent informe et transmet. Il ne décide de rien sur un contrat, un prix ou un droit. Toute transmission est validée par un membre de l'équipe. Les classements de la fiche de suivi servent seulement à prévenir l'équipe |
 | Information sur les données | Rien dans la fenêtre de discussion ne dit à la personne où vont ses messages, combien de temps ils sont gardés, ni comment les faire effacer |
@@ -158,7 +158,7 @@ Tous les points ci-dessous sont **à faire**. Aucun n'est en place.
 
 | Limite aujourd'hui | Ce qu'il faut avant d'ouvrir |
 |---|---|
-| L'agent ne disait pas qu'il est une IA | Écrit dans le message d'accueil et les instructions le 07/12/2026. Reste à réimporter le workflow et à tester la question « êtes-vous un humain ? » |
+| L'agent ne disait pas qu'il est une IA | Corrigé et publié dans N8N le 07/12/2026. Testé : 3 réponses conformes sur 3 à la question « Est-ce que je parle à un humain ? » |
 | Aucune information sur les données dans la fenêtre | Une phrase et un lien : où vont les messages, combien de temps, comment les faire effacer, ne pas écrire de mot de passe |
 | Le message est enregistré tel quel, mot de passe compris | Masquer les données sensibles reconnaissables (numéros de carte, mots de passe annoncés comme tels) avant le journal et avant Telegram |
 | Aucun filtre de modération, aucun test de contenu abusif | Un contrôle des entrées et des sorties, une catégorie « abusif » dans la fiche, et des scénarios de test dédiés |
@@ -174,4 +174,4 @@ Tous les points ci-dessous sont **à faire**. Aucun n'est en place.
 | Aucun plafond de dépense visible | Une limite mensuelle chez le fournisseur du modèle, et une alerte |
 | La feuille Google est modifiable par qui y a accès, et l'autorisation donnée à N8N couvre toutes les feuilles du compte | Un journal en ajout seulement, et un compte Google réservé à cet usage |
 | Une seule personne valide, sur un seul canal | Dire qui valide en son absence, et ce que devient une demande restée 30 minutes sans réponse |
-| 13 scénarios, un seul passage, pas de conversation réelle, latence mesurée une seule fois | Le plan d'évaluation continue de [rapport-evaluation.md](rapport-evaluation.md#plan-dévaluation-continue-proposition-non-réalisée) |
+| Scénarios écrits par l'auteur, trois passages le même jour, pas de conversation réelle | Le plan d'évaluation continue de [rapport-evaluation.md](rapport-evaluation.md#plan-dévaluation-continue-proposition-non-réalisée) |

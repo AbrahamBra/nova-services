@@ -58,7 +58,7 @@ Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont p
 | Application ou fonction IA opérationnelle | 🟠 | [Agent Nova](../n8n/agent/README.md) : fonctionne en local, démonstration en direct. Pas de lien public |
 | Rapport d'évaluation : pertinence, hallucinations, latence, coût | 🟠 | [rapport-evaluation.md](../n8n/agent/rapport-evaluation.md) ; [plan de tests de l'agent](../n8n/agent/plan-de-tests.md) |
 | Registre des données et de l'index RAG, gouvernance | 🟠 | [registre-donnees-rag.md](../n8n/agent/registre-donnees-rag.md). Recherche par mots-clés, sans base vectorielle ; règles de gouvernance écrites, pas toutes en place |
-| Dossier des garde-fous et de la conformité | 🟠 | Validation humaine en place et testée ; pas de modération, pas de masquage ; l'annonce « je suis une IA » est écrite dans les fichiers, pas encore réimportée ni testée. [garde-fous.md](../n8n/agent/garde-fous.md) ; [instructions système](../n8n/agent/instructions-systeme.md) ; [cadrage](../n8n/agent/cadrage.md) |
+| Dossier des garde-fous et de la conformité | 🟠 | Validation humaine en place et testée ; annonce « je suis une IA » en place et testée le 07/12 ; pas de modération, pas de masquage. [garde-fous.md](../n8n/agent/garde-fous.md) ; [instructions système](../n8n/agent/instructions-systeme.md) ; [cadrage](../n8n/agent/cadrage.md) |
 
 ## Dans l'ordre de la présentation
 

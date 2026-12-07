@@ -177,7 +177,7 @@ noeuds.push(
   }),
   noeud("a1000000-0000-4000-8000-000000000009", "Modèle Claude (fiche)", "@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.6, [720, -40], {
     model: { __rl: true, mode: "id", value: MODELE },
-    options: { maxTokensToSample: 512, temperature: 1 },
+    options: { maxTokensToSample: 2048, temperature: 1 },
   }),
   noeud("a1000000-0000-4000-8000-000000000010", "Format de la fiche", "@n8n/n8n-nodes-langchain.outputParserStructured", 1.3, [900, -40], {
     schemaType: "manual",

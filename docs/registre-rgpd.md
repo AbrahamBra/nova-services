@@ -144,7 +144,7 @@ Tous sont à lever avant le premier dépôt d'un vrai client.
 | Aucune durée pour la feuille Google et Telegram | Conservation sans limite | À fixer avant d'ouvrir l'agent |
 | Telegram reçoit des données de clients | Transfert sans garantie | Valider dans l'application, ou n'envoyer que la référence |
 | Demandes de contrôle restées en production | Données d'essai dans la base | Les effacer par l'écran d'effacement |
-| L'agent ne dit pas qu'il est une IA | La personne peut croire qu'elle écrit à un humain (règlement sur l'IA, article 50) | Écrit dans les fichiers le 07/12/2026 ; reste à réimporter le workflow dans N8N et à tester |
+| L'agent ne disait pas qu'il est une IA | La personne pouvait croire qu'elle écrivait à un humain (règlement sur l'IA, article 50) | **Corrigé le 07/12/2026** : accueil, titre et instructions publiés dans N8N ; 3 réponses conformes sur 3 au test |
 | Aucune mention sur les données sensibles | Le champ libre peut en recevoir | Une phrase sous le champ « description » |
 | Aucune note d'information pour les membres | Ils ne savent pas que leurs actions sont tracées | Note remise avec l'invitation |
 | Aucune procédure pour l'accès, la rectification, l'opposition et la limitation | Demande traitée à la main, sans mode d'emploi | Fiche d'une page pour l'administrateur |

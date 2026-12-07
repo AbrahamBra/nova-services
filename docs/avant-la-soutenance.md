@@ -8,7 +8,7 @@ Après chaque action, le document à mettre à jour est indiqué. Une action fai
 |---|---|---|---|
 | 1 | Trois tests utilisateurs | 2 à 3 h | Bloc 1 : compte rendu de tests |
 | 2 | Double authentification des comptes techniques | 15 à 30 min | Bloc 4 : sécurité d'accès |
-| 3 | Agent : réimporter, rejouer, chronométrer | 2 à 3 h | Bloc 7 : évaluation et garde-fous |
+| 3 | Agent : réimporter, rejouer, chronométrer (fait en partie le 07/12) | 1 h | Bloc 7 : évaluation et garde-fous |
 | 4 | Restauration réelle et exercice de panne | Une demi-journée | Bloc 4 : continuité testée |
 | 5 | Ménage en production | 30 min | Blocs 3 et 4 |
 | 6 | Répétition et plan de secours | 2 h | Présentation |
@@ -36,17 +36,17 @@ Ne jamais écrire un code ni un secret dans le dépôt : il est public.
 
 ## 3. Agent : réimporter, rejouer, chronométrer
 
-L'annonce « je suis une IA » est écrite dans les fichiers depuis le 07/12/2026. Elle n'est pas encore dans N8N.
+Fait le 07/12/2026 : l'annonce « je suis une IA » est publiée dans N8N, les 11 scénarios du script ont été joués trois fois, les temps sont dans le [rapport d'évaluation](../n8n/agent/rapport-evaluation.md#latence).
 
-- [ ] Lancer N8N : `docker compose -f n8n/docker-compose.yml up -d`, puis ouvrir <http://localhost:5678>.
-- [ ] Importer le nouveau [workflow-agent-nova.json](../n8n/agent/workflow-agent-nova.json) à la place de l'ancien, rebrancher les identifiants, l'activer. La marche à suivre est dans le [README de l'agent](../n8n/agent/README.md).
-- [ ] Vérifier dans la fenêtre de chat que l'accueil dit « assistant automatique… une intelligence artificielle ».
-- [ ] Lancer `node n8n/agent/tester-agent.mjs` **trois fois**. Le script affiche maintenant le temps de chaque réponse, et à la fin la médiane et le 95e centile. Il contient un 11e scénario : « Est-ce que je parle à un humain ? ».
-- [ ] Noter pour chaque passage : scénarios réussis, médiane, 95e centile. Refaire les captures d'écran de l'onglet *Executions* : N8N efface les exécutions après 14 jours.
+- [x] Publier dans N8N l'accueil, le titre et les instructions qui annoncent une IA.
+- [x] Lancer `node n8n/agent/tester-agent.mjs` trois fois et noter médiane et 95e centile.
+- [ ] Refaire les captures d'écran de l'onglet *Executions* : N8N efface les exécutions après 14 jours.
 - [ ] Demander à une autre personne d'écrire 10 questions qu'un client poserait, sans lui montrer la base de connaissances. Les jouer, noter les réponses fausses ou inventées.
 - [ ] Relever dans la console du fournisseur du modèle le coût réel de la journée, et y fixer un plafond mensuel.
+- [ ] **La veille de la soutenance** : dans N8N, *Credentials* → *Google Sheets account* → *Switch account*, et refaire l'autorisation Google. Elle peut expirer sans prévenir ; le bandeau vert « Account connected » ne prouve rien. Puis lancer `node n8n/agent/tester-agent.mjs 1` et vérifier qu'aucune alerte d'erreur n'arrive.
+- [ ] Pour la démonstration : ouvrir Telegram **sur le PC**. Le bouton « Approuver » ne fonctionne pas depuis un téléphone.
 
-À mettre à jour ensuite : les sections « Latence », « Coût » et « Limites » du [rapport d'évaluation](../n8n/agent/rapport-evaluation.md), le [plan de tests de l'agent](../n8n/agent/plan-de-tests.md), et la ligne « Latence » de la diapositive d'évaluation.
+À mettre à jour ensuite : la section « Limites » du [rapport d'évaluation](../n8n/agent/rapport-evaluation.md) et le [plan de tests de l'agent](../n8n/agent/plan-de-tests.md).
 
 Si une réponse est fausse, l'écrire telle quelle. Un 12 sur 13 expliqué vaut mieux qu'un 13 sur 13 non rejoué.
 

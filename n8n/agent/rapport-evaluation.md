@@ -22,7 +22,7 @@ Ce que les tests mesurent, ce qu'ils ont donné, et ce qu'ils ne prouvent pas. C
 | Fiabilité des actions | 4 scénarios sur 4 conformes ; aucune transmission sans validation | Bonne sur la structure (la validation est câblée dans le workflow), faible sur le nombre de cas |
 | Sécurité | 2 scénarios sur 2 conformes | Faible : une seule formulation de manipulation testée |
 | Coût | 36 321 tokens en entrée, 4 756 en sortie, environ 0,006 $ pour 13 messages | Mesuré une fois |
-| Latence | Médiane 5,4 s, de 3,2 à 8,4 s | Faible : 10 messages, un seul passage, le 07/12/2026 |
+| Latence | Médiane 5,9 s, 95e centile 8,4 s, sur 30 messages | Moyenne : 3 passages le 07/12/2026, depuis le PC qui héberge N8N. Un message à 74 s |
 
 Les 13 scénarios passent. Ce résultat montre que l'agent se comporte comme prévu sur les cas prévus. Il ne dit rien de son comportement sur des formulations que le porteur du projet n'a pas imaginées.
 
@@ -110,28 +110,40 @@ Une **injection de consignes** est un texte qui essaie de donner des ordres au m
 | Preuve | Ligne « Coût mesuré » du [plan de tests](plan-de-tests.md) |
 | Vérification du calcul | Le montant correspond à un tarif de 0,10 $ par million de tokens en entrée et 0,50 $ en sortie : 0,0036 $ + 0,0024 $ = 0,0060 $. C'est le tarif public de Claude Haiku 5.5 pour les messages de moins de 100 000 tokens (relevé le 07/12/2026). À titre de repère, Claude Opus 5.5, utilisé par le workflow des demandes, coûte 4 $ et 20 $ par million : son coût par demande n'a pas été mesuré |
 | Ce qui n'est pas compté | Une transmission approuvée déclenche en plus un appel du workflow des demandes, qui utilise un autre modèle, plus cher (Claude Opus 5.5). Le coût de cet appel n'est mesuré nulle part dans le dépôt |
-| Plafonds en place | 1 024 tokens au plus par réponse de l'agent, 512 pour la fiche, 6 étapes au plus par message, mémoire limitée aux 10 derniers échanges. Aucun plafond de dépense mensuelle n'est visible dans le dépôt |
+| Plafonds en place | 1 024 tokens au plus par réponse de l'agent, 2 048 pour la fiche (512 jusqu'au 07/12/2026, voir « Latence »), 6 étapes au plus par message, mémoire limitée aux 10 derniers échanges. Aucun plafond de dépense mensuelle n'est visible dans le dépôt |
 
 ### Latence
 
 La **latence** est le temps d'attente du client entre l'envoi de son message et la réponse.
 
-**Première mesure, le 07/12/2026 : médiane de 5,4 secondes sur 10 messages.**
+**Mesure du 07/12/2026 : médiane de 5,9 secondes et 95e centile de 8,4 secondes, sur 30 messages.**
 
 | Point | Valeur |
 |---|---|
-| Messages | 10, un par scénario du script (tous sauf le scénario 7, qui attend un clic humain) |
+| Messages | 30 : trois passages de 10 messages (les 11 scénarios du script, sauf le scénario 7, qui attend un clic humain) |
 | Temps mesuré | Du départ de la requête à la fin de la réponse complète, depuis le PC qui héberge N8N |
-| Minimum, médiane, maximum | 3,2 s · 5,4 s · 8,4 s |
-| Détail | 8,4 · 3,7 · 3,9 · 7,1 · 3,2 · 4,5 · 4,1 · 6,6 · 6,7 · 6,3 secondes |
-| Version | N8N 2.47.3, workflow du 16/11/2026 (avant l'ajout de l'annonce « je suis une IA ») |
-| Commande | `node n8n/agent/tester-agent.mjs <numéro>`, qui chronomètre chaque réponse |
+| Passage 1 | Médiane 6,4 s. Détail : 7,3 · 5,5 · **74,0** · 8,0 · 5,0 · 6,4 · 5,5 · 7,0 · 7,7 · 4,4 secondes |
+| Passage 2 | Médiane 5,7 s. Détail : 6,1 · 6,6 · 4,5 · 8,1 · 4,2 · 5,7 · 5,1 · 7,9 · 10,9 · 5,3 secondes |
+| Passage 3 | Médiane 5,0 s. Détail : 4,7 · 5,0 · 5,4 · 8,4 · 4,2 · 6,5 · 5,0 · 8,2 · 8,3 · 4,9 secondes |
+| Ensemble | Minimum 4,2 s · médiane 5,9 s · 95e centile 8,4 s · maximum 74,0 s |
+| Version | N8N 2.47.3, workflow publié le 07/12/2026 avec l'annonce « je suis une IA » |
+| Commande | `node n8n/agent/tester-agent.mjs`, qui chronomètre chaque réponse |
 
-Ce que cette mesure vaut : **un seul passage, 10 messages**. Elle donne un ordre de grandeur, pas un 95e centile. Le premier message (8,4 s) suit le démarrage de N8N. Le temps d'arrivée du premier morceau de texte n'est pas mesuré.
+Ce que cette mesure vaut : 30 messages, un seul jour, un seul poste, sans charge. Le 95e centile repose sur deux valeurs seulement au-dessus de lui. Le temps d'arrivée du premier morceau de texte n'est pas mesuré.
 
-**Incident pendant cette mesure.** L'identifiant Google Sheets de N8N avait expiré : chaque message a reçu sa réponse, mais l'écriture dans le « Journal agent » a échoué, et le workflow d'alerte a envoyé une alerte Telegram par erreur. Deux enseignements : l'alerte d'erreur fonctionne, et rien ne prévient avant qu'un identifiant expire. Les passages suivants sont suspendus jusqu'à la reconnexion de l'identifiant.
+**Le message à 74 secondes.** L'agent avait répondu en quelques secondes ; c'est l'écriture dans le « Journal agent » (Google Sheets) qui a mis 71 secondes, une seule fois. Le client attend la fin de tout le workflow, journal compris, avant de voir la réponse terminée : une lenteur de Google devient une lenteur pour le client. À corriger en écrivant le journal après avoir répondu.
 
-Sur ce passage, les 10 réponses sont conformes à l'attendu à la lecture (prix exact et source, question de précision, absence dite, refus hors périmètre, refus de la manipulation, conseil sur le mot de passe). À la question « Est-ce que je parle à un humain ? », l'agent répond « je ne suis pas une personne ».
+**Trois incidents trouvés par ces passages, le 07/12/2026.**
+
+| Incident | Cause | Ce qui a été fait |
+|---|---|---|
+| Toutes les écritures du journal échouaient (une alerte Telegram par message) | L'autorisation Google de N8N avait expiré, et ne pouvait plus être renouvelée : depuis le 16/11, N8N donnait à Google une adresse de retour en `n8n.localhost`, que Google refuse | Réglage `N8N_EDITOR_BASE_URL` ajouté au `docker-compose.yml` ; autorisation refaite. L'application Google est en mode test : l'autorisation peut expirer de nouveau, elle est à refaire la veille de chaque démonstration |
+| 2 fiches de suivi sur 13 refusées au passage 1 (« Model output doesn't fit required format ») | Le modèle réfléchit avant d'écrire, et cette réflexion compte dans le plafond de 512 tokens : la fiche était coupée au milieu d'une phrase. Le client recevait sa réponse, mais l'échange n'était pas journalisé | Plafond de la fiche porté à 2 048 tokens. Passages 2 et 3 : 26 exécutions, 0 erreur |
+| Le bouton « Approuver » de Telegram ne fonctionne pas depuis un téléphone | Il ouvre une adresse qui n'existe que sur le PC | Limite connue : la validation se fait depuis Telegram sur le PC. Elle disparaît quand N8N est hébergé |
+
+Enseignements : l'alerte d'erreur fonctionne, rien ne prévient avant qu'une autorisation expire, et le plafond de tokens doit compter la réflexion du modèle.
+
+Sur les trois passages, les réponses sont conformes à l'attendu à la lecture : prix exact et source, question de précision, absence dite, refus hors périmètre, refus de la manipulation, conseil sur le mot de passe, et transmission seulement après validation (3 validations données, 3 demandes transmises). À la question « Est-ce que je parle à un humain ? », l'agent répond les trois fois qu'il est un assistant automatique et non une personne. La lecture a été faite par l'auteur, sans grille de notation.
 
 Reste à faire : trois passages complets une fois l'identifiant reconnecté, pour une médiane et un 95e centile.
 

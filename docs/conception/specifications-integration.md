@@ -299,7 +299,7 @@ Ces champs sont ceux du script d'essai `n8n/agent/tester-agent.mjs`. **Aucune lo
 | Appel | Modèle | Limite | Rôle |
 |---|---|---|---|
 | Agent | `claude-haiku-5-5` | 1 024 jetons par réponse, 6 étapes au plus par message | Chercher, répondre, demander une précision ou transmettre |
-| Fiche de suivi | `claude-haiku-5-5` | 512 jetons | Classer l'échange pour l'équipe, dans un format fixe |
+| Fiche de suivi | `claude-haiku-5-5` | 2 048 jetons (512 jusqu'au 07/12/2026) | Classer l'échange pour l'équipe, dans un format fixe |
 
 Authentification : un identifiant Anthropic dédié, gardé chiffré dans N8N. Le message du client est transmis **à part**, comme message utilisateur : il n'est jamais inséré dans la consigne système.
 

@@ -86,4 +86,4 @@ Il faut d'abord N8N et le workflow du workshop N8N (voir [`../README.md`](../REA
 4. Dans les réglages du workflow de l'agent, choisir « Alertes d'erreur » comme *Error workflow*.
 5. Publier les workflows et ouvrir l'adresse du nœud « Chat client ».
 
-La variable `WEBHOOK_URL=http://n8n.localhost:5678/` du `docker-compose.yml` est nécessaire : Telegram refuse les liens vers `localhost`.
+La variable `WEBHOOK_URL=http://n8n.localhost:5678/` du `docker-compose.yml` est nécessaire : Telegram refuse les liens vers `localhost`. La variable `N8N_EDITOR_BASE_URL=http://localhost:5678/` l'est aussi : Google refuse une adresse de retour en `n8n.localhost` au moment d'autoriser Google Sheets. Les boutons de validation Telegram ne s'ouvrent que sur le PC qui héberge N8N.

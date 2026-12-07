@@ -69,12 +69,13 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 | Un agent qui cherche dans 36 sections de connaissances, répond avec sa source, ou passe la main | [n8n/agent/README.md](../n8n/agent/README.md) |
 | 13 scénarios réussis : 4 réponses justes sur 4, aucune réponse inventée sur 3 pièges | [rapport-evaluation.md](../n8n/agent/rapport-evaluation.md) |
 | Aucune action sans validation humaine : l'outil est branché derrière la validation, pas derrière l'agent | [garde-fous.md](../n8n/agent/garde-fous.md) |
+| L'agent annonce qu'il est une IA : 3 réponses conformes sur 3 | [rapport-evaluation.md](../n8n/agent/rapport-evaluation.md#latence) |
 | Un coût mesuré : environ 0,0005 $ par message | [plan de tests de l'agent](../n8n/agent/plan-de-tests.md) |
 | Les données de l'agent et leurs destinations sont listées | [registre-donnees-rag.md](../n8n/agent/registre-donnees-rag.md) |
 
-**Ce qui manque.** L'agent tourne sur un seul PC. Les 13 scénarios ont été écrits par l'auteur et joués une fois. La latence est mesurée une seule fois : médiane 5,4 s sur 10 messages. Il n'y a ni modération ni masquage des données sensibles. L'annonce « je suis une IA » est écrite dans les fichiers depuis le 07/12/2026, mais pas encore réimportée ni testée.
+**Ce qui manque.** L'agent tourne sur un seul PC. Les scénarios ont été écrits par l'auteur ; ils ont été rejoués trois fois le 07/12/2026, le même jour et sur le même poste. La latence est mesurée sur 30 messages seulement (médiane 5,9 s, un message à 74 s). Il n'y a ni modération ni masquage des données sensibles. La validation Telegram ne fonctionne que depuis le PC.
 
-**Suite.** Rejouer les scénarios trois fois avec le chronomètre du script, faire écrire des questions par une autre personne, puis héberger l'agent.
+**Suite.** Faire écrire des questions par une autre personne, puis héberger l'agent.
 
 ## Ce qui reste à faire avant la soutenance
 
