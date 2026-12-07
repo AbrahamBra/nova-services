@@ -84,7 +84,7 @@ describe("tâche « Restauration de test »", () => {
 
   it("démarre une base locale jetable, sans les migrations du dépôt ni seed.sql", () => {
     expect(code).not.toContain("actions/checkout");
-    expect(code).toContain("uses: supabase/setup-cli@v1");
+    expect(code).toContain("uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3");
     // Version figée, jamais plus ancienne que celle de package.json : la base
     // jetable doit connaître les tables internes de la production (échec du
     // 07/12/2026 avec la 3.0.0, colonnes absentes de auth.custom_oauth_providers).
@@ -179,7 +179,7 @@ describe("tâche « Restauration de test »", () => {
   describe("registre d'une sauvegarde plus récente (entrée « registre »)", () => {
     const etape = code.slice(
       position("name: Récupérer le registre d'une sauvegarde plus récente"),
-      position("uses: supabase/setup-cli@v1"),
+      position("uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3"),
     );
 
     it("entrée facultative, passée par une variable, étape sautée si vide", () => {
@@ -252,6 +252,7 @@ describe("fichiers des tâches GitHub", () => {
       ".github/workflows/sauvegarde-nocturne.yml",
       ".github/workflows/reveil.yml",
       ".github/workflows/tests.yml",
+      ".github/workflows/surveillance.yml",
     ]) {
       // eslint-disable-next-line no-control-regex
       expect(lire(fichier), fichier).not.toMatch(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/);

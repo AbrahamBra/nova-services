@@ -278,7 +278,7 @@ jobs:
           echo "Registre de la sauvegarde $REGISTRE extrait : $lignes référence(s)."
           echo "Récupérer le registre plus récent|$(( $(date +%s) - debut ))" >> "$DUREES"
 
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
           # Plus récente que package.json (supabase ~3.0.0), exprès : la base
           # jetable doit connaître les tables internes de l'hébergeur telles

@@ -88,7 +88,7 @@ describe("tâche « Sauvegarde nocturne » (OPS-3, AD-12)", () => {
   });
 
   it("utilise Supabase CLI 3.0, la même version que package.json", () => {
-    expect(code).toContain("uses: supabase/setup-cli@v1");
+    expect(code).toContain("uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3");
     const version = /version: (\d+\.\d+\.\d+)/.exec(code)?.[1];
     expect(version).toBe("3.0.0");
     const declaree = paquet.devDependencies?.supabase ?? paquet.dependencies?.supabase;
@@ -142,7 +142,7 @@ describe("tâche « Sauvegarde nocturne » (OPS-3, AD-12)", () => {
       'artefact=sauvegarde-$environnement-$date_jour-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT',
     );
     expect(code).toContain("date -u +%Y-%m-%d");
-    const envois = code.match(/uses: actions\/upload-artifact@v4/g) ?? [];
+    const envois = code.match(/uses: actions\/upload-artifact@[0-9a-f]{40} # v4\.\d+\.\d+/g) ?? [];
     expect(envois).toHaveLength(1);
     expect(code).toContain("path: ${{ runner.temp }}/envoi/sauvegarde.tar.gz.gpg");
     expect(code).toContain("retention-days: 30");

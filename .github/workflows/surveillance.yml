@@ -1,0 +1,90 @@
+name: Surveillance
+
+# Deux contrôles, sans aucun secret de l'application :
+#  1. le site public répond (page du formulaire, code 200, texte attendu) ;
+#  2. la dernière « Sauvegarde nocturne » planifiée et réussie a moins de
+#     40 heures (l'objectif de perte maximale est de 48 heures).
+# Si un contrôle échoue, la tâche est rouge : GitHub envoie alors un email
+# au responsable technique (réglage « Actions » des notifications GitHub).
+#
+# Limites : GitHub peut lancer une tâche planifiée avec du retard, parfois
+# plus d'une heure, et la suspend après 60 jours sans activité sur le dépôt.
+# Ce n'est donc pas une sonde à la minute, ni une astreinte.
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+  # Exécution d'essai à chaque modification de ce fichier.
+  push:
+    paths:
+      - .github/workflows/surveillance.yml
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: surveillance
+  cancel-in-progress: false
+
+jobs:
+  site:
+    name: Le site public répond
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Interroger la page du formulaire
+        env:
+          ADRESSE: https://nova-services-abraham.netlify.app/
+          TEXTE_ATTENDU: Envoyer ma demande
+        run: |
+          # Trois essais espacés de 20 secondes : une lenteur passagère ne
+          # doit pas déclencher d'alerte.
+          for essai in 1 2 3; do
+            resultat=$(curl --silent --show-error --location --max-time 20 \
+              --output "$RUNNER_TEMP/page.html" \
+              --write-out '%{http_code} %{time_total}' "$ADRESSE" || true)
+            code=${resultat%% *}
+            duree=${resultat##* }
+            if [ "$code" = 200 ] && grep --quiet --fixed-strings "$TEXTE_ATTENDU" "$RUNNER_TEMP/page.html"; then
+              echo "Site en ligne : code 200 en ${duree} s (essai $essai)."
+              echo "Site en ligne : code 200 en ${duree} s (essai $essai)." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Essai $essai : code ${code:-aucun}, texte attendu absent ou page en erreur."
+            sleep 20
+          done
+          echo "::error::Le site public ne répond pas correctement après 3 essais (dernier code : ${code:-aucun}). Voir docs/exploitation/indisponibilite.md."
+          exit 1
+
+  sauvegarde:
+    name: La dernière sauvegarde a moins de 40 heures
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Lire la dernière sauvegarde planifiée réussie
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          AGE_MAXIMAL_HEURES: "40"
+        run: |
+          derniere=$(gh api "repos/$DEPOT/actions/workflows/sauvegarde-nocturne.yml/runs?status=success&event=schedule&per_page=1" \
+            --jq '.workflow_runs[0].created_at // empty')
+          if [ -z "$derniere" ]; then
+            echo "::error::Aucune sauvegarde planifiée réussie trouvée."
+            exit 1
+          fi
+          age=$(( ( $(date +%s) - $(date --date "$derniere" +%s) ) / 3600 ))
+          echo "Dernière sauvegarde planifiée réussie : $derniere, il y a $age h."
+          echo "Dernière sauvegarde planifiée réussie : $derniere, il y a $age h." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$age" -ge "$AGE_MAXIMAL_HEURES" ]; then
+            echo "::error::La dernière sauvegarde réussie a $age heures (limite : $AGE_MAXIMAL_HEURES). Lancer « Sauvegarde nocturne » à la main, puis chercher la cause."
+            exit 1
+          fi
