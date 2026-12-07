@@ -142,7 +142,7 @@ La modération repose donc sur le comportement du modèle et sur une relecture h
 
 | Sujet | État |
 |---|---|
-| **Information de la personne qu'elle parle à une IA** | **Pas explicite.** Le message d'accueil de la fenêtre est : « Bonjour, je suis Nova, l'assistant de Nova Services. Comment puis-je vous aider ? ». Le titre est « Nova — assistant de Nova Services ». Les instructions système disent « Tu es Nova, l'assistant en ligne de Nova Services ». Les mots « IA », « intelligence artificielle », « automatique » ou « robot » n'apparaissent ni dans l'accueil ni dans les instructions. Une personne peut croire qu'elle écrit à un humain. Le règlement européen sur l'IA (article 50) demande que ce soit dit clairement : à corriger avant ouverture |
+| **Information de la personne qu'elle parle à une IA** | **Pas explicite.** Le message d'accueil de la fenêtre est : « Bonjour, je suis Nova, l'assistant de Nova Services. Comment puis-je vous aider ? ». Le titre est « Nova — assistant de Nova Services ». Les instructions système disent « Tu es Nova, l'assistant en ligne de Nova Services ». Les mots « IA », « intelligence artificielle », « automatique » ou « robot » n'apparaissent ni dans l'accueil ni dans les instructions. Une personne peut croire qu'elle écrit à un humain. Le règlement européen sur l'IA (article 50) demande que ce soit dit clairement. **Corrigé dans les fichiers le 07/12/2026** (accueil, titre et instructions disent « assistant automatique, une intelligence artificielle ») : le workflow régénéré reste à réimporter dans N8N et à tester |
 | Réponse à la question « êtes-vous un humain ? » | Aucune règle dans les instructions, aucun test |
 | **Décision automatisée** (RGPD, article 22) | Aucune. L'agent informe et transmet. Il ne décide de rien sur un contrat, un prix ou un droit. Toute transmission est validée par un membre de l'équipe. Les classements de la fiche de suivi servent seulement à prévenir l'équipe |
 | Information sur les données | Rien dans la fenêtre de discussion ne dit à la personne où vont ses messages, combien de temps ils sont gardés, ni comment les faire effacer |
@@ -158,7 +158,7 @@ Tous les points ci-dessous sont **à faire**. Aucun n'est en place.
 
 | Limite aujourd'hui | Ce qu'il faut avant d'ouvrir |
 |---|---|
-| L'agent ne dit pas qu'il est une IA | L'écrire dans le message d'accueil et dans les instructions, et tester la question « êtes-vous un humain ? » |
+| L'agent ne disait pas qu'il est une IA | Écrit dans le message d'accueil et les instructions le 07/12/2026. Reste à réimporter le workflow et à tester la question « êtes-vous un humain ? » |
 | Aucune information sur les données dans la fenêtre | Une phrase et un lien : où vont les messages, combien de temps, comment les faire effacer, ne pas écrire de mot de passe |
 | Le message est enregistré tel quel, mot de passe compris | Masquer les données sensibles reconnaissables (numéros de carte, mots de passe annoncés comme tels) avant le journal et avant Telegram |
 | Aucun filtre de modération, aucun test de contenu abusif | Un contrôle des entrées et des sorties, une catégorie « abusif » dans la fiche, et des scénarios de test dédiés |

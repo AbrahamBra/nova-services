@@ -17,6 +17,9 @@ Fiches courtes pour faire fonctionner l'application, aider l'équipe et répondr
 | [registre-rgpd.md](registre-rgpd.md) | Registre des traitements : finalités, bases légales, sous-traitants, durées, écarts connus, registre des violations. |
 | [exploitation/continuite.md](exploitation/continuite.md) | Politique de sauvegarde, objectifs de reprise (RPO, RTO), plan de reprise et de continuité, essais réalisés. |
 | [business-case.md](business-case.md) | Coûts, bénéfices, risques, objectifs (OKR) et roadmap. |
+| [synthese-jury.md](synthese-jury.md) | Une page par bloc : ce qui est prouvé, la preuve, ce qui manque, la suite. |
+| [exemples-usage-ia.md](exemples-usage-ia.md) | Dix erreurs de l'IA, et comment chacune a été vue et corrigée. |
+| [avant-la-soutenance.md](avant-la-soutenance.md) | Les six actions qui restent à faire, pas à pas. |
 | [tests-utilisateurs.md](tests-utilisateurs.md) | Protocole des tests utilisateurs et compte rendu à remplir. |
 | [conception/dictionnaire-de-donnees.md](conception/dictionnaire-de-donnees.md) | Tables, colonnes, règles d'intégrité, codes d'erreur, schéma des données. |
 | [conception/workflows-metier.md](conception/workflows-metier.md) | Vie d'une demande et d'un compte : états, passages permis, exceptions, délais. |

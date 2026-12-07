@@ -20,7 +20,7 @@ Demande utilisateur → Agent IA N8N → Base de connaissances → Réponse ou o
 | `workflow-agent-nova.json` | Le workflow de l'agent, à importer dans N8N (généré) |
 | `workflow-alertes-erreurs.json` | Le workflow d'alerte en cas d'erreur (généré) |
 | `generer-workflow-agent.mjs` | Construit les deux workflows à partir des instructions et de la base |
-| `tester-agent.mjs` | Joue les scénarios de test |
+| `tester-agent.mjs` | Joue les scénarios de test et chronomètre chaque réponse (médiane et 95e centile à la fin) |
 | `captures/` | Le workflow, une conversation, une exécution avec l'outil |
 
 ## Construction dans N8N

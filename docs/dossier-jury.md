@@ -8,6 +8,8 @@ Légende : ✅ en place et prouvé · 🟠 en place en partie, la limite est éc
 
 Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont pas été réécrits. Quand ils diffèrent des documents d'exploitation, ces derniers font foi. Exemple : le PRD annonce un hébergement à Paris ; la base est en Irlande et le serveur du site aux États-Unis ([registre RGPD](registre-rgpd.md)).
 
+**Pour lire vite** : [synthese-jury.md](synthese-jury.md) donne, pour chaque bloc, ce qui est prouvé, la preuve, ce qui manque et la suite. [exemples-usage-ia.md](exemples-usage-ia.md) montre dix erreurs de l'IA et comment elles ont été vues.
+
 ## Livrables par bloc
 
 ### Bloc 1 — Besoin et gestion de projet
@@ -56,7 +58,7 @@ Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont p
 | Application ou fonction IA opérationnelle | 🟠 | [Agent Nova](../n8n/agent/README.md) : fonctionne en local, démonstration en direct. Pas de lien public |
 | Rapport d'évaluation : pertinence, hallucinations, latence, coût | 🟠 | [rapport-evaluation.md](../n8n/agent/rapport-evaluation.md) ; [plan de tests de l'agent](../n8n/agent/plan-de-tests.md) |
 | Registre des données et de l'index RAG, gouvernance | 🟠 | [registre-donnees-rag.md](../n8n/agent/registre-donnees-rag.md). Recherche par mots-clés, sans base vectorielle ; règles de gouvernance écrites, pas toutes en place |
-| Dossier des garde-fous et de la conformité | 🟠 | Validation humaine en place et testée ; pas de modération, pas de masquage, l'agent ne dit pas qu'il est une IA. [garde-fous.md](../n8n/agent/garde-fous.md) ; [instructions système](../n8n/agent/instructions-systeme.md) ; [cadrage](../n8n/agent/cadrage.md) |
+| Dossier des garde-fous et de la conformité | 🟠 | Validation humaine en place et testée ; pas de modération, pas de masquage ; l'annonce « je suis une IA » est écrite dans les fichiers, pas encore réimportée ni testée. [garde-fous.md](../n8n/agent/garde-fous.md) ; [instructions système](../n8n/agent/instructions-systeme.md) ; [cadrage](../n8n/agent/cadrage.md) |
 
 ## Dans l'ordre de la présentation
 
@@ -77,10 +79,4 @@ Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont p
 
 ## Ce qui reste à faire avant la soutenance
 
-| Action | Qui | Durée |
-|---|---|---|
-| Trois tests utilisateurs, puis remplir le compte rendu | Le porteur du projet, avec 3 testeurs | 2 heures |
-| Vérifier la double authentification des comptes techniques et remplir le tableau de la matrice des droits | Le porteur du projet | 15 minutes |
-| Répéter les trois démonstrations, avec un plan de secours si le réseau lâche | Le porteur du projet | 1 heure |
-| Restauration réelle dans un nouveau projet, chronométrée | Le porteur du projet | 2 heures |
-| Exercice de panne simulée avec une autre personne | Le porteur du projet | 30 minutes |
+Six actions, pas à pas, avec le document à mettre à jour après chacune : [avant-la-soutenance.md](avant-la-soutenance.md).

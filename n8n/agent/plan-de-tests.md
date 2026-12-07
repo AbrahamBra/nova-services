@@ -2,6 +2,8 @@
 
 **Version** : 2.1, 16 novembre 2026 (sur le modèle du plan de tests FitZone du cours)
 **Périmètre** : agent conversationnel Nova dans N8N 2.47.3 (en local), modèle Claude Haiku 5.5. Données fictives uniquement.
+**Depuis le 07/12/2026**, les instructions et l'accueil annoncent que l'agent est une IA, et le script chronomètre chaque réponse et joue un scénario de plus (« Est-ce que je parle à un humain ? »). Les résultats ci-dessous datent du 16/11/2026, avant ce changement : ils sont à rejouer ([marche à suivre](../../docs/avant-la-soutenance.md#3-agent--réimporter-rejouer-chronométrer)).
+
 **Lancer** : `node n8n/agent/tester-agent.mjs` (scénarios 1 à 6, 8 et 9). Le scénario 7 se rejoue seul (`… 7`), parce qu'il attend un clic sur Telegram.
 
 ## 1. Objectif

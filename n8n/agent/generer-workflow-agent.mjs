@@ -95,9 +95,9 @@ const noeuds = [
   noeud("a1000000-0000-4000-8000-000000000001", "Chat client", "@n8n/n8n-nodes-langchain.chatTrigger", 1.4, [0, 0], {
     public: true,
     mode: "hostedChat",
-    initialMessages: "Bonjour, je suis Nova, l'assistant de Nova Services. Comment puis-je vous aider ?",
+    initialMessages: "Bonjour, je suis Nova, l'assistant automatique de Nova Services (une intelligence artificielle). N'écrivez ici ni mot de passe ni coordonnées bancaires. Comment puis-je vous aider ?",
     options: {
-      title: "Nova — assistant de Nova Services",
+      title: "Nova — assistant automatique (IA) de Nova Services",
       subtitle: "Questions sur nos services, horaires, tarifs… ou demande de rappel.",
       inputPlaceholder: "Votre question…",
       responseMode: "streaming",
