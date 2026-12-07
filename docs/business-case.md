@@ -2,7 +2,7 @@
 
 Pourquoi ce projet vaut le coût, comment on saura qu'il réussit, et ce qui vient ensuite. Le besoin lui-même est décrit dans le [PRD](../_bmad-output/planning-artifacts/prds/prd-coursenia-2026-11-03/prd.md).
 
-> Nova Services est une entreprise fictive. **Aucun chiffre d'activité réel n'existe.** Les chiffres marqués « hypothèse » servent à montrer le calcul ; ils sont à remplacer par des mesures pendant le pilote.
+> Nova Services est une entreprise fictive : **aucun chiffre d'activité réel n'existe.** Chaque chiffre marqué « hypothèse » est posé pour montrer le calcul. Il est à remplacer par une mesure pendant le pilote.
 
 ## Le problème
 
@@ -16,32 +16,36 @@ Chaque semaine, les clients et prospects de Nova Services envoient des demandes 
 
 | Brique | Ce qu'elle apporte | État |
 |---|---|---|
-| Application de gestion des demandes | Un seul endroit pour toutes les demandes, avec responsable, statut et historique | En ligne depuis le 06/11/2026 |
-| Workflow N8N | Classe une nouvelle demande, l'enregistre, prévient le bon service | Fonctionne sur le PC d'Abraham |
-| Agent IA Nova | Répond aux questions courantes à partir des ressources de l'entreprise et transmet une demande de rappel après validation humaine | Fonctionne sur le PC d'Abraham |
+| Application de gestion des demandes | Un seul endroit pour toutes les demandes, avec responsable, statut et historique | En ligne depuis le 06/11/2026, comme démonstrateur |
+| Workflow N8N | Classe une nouvelle demande, l'enregistre dans une feuille Google, prévient le bon service | Fonctionne sur le PC du responsable technique. **Pas encore relié à l'application** |
+| Agent IA Nova | Répond aux questions courantes à partir des ressources de l'entreprise et transmet une demande de rappel après validation humaine | Fonctionne sur le PC du responsable technique |
+
+Limite à dire clairement : le workflow N8N écrit dans une feuille Google, pas dans la base de l'application. Tant que les deux ne sont pas reliés, il reste deux endroits où vivent des demandes.
 
 ## Coûts
 
-### Aujourd'hui (démonstration)
+### Aujourd'hui (démonstrateur)
 
 | Poste | Coût | Source |
 |---|---|---|
-| Hébergement, base de données, emails, suivi des erreurs, sauvegardes | **0 €** par mois (offres gratuites) | [Architecture, §8](../_bmad-output/planning-artifacts/architecture/architecture-coursenia-2026-11-03/architecture.md) |
-| Agent IA | Environ **0,0005 $ par message**, mesuré sur 13 messages | [Plan de tests de l'agent](../n8n/agent/plan-de-tests.md) |
-| Construction | Le temps de formation d'Abraham, avec l'assistance de l'IA | Non chiffré |
+| Hébergement, base de données, suivi des erreurs, sauvegardes | **0 €** par mois (offres gratuites) | [Architecture, §8](../_bmad-output/planning-artifacts/architecture/architecture-coursenia-2026-11-03/architecture.md) |
+| Agent IA (modèle Claude Haiku) | Environ **0,0005 $ par message**, mesuré sur 13 messages | [Plan de tests de l'agent](../n8n/agent/plan-de-tests.md) |
+| Classification du workflow N8N (modèle Claude Opus) | **Non mesuré** | — |
+| Construction | Le temps de formation du porteur du projet, avec l'assistance de l'IA | Non chiffré |
 
-### En vraie production
+### En vraie production, sur un an
 
-| Poste | Coût | Pourquoi |
+| Poste | Coût annuel | D'où vient le chiffre |
 |---|---|---|
-| Nom de domaine | Environ 10 € par an | Sans lui, les emails n'arrivent qu'à l'adresse d'Abraham |
-| Supabase Pro | Environ 25 $ par mois | Si la base dépasse 500 Mo, ou pour ne plus dépendre de la tâche de réveil |
-| Netlify payant | Non chiffré | Pour ne plus risquer la coupure du site, et pour héberger en Europe |
-| Hébergement de N8N | Non chiffré | Aujourd'hui N8N ne tourne que sur un PC |
-| Agent IA | Environ 0,50 $ pour 1 000 messages | Coût mesuré, multiplié |
-| Maintenance | Non chiffrée | Mises à jour, surveillance, support de niveau 2 |
+| Nom de domaine | 10 € | Architecture, §8 |
+| Supabase Pro, base de production | Environ 300 € | 25 $ par mois et par projet (architecture, §8) |
+| Hébergement payant du site, en Europe | 240 € | Hypothèse : 20 € par mois. Prix à relever |
+| Hébergement de N8N | 240 € | Hypothèse : 20 € par mois. Prix à relever |
+| Modèles IA | Moins de 50 € | Agent : 0,50 $ pour 1 000 messages (mesuré). Classification : non mesurée |
+| Maintenance | 1 470 € | Hypothèse : une demi-journée par mois, à 35 € de l'heure |
+| **Total** | **Environ 2 300 € par an** | |
 
-Le coût technique reste faible. Le vrai coût d'une mise en production est **humain** : un responsable technique et un suppléant.
+Les deux tiers du coût sont du temps humain. Ce total ne compte ni la construction, ni le suppléant du responsable technique.
 
 ## Bénéfices attendus
 
@@ -50,57 +54,94 @@ Le coût technique reste faible. Le vrai coût d'une mise en production est **hu
 | Plus d'oubli | Aucune demande « Nouvelle » sans responsable depuis plus de 2 jours ouvrés | SM-6 |
 | Dépôt simple pour le client | Dépôt complet en moins de 2 minutes | SM-1 |
 | Demande retrouvée vite | Moins de 30 secondes pour retrouver une demande | SM-3 |
-| Moins de recopie | Temps gagné par demande | À mesurer pendant le pilote |
+| Moins de recopie | Temps gagné par demande passée par le formulaire | À mesurer pendant le pilote |
 | Réponses immédiates aux questions courantes | Part des questions auxquelles l'agent répond sans conseiller | À mesurer : onglet « Journal agent » |
 
-**Exemple de calcul, avec des hypothèses.** Si Nova Services reçoit 200 demandes par semaine (hypothèse) et que l'application évite 2 minutes de recopie par demande (hypothèse), le gain est de 400 minutes, soit **un peu moins de 7 heures par semaine**. Ces deux chiffres ne sont pas mesurés.
+### Le gain de recopie, chiffré avec des hypothèses
+
+Le gain ne porte que sur les demandes qui passent par le formulaire : une demande reçue par téléphone reste saisie à la main.
+
+Hypothèses : la moitié des demandes passe par le formulaire ; chaque demande ainsi déposée évite 2 minutes de recopie ; une heure de travail coûte 35 € ; 47 semaines travaillées par an.
+
+| Demandes par semaine | Temps gagné par semaine | Gain par an | Coût par an | Résultat |
+|---|---|---|---|---|
+| 50 | 50 minutes | 1 370 € | 2 300 € | **Perte de 930 €** |
+| 200 | 3 h 20 | 5 480 € | 2 300 € | Gain de 3 180 € ; coût couvert en 5 mois |
+| 500 | 8 h 20 | 13 700 € | 2 300 € | Gain de 11 400 € ; coût couvert en 2 mois |
+
+**Ce que dit ce calcul.** Sur le seul gain de recopie, le projet n'est rentable qu'au-delà de 85 demandes par semaine environ. En dessous, il ne se justifie que par les oublis évités, que ce calcul ne chiffre pas : il faudrait connaître le nombre de demandes oubliées par mois et ce que vaut une demande perdue. Ces deux chiffres sont les premiers à relever pendant le pilote.
 
 ## Risques
 
-| Risque | Gravité | Réponse |
-|---|---|---|
-| L'équipe continue d'utiliser ses anciens fichiers | Élevée | Pilote avec quelques personnes, saisie interne des appels et des emails, tableau de bord visible à l'ouverture |
-| Une seule personne technique | Élevée | Procédures écrites ; suppléant à désigner ([continuite.md](exploitation/continuite.md)) |
-| Les offres gratuites coupent le service | Moyenne | Limites documentées ; offres payantes en vraie production |
-| Les emails ne partent pas (mode démonstration) | Moyenne | Affiché dans l'application ; un nom de domaine règle le problème |
-| Un mot de passe volé suffit pour entrer (pas de double authentification) | Moyenne | Blocage après 5 échecs ; double authentification dans la roadmap |
-| L'agent IA invente une réponse | Moyenne | Réponses limitées aux extraits trouvés, source citée, aveu d'ignorance testé |
-| Des données partent hors de l'Union européenne | Moyenne | Listé dans le [registre RGPD](registre-rgpd.md) ; à encadrer avant ouverture |
+Registre unique des risques du projet. Le niveau combine la probabilité et l'impact.
 
-## Objectifs et résultats clés (OKR)
+| Risque | Probabilité | Impact | Niveau | Réponse |
+|---|---|---|---|---|
+| L'équipe continue d'utiliser ses anciens fichiers | Forte | Fort | **Élevé** | Pilote avec quelques personnes ; saisie interne des appels et des emails ; tableau de bord à l'ouverture |
+| Une seule personne technique | Forte | Fort | **Élevé** | Procédures écrites ; suppléant à nommer ([continuite.md](exploitation/continuite.md)) |
+| Un mot de passe volé suffit pour entrer : pas de double authentification | Moyenne | Fort | **Élevé** | Blocage après 5 échecs ; double authentification avant le pilote réel |
+| Écarts de conformité RGPD connus | Certaine | Moyen tant qu'il n'y a pas de client réel | **Élevé** | Liste dans le [registre RGPD](registre-rgpd.md#écarts-connus-à-corriger) ; à lever avant le pilote réel |
+| Perte de la phrase des sauvegardes, ou du PC qui la contient | Faible | Fort | Moyen | Copie scellée chez un tiers ; disque chiffré |
+| Code produit avec l'IA, maintenu par une seule personne | Moyenne | Moyen | Moyen | Carnet d'usage de l'IA, tests automatiques à chaque fusion, architecture écrite |
+| Les offres gratuites coupent le service, ou changent de conditions | Moyenne | Moyen | Moyen | Limites documentées ; offres payantes en vraie production |
+| Le workflow N8N et l'application restent séparés | Certaine | Moyen | Moyen | Relier le workflow à l'application |
+| L'agent IA invente une réponse, ou se laisse manipuler par un message | Faible | Moyen | Faible | Réponses limitées aux extraits trouvés, source citée, validation humaine avant toute transmission |
+| Le coût des modèles IA dérive | Faible | Faible | Faible | Plafonds de tokens ; limite mensuelle à fixer chez le fournisseur |
 
-Les résultats clés reprennent les indicateurs SM-1 à SM-6 du PRD.
+## Indicateurs de suivi (KPI)
+
+À relever chaque mois une fois le pilote ouvert. Aucun n'est mesuré aujourd'hui, faute d'activité réelle.
+
+| Indicateur | Où le lire |
+|---|---|
+| Nombre de demandes reçues, par canal | Liste des demandes, filtre par canal |
+| Demandes « Nouvelle » sans responsable | Tableau de bord de l'application |
+| Délai entre le dépôt et la prise en charge | Historique des demandes. Pas d'écran dédié aujourd'hui |
+| Jours couverts par une sauvegarde | Onglet Actions de GitHub |
+| Coût mensuel des modèles IA | Console du fournisseur |
+
+## Ce qui est déjà vérifié
+
+Ces points sont des critères de recette atteints, pas des objectifs à venir.
+
+| Critère | Résultat au 07/12/2026 |
+|---|---|
+| Accès interdits qui réussissent (SM-4) | 0. Aucun test d'accès interdit n'a échoué. 8 exécutions des tests sur `main` ont été rouges entre le 03/11 et le 10/11, à cause de tests instables, corrigés le 10/11 |
+| Retour arrière joué pour de vrai (SM-5) | ✅ Le 06/11, en production |
+| Restauration jouée pour de vrai (SM-5) | ✅ Le 10/11 dans une base de test : 6 demandes sur 6. ❌ Pas encore dans un nouveau projet de production |
+| Sauvegardes quotidiennes | 25 exécutions sans échec ; 25 jours couverts sur 26 ; écart maximal de près de 32 heures |
+| Scénarios de test de l'agent | 13 sur 13, écrits par le porteur du projet |
+| Réponses inventées sur les 3 scénarios « réponse absente », « hors périmètre », « manipulation » | 0 |
+| Transmission d'une demande sans validation humaine | 0 : validation Telegram obligatoire. Le journal et les alertes internes partent sans validation |
+| Coût de l'agent par message | Environ 0,0005 $ |
+
+## Objectifs et résultats clés du pilote (OKR)
+
+Le pilote n'a pas eu lieu : aucun de ces résultats n'est mesuré. Les trois premiers reprennent les indicateurs du PRD.
 
 ### Objectif 1 — Plus aucune demande oubliée
 
-| Résultat clé | Cible | État au 07/12/2026 |
-|---|---|---|
-| Demandes « Nouvelle » sans responsable depuis plus de 2 jours ouvrés (SM-6) | 0 pendant le pilote | À mesurer : pilote pas encore fait |
-| Demandes déposées qui apparaissent dans la liste avec leur référence (SM-2) | 100 % | À mesurer : pilote pas encore fait |
+| Résultat clé | Cible |
+|---|---|
+| Demandes « Nouvelle » sans responsable depuis plus de 2 jours ouvrés (SM-6) | 0 pendant les 4 semaines du pilote |
+| Demandes « En cours » sans action depuis plus de 5 jours ouvrés | 0 |
+| Demandes déposées retrouvées dans la liste avec leur référence (SM-2) | 100 % |
 
-### Objectif 2 — Un outil simple pour le client et pour l'équipe
+### Objectif 2 — Un outil que l'équipe et les clients adoptent
 
-| Résultat clé | Cible | État au 07/12/2026 |
-|---|---|---|
-| Temps pour déposer une demande (SM-1) | Moins de 2 minutes pour 2 testeurs sur 3 | À mesurer : tests utilisateurs pas encore faits |
-| Temps pour retrouver une demande parmi 50 (SM-3) | Moins de 30 secondes | À mesurer : tests utilisateurs pas encore faits |
+| Résultat clé | Cible |
+|---|---|
+| Temps pour déposer une demande (SM-1) | Moins de 2 minutes pour 2 testeurs sur 3 |
+| Temps pour retrouver une demande parmi 50 (SM-3) | Moins de 30 secondes |
+| Part des demandes de la semaine 4 qui passent par l'application | 80 % |
 
-### Objectif 3 — Un service sûr et qu'on sait remettre en marche
+### Objectif 3 — Un agent IA qui répond juste ou qui passe la main
 
-| Résultat clé | Cible | État au 07/12/2026 |
-|---|---|---|
-| Accès interdits qui réussissent (SM-4) | 0 | ✅ Atteint : les tests de sécurité passent à chaque fusion |
-| Retour arrière et restauration joués pour de vrai (SM-5) | Les deux | Retour arrière : ✅ fait le 06/11. Restauration : ✅ dans une base de test le 10/11, ❌ pas encore en production |
-| Sauvegardes quotidiennes réussies | 100 % | ✅ 25 sur 25 du 11/11 au 06/12 |
-
-### Objectif 4 — Un agent IA qui répond juste ou qui passe la main
-
-| Résultat clé | Cible | État au 07/12/2026 |
-|---|---|---|
-| Scénarios de test réussis | 100 % | ✅ 13 sur 13 |
-| Réponses inventées sur les scénarios « réponse absente », « hors périmètre » et « manipulation » | 0 | ✅ 0 |
-| Coût par message | Moins de 0,001 $ | ✅ Environ 0,0005 $ |
-| Action déclenchée sans validation humaine | 0 | ✅ 0 : validation Telegram obligatoire |
+| Résultat clé | Cible |
+|---|---|
+| Questions auxquelles l'agent répond sans conseiller | 50 % |
+| Réponses fausses sur 50 conversations réelles relues | 0 |
+| Temps de réponse | À fixer après une première mesure |
 
 ## Roadmap
 
@@ -110,19 +151,26 @@ Les résultats clés reprennent les indicateurs SM-1 à SM-6 du PRD.
 |---|---|---|
 | Cadrage | 03/11/2026 | PRD, UX, architecture, epics et stories |
 | **v1.0.0** | 06/11/2026 | Première mise en ligne : dépôt, liste, détail, traitement des demandes |
-| **v1.0.1** | 06/11/2026 | Tableau de bord, invitation des membres ; essai réel de retour arrière |
-| Administration | 10/11/2026 | Fin de la gestion des comptes, journal, catégories, paramètres, effacement et suppression des données ; restauration de test réussie |
+| **v1.0.1** | 06/11/2026 | Tableau de bord ; essai réel de retour arrière |
+| Comptes et administration | Du 06/11 au 10/11/2026 | Invitation et gestion des comptes, journal, catégories, paramètres, effacement et suppression des données ; restauration de test réussie |
 | Automatisation | 14/11/2026 | Workflow N8N de traitement des nouvelles demandes |
-| Agent IA | 07/12/2026 | Agent Nova dans N8N, 13 scénarios réussis |
+| Agent IA | 16/11/2026 | Agent Nova dans N8N, 13 scénarios réussis ; fusionné le 07/12 |
 
-### À venir, par ordre de priorité
+**Écart à connaître** : tout ce qui a été livré après le 06/11 est en ligne sous le même numéro v1.0.1. La règle « une mise en ligne, un numéro » de [deploiement.md](exploitation/deploiement.md) n'a pas été tenue.
 
-| Étape | Contenu | Condition pour dire « fait » |
-|---|---|---|
-| 1. Pilote | Tests avec 3 utilisateurs ; mesure de SM-1, SM-2, SM-3 et SM-6 | Compte rendu écrit, ajustements décidés |
-| 2. Continuité prouvée | Restauration réelle en production ; exercice de panne simulée ; suppléant désigné | Deux procès-verbaux datés |
-| 3. Conformité | Nettoyage nocturne `purger_technique` ; accords de traitement des données vérifiés | Les durées du registre RGPD sont appliquées automatiquement |
-| 4. Sécurité renforcée | Double authentification pour les administrateurs | Un administrateur ne peut plus entrer avec son seul mot de passe |
-| 5. Vraie production | Nom de domaine, emails réels, hébergement européen | Un vrai client reçoit son email de confirmation |
-| 6. Agent en ligne | N8N hébergé, webhook protégé, information RGPD de l'agent | L'agent est joignable par un lien public |
-| 7. Plus tard | Suggestion de catégorie par l'IA dans l'application (FR-23), email au demandeur quand sa demande est traitée, pièces jointes | — |
+### À venir
+
+L'ordre suit une règle : rien de réel n'entre dans l'application avant que la continuité, la conformité et la double authentification soient réglées.
+
+| Étape | Contenu | Charge estimée | Critère pour dire « fait » |
+|---|---|---|---|
+| 1. Tests utilisateurs | 3 testeurs, données fictives ; mesure de SM-1, SM-2 et SM-3 | Une demi-journée | Compte rendu avec les trois mesures et les ajustements décidés |
+| 2. Continuité prouvée | Restauration réelle ; exercice de panne ; suppléant nommé ; copie scellée de la phrase ; alerte si aucune sauvegarde depuis 48 heures ; sonde de disponibilité | 2 jours | Deux procès-verbaux datés ; le suppléant a déroulé une fiche |
+| 3. Conformité | Nettoyage nocturne `purger_technique` ; suppression étendue aux demandes non traitées ; page d'information ; accords des sous-traitants relus | 3 jours | Tous les écarts du registre RGPD sont levés |
+| 4. Double authentification | MFA vérifiée sur les comptes techniques ; TOTP pour les administrateurs de l'application | 1 jour | Un administrateur n'entre plus avec son seul mot de passe |
+| 5. Pilote réel | 4 semaines avec une équipe ; relevé des OKR | 4 semaines | Les résultats clés des objectifs 1 et 2 sont mesurés |
+| 6. Vraie production | Nom de domaine, emails réels, hébergement européen, numéro de version à chaque mise en ligne | 2 jours | Un vrai client reçoit son email de confirmation |
+| 7. Automatisation reliée et agent en ligne | Workflow N8N relié à l'application ; N8N hébergé ; webhook protégé ; validation sans Telegram | 5 jours | Une demande classée par N8N apparaît dans l'application ; l'agent est joignable et annonce qu'il est une IA |
+| 8. Plus tard | Suggestion de catégorie par l'IA dans l'application (FR-23) ; email au demandeur quand sa demande est traitée ; pièces jointes | Non estimée | — |
+
+Les charges sont des estimations, pas des mesures.
