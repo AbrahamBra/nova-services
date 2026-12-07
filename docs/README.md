@@ -12,6 +12,10 @@ Fiches courtes pour faire fonctionner l'application, aider l'équipe et répondr
 | [support.md](support.md) | Qui aide qui, dans quel délai : support en deux niveaux, avec trois cas d'exemple. |
 | [securite.md](securite.md) | Accès, secrets, mots de passe, et que faire si un secret a fuité. |
 | [protection-des-donnees.md](protection-des-donnees.md) | Données personnelles gardées, pourquoi, combien de temps, où. |
+| [matrice-des-droits.md](matrice-des-droits.md) | Qui peut faire quoi, où le droit est vérifié, ce qui manque (double authentification). |
+| [registre-rgpd.md](registre-rgpd.md) | Registre des traitements : finalités, bases légales, sous-traitants, durées, écarts connus, registre des violations. |
+| [exploitation/continuite.md](exploitation/continuite.md) | Politique de sauvegarde, objectifs de reprise (RPO, RTO), plan de reprise et de continuité, essais réalisés. |
+| [business-case.md](business-case.md) | Coûts, bénéfices, risques, objectifs (OKR) et roadmap. |
 | [carnet-ia.md](carnet-ia.md) | Carnet d'usage de l'IA : ce que l'IA a produit, ce qu'Abraham a vérifié et corrigé. |
 | [cahier-des-charges.md](cahier-des-charges.md) | Sujet de départ de la formation. |
 | [prompts-formation.md](prompts-formation.md) | Consignes utilisées pendant la formation. |
