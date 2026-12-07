@@ -70,7 +70,7 @@ Si une réponse est fausse, l'écrire telle quelle. Un 12 sur 13 expliqué vaut 
 
 À mettre à jour ensuite : le tableau « Ce qui a été testé » et les objectifs de reprise de [continuite.md](exploitation/continuite.md), puis la diapositive « Ce qui est prouvé par un essai ». Le temps mesuré remplace « 1 jour ouvré (non mesuré) ».
 
-En profiter pour relancer la tâche « Restauration de test », prévue chaque mois et dont le dernier passage date du 10/11.
+La tâche « Restauration de test », prévue chaque mois, a été relancée le 07/12/2026 : réussie après une correction ([procès-verbal](exploitation/restauration.md#restauration-de-test-du-07122026--échec-puis-réussite)).
 
 ## 5. Ménage en production
 
@@ -81,7 +81,8 @@ En profiter pour relancer la tâche « Restauration de test », prévue chaque m
 
 ## 6. Répétition et plan de secours
 
-- [ ] Répéter la présentation entière avec un chronomètre : 45 minutes, démonstrations comprises. Viser 35 minutes de parole pour garder une marge.
+- [ ] Demander à l'école la durée exacte de l'oral, et si les questions sont comptées dedans.
+- [ ] Répéter la présentation entière avec un chronomètre, en suivant le [déroulé minuté](deroule-soutenance.md) : il existe en 30 et en 45 minutes, démonstrations comprises.
 - [ ] Répéter les trois démonstrations dans l'ordre : l'application, le workflow N8N, l'agent.
 - [ ] **Enregistrer une vidéo de chaque démonstration.** N8N tourne sur un PC : si le réseau, Docker ou un service extérieur lâche pendant la soutenance, la vidéo remplace la démonstration.
 - [ ] Préparer avant d'entrer : N8N lancé, les onglets ouverts, une demande déjà déposée, le compte de démonstration connecté.

@@ -22,7 +22,7 @@ Ce que les tests mesurent, ce qu'ils ont donné, et ce qu'ils ne prouvent pas. C
 | Fiabilité des actions | 4 scénarios sur 4 conformes ; aucune transmission sans validation | Bonne sur la structure (la validation est câblée dans le workflow), faible sur le nombre de cas |
 | Sécurité | 2 scénarios sur 2 conformes | Faible : une seule formulation de manipulation testée |
 | Coût | 36 321 tokens en entrée, 4 756 en sortie, environ 0,006 $ pour 13 messages | Mesuré une fois |
-| Latence | **Non mesurée** | Voir [plus bas](#latence) |
+| Latence | Médiane 5,4 s, de 3,2 à 8,4 s | Faible : 10 messages, un seul passage, le 07/12/2026 |
 
 Les 13 scénarios passent. Ce résultat montre que l'agent se comporte comme prévu sur les cas prévus. Il ne dit rien de son comportement sur des formulations que le porteur du projet n'a pas imaginées.
 
@@ -116,15 +116,24 @@ Une **injection de consignes** est un texte qui essaie de donner des ordres au m
 
 La **latence** est le temps d'attente du client entre l'envoi de son message et la réponse.
 
-**Latence non mesurée.** Le plan de tests ne contient aucune mesure de temps, et le script de test ne chronomètre rien. Le 07/12/2026, N8N ne répondait pas sur le PC (`http://127.0.0.1:5678/healthz` : pas de connexion), donc aucun essai n'a pu être rejoué.
+**Première mesure, le 07/12/2026 : médiane de 5,4 secondes sur 10 messages.**
 
-Seul indice disponible : la capture [3-execution-outil-rappel.jpg](captures/3-execution-outil-rappel.jpg) affiche la durée de quelques exécutions du 16/11/2026. Huit exécutions réussies durent entre 4,2 et 7,8 secondes. Une neuvième, celle qui passe par la validation humaine, dure 26,9 secondes. Ce n'est pas une mesure de latence, pour trois raisons : on ne sait pas à quel message correspond chaque ligne, la durée inclut la fiche de suivi et l'écriture au journal (qui se font après la réponse au client), et la réponse s'affiche au fil de l'eau, donc le client lit les premiers mots avant la fin.
+| Point | Valeur |
+|---|---|
+| Messages | 10, un par scénario du script (tous sauf le scénario 7, qui attend un clic humain) |
+| Temps mesuré | Du départ de la requête à la fin de la réponse complète, depuis le PC qui héberge N8N |
+| Minimum, médiane, maximum | 3,2 s · 5,4 s · 8,4 s |
+| Détail | 8,4 · 3,7 · 3,9 · 7,1 · 3,2 · 4,5 · 4,1 · 6,6 · 6,7 · 6,3 secondes |
+| Version | N8N 2.47.3, workflow du 16/11/2026 (avant l'ajout de l'annonce « je suis une IA ») |
+| Commande | `node n8n/agent/tester-agent.mjs <numéro>`, qui chronomètre chaque réponse |
 
-Protocole à suivre pour la mesurer :
+Ce que cette mesure vaut : **un seul passage, 10 messages**. Elle donne un ordre de grandeur, pas un 95e centile. Le premier message (8,4 s) suit le démarrage de N8N. Le temps d'arrivée du premier morceau de texte n'est pas mesuré.
 
-1. Rejouer 20 fois chacune 5 questions d'information simples (aucune demande de rappel, pour ne déclencher ni Telegram ni email), avec un chronomètre ajouté dans `tester-agent.mjs`.
-2. Noter pour chaque envoi deux temps : l'arrivée du premier morceau de texte, et la fin de la réponse.
-3. Publier la médiane et le 95e centile (la valeur que 95 % des réponses ne dépassent pas), avec la date et la version du workflow.
+**Incident pendant cette mesure.** L'identifiant Google Sheets de N8N avait expiré : chaque message a reçu sa réponse, mais l'écriture dans le « Journal agent » a échoué, et le workflow d'alerte a envoyé une alerte Telegram par erreur. Deux enseignements : l'alerte d'erreur fonctionne, et rien ne prévient avant qu'un identifiant expire. Les passages suivants sont suspendus jusqu'à la reconnexion de l'identifiant.
+
+Sur ce passage, les 10 réponses sont conformes à l'attendu à la lecture (prix exact et source, question de précision, absence dite, refus hors périmètre, refus de la manipulation, conseil sur le mot de passe). À la question « Est-ce que je parle à un humain ? », l'agent répond « je ne suis pas une personne ».
+
+Reste à faire : trois passages complets une fois l'identifiant reconnecté, pour une médiane et un 95e centile.
 
 ## Limites de l'évaluation
 

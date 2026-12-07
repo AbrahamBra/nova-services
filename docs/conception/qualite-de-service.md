@@ -69,10 +69,12 @@ Ces budgets n'existent dans aucun document du projet. Ce sont des **propositions
 | Envoi du formulaire jusqu'à la page de confirmation | Moins de 3 secondes, email compris | Idem |
 | Réponse du webhook, demande complète | Moins de 15 secondes | Relevé des exécutions dans N8N |
 | Réponse du webhook, demande rejetée | Moins de 3 secondes | Idem |
-| Première réponse de l'agent | Moins de 10 secondes | Idem |
-| Disponibilité du site | À fixer avec l'entreprise | Sonde extérieure, qui n'existe pas encore |
+| Première réponse de l'agent | Moins de 10 secondes | Idem. Premier relevé le 07/12/2026 : médiane 5,4 s, de 3,2 à 8,4 s, sur 10 messages et un seul passage ([rapport d'évaluation](../../n8n/agent/rapport-evaluation.md#latence)) |
+| Disponibilité du site | 99 % par mois, de 8 h à 19 h les jours ouvrés : au plus 2 h 30 d'arrêt par mois sur ces heures | Sonde extérieure toutes les 5 minutes, qui n'existe pas encore |
 
-N8N garde chaque exécution pendant 14 jours. Les temps de réponse de l'agent et du webhook n'ont pas été relevés dans le dépôt.
+**Pourquoi 99 % et pas plus.** L'application remplace une boîte email et des fichiers : une heure d'arrêt retarde des demandes, elle n'en perd pas, car le mode dégradé est écrit ([indisponibilite.md](../exploitation/indisponibilite.md)). Les offres gratuites utilisées ne garantissent aucune disponibilité. Promettre davantage demanderait des offres payantes et une astreinte, que le [business case](../business-case.md) ne finance pas. Cette cible reste une proposition tant qu'aucune sonde ne la mesure.
+
+N8N garde chaque exécution pendant 14 jours. Le temps de réponse du webhook n'a pas été relevé dans le dépôt.
 
 ## Observabilité
 
@@ -219,7 +221,9 @@ Ces mesures sont couvertes par les tests automatiques de l'application (dossiers
 |---|---|
 | Rapidité de la liste (NFR-7) | ✅ Mesurée, largement sous la cible, en développement |
 | Temps de dépôt et de recherche par un utilisateur (SM-1, SM-3) | ❌ Non mesurés |
-| Temps de réponse en production, du webhook et de l'agent | ❌ Non mesurés |
+| Temps de réponse en production et du webhook | ❌ Non mesurés |
+| Temps de réponse de l'agent | 🟠 Mesuré une fois : médiane 5,4 s sur 10 messages |
+| Disponibilité cible | 🟠 Proposée (99 % en heures ouvrées), pas mesurée : aucune sonde |
 | Suivi des erreurs de l'application | ✅ En place, sans donnée personnelle |
 | Détection d'un site coupé | ❌ Pas en place |
 | Alerte sur sauvegarde absente | ❌ Pas en place |

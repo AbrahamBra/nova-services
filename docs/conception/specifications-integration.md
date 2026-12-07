@@ -629,13 +629,76 @@ Les trois fichiers sont réunis dans une seule archive chiffrée. Les fichiers e
 
 ---
 
+## 10. Contrat prévu : N8N → application (pas construit)
+
+**Statut : spécification seulement.** Rien de ce chapitre n'existe dans le code. Il décrit comment relier le workflow des demandes et l'agent à l'application, pour que le produit n'ait plus qu'un seul endroit où vivent les demandes. C'est le premier jalon de la [roadmap](../business-case.md#roadmap).
+
+**Principe.** N8N n'écrit plus dans la feuille Google. Il appelle une adresse de l'application, qui enregistre la demande par la même fonction SQL que le formulaire public (`deposer_demande`). La demande reçoit donc une référence `NOVA-AAAA-NNNN`, apparaît dans la liste de l'équipe et suit les mêmes règles de conservation et d'effacement. N8N ne reçoit aucune clé de la base : la règle « le navigateur et les outils extérieurs ne parlent jamais à la base » reste vraie.
+
+| Point | Valeur prévue |
+|---|---|
+| Sens | N8N envoie une demande à l'application |
+| Adresse | `POST /api/integrations/demandes`, sur le site de l'application |
+| Format | JSON, en UTF-8 |
+| Authentification | Un secret partagé, envoyé dans l'en-tête `Authorization: Bearer …`. Gardé dans les identifiants chiffrés de N8N et dans les variables du serveur, jamais dans le dépôt. Comparaison à temps constant |
+| Limite de débit | 30 appels par minute pour ce secret, comptés dans la base comme pour le formulaire |
+| Doublons | Le champ `cle_envoi` : deux appels avec la même clé ne créent qu'une demande, et renvoient la même référence |
+
+### Contrat d'entrée prévu
+
+| Champ | Type | Obligatoire | Longueur maximale | Correspondance dans l'application |
+|---|---|---|---|---|
+| `cle_envoi` | Identifiant aléatoire, créé par N8N au début de l'exécution | Oui | | `p_cle_envoi` |
+| `origine` | `workflow` ou `agent` | Oui | | Nouvelle colonne `origine` de la demande (valeur `formulaire` pour l'existant) |
+| `nom` | Texte | Oui | 150 | `p_nom` |
+| `email` | Texte, en minuscules | Oui | 254 | `p_email` |
+| `telephone` | Texte | Non | 30 | `p_telephone` |
+| `societe` | Texte | Non | 150 | `p_societe` |
+| `categorie` | `Commercial`, `Support`, `Administratif` ou `À trier` | Oui | | Voir la correspondance ci-dessous |
+| `objet` | Texte | Oui | 150 | `p_objet`. À défaut, les 150 premiers caractères du message |
+| `description` | Texte | Oui | 5 000 | `p_description` |
+| `consentement` | Vrai ou faux | Oui, et doit valoir vrai | | `p_consentement`. L'agent doit donc demander l'accord du client avant de transmettre |
+| `execution` | Numéro de l'exécution N8N | Non | 50 | Écrit dans l'historique de la demande, pour retrouver la trace |
+
+**Correspondance des catégories.** Le workflow classe en trois catégories fixes ; l'application a une liste gérée par les administrateurs. Une table de correspondance, modifiable par un administrateur, relie chaque catégorie du workflow à une catégorie active. Sans correspondance, ou pour `À trier`, la demande arrive dans une catégorie « À trier » créée pour cela : aucune demande n'est refusée à cause d'un classement.
+
+### Réponses prévues
+
+| Cas | Code HTTP | Corps |
+|---|---|---|
+| Demande créée | 201 | `{ "ok": true, "reference": "NOVA-AAAA-NNNN" }` |
+| Même `cle_envoi` déjà reçue | 200 | `{ "ok": true, "reference": "NOVA-AAAA-NNNN", "deja_recue": true }` |
+| Champ manquant ou invalide | 400 | `{ "ok": false, "code": "DONNEES_INVALIDES", "champs": ["email"] }` |
+| Secret absent ou faux | 401 | `{ "ok": false, "code": "ACCES_REFUSE" }` |
+| Trop d'appels | 429 | `{ "ok": false, "code": "TROP_D_ENVOIS" }`, avec l'en-tête `Retry-After` |
+| Erreur du serveur ou de la base | 500 | `{ "ok": false, "code": "ERREUR_INATTENDUE" }` |
+
+Aucune réponse ne contient de donnée du client. Les codes reprennent ceux de l'application (voir « Traduction des erreurs » au chapitre 6).
+
+### Erreurs et nouvelles tentatives prévues
+
+- **429 ou 500, ou pas de réponse en 10 secondes** : N8N réessaie 3 fois, après 5, 30 puis 120 secondes, avec la **même** `cle_envoi`. C'est ce champ qui rend la nouvelle tentative sans danger.
+- **Après le troisième échec** : la demande part dans une feuille « à reprendre » et une alerte Telegram prévient l'équipe. Aucune demande n'est perdue en silence.
+- **400 ou 401** : pas de nouvelle tentative. Alerte immédiate, car c'est une erreur de réglage, pas une panne.
+- **Journal** : l'application écrit une ligne d'historique « créée par intégration », avec l'origine et le numéro d'exécution. N8N garde son exécution 14 jours.
+
+### Ce qu'il faut construire, dans l'ordre
+
+1. La colonne `origine`, la table de correspondance des catégories et la catégorie « À trier » (une migration).
+2. La route de l'application, avec le secret, la limite de débit et les tests : secret faux, doublon, champ invalide, catégorie inconnue.
+3. Dans N8N : remplacer le nœud Google Sheets par l'appel HTTP, ajouter les nouvelles tentatives et la feuille « à reprendre ».
+4. Dans l'agent : demander le consentement avant la transmission, et donner la référence au client dans la réponse.
+5. Héberger N8N, sans quoi l'appel ne part que lorsque le PC est allumé.
+
+**Dans l'autre sens** (application → N8N, par exemple prévenir N8N d'un changement de statut), rien n'est prévu pour l'instant : aucun besoin écrit ne le demande.
+
 ## Limites
 
 Uniquement ce que le dépôt montre.
 
 **Intégration entre l'application et N8N**
 
-- **L'application et N8N ne sont pas reliés.** Une demande du formulaire en ligne ne passe pas par le workflow. Une demande du workflow ou de l'agent n'entre pas dans la base de l'application.
+- **L'application et N8N ne sont pas reliés.** Une demande du formulaire en ligne ne passe pas par le workflow. Une demande du workflow ou de l'agent n'entre pas dans la base de l'application. Le contrat pour les relier est écrit au [chapitre 10](#10-contrat-prévu--n8n--application-pas-construit), mais pas construit.
 - Les catégories ne sont pas les mêmes : trois catégories fixes dans le workflow, une liste gérée par les administrateurs dans l'application.
 - Le workflow n'a ni téléphone, ni société, ni objet séparé, ni consentement : son contrat est plus pauvre que celui du formulaire.
 

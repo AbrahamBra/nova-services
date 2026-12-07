@@ -174,4 +174,4 @@ Tous les points ci-dessous sont **à faire**. Aucun n'est en place.
 | Aucun plafond de dépense visible | Une limite mensuelle chez le fournisseur du modèle, et une alerte |
 | La feuille Google est modifiable par qui y a accès, et l'autorisation donnée à N8N couvre toutes les feuilles du compte | Un journal en ajout seulement, et un compte Google réservé à cet usage |
 | Une seule personne valide, sur un seul canal | Dire qui valide en son absence, et ce que devient une demande restée 30 minutes sans réponse |
-| 13 scénarios, un seul passage, pas de conversation réelle, latence non mesurée | Le plan d'évaluation continue de [rapport-evaluation.md](rapport-evaluation.md#plan-dévaluation-continue-proposition-non-réalisée) |
+| 13 scénarios, un seul passage, pas de conversation réelle, latence mesurée une seule fois | Le plan d'évaluation continue de [rapport-evaluation.md](rapport-evaluation.md#plan-dévaluation-continue-proposition-non-réalisée) |

@@ -28,7 +28,7 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 | Chaque échange avec un service extérieur a son contrat | [specifications-integration.md](conception/specifications-integration.md) |
 | Une exigence de performance mesurée : la liste répond en 438 ms au pire, pour une cible de 2 s | [qualite-de-service.md](conception/qualite-de-service.md) |
 
-**Ce qui manque.** Le délai de traitement de 2 jours ouvrés est écrit, mais l'application ne le calcule pas et n'alerte pas. Aucune disponibilité cible n'est fixée. Le contrat pour relier N8N à l'application n'est pas écrit.
+**Ce qui manque.** Le délai de traitement de 2 jours ouvrés est écrit, mais l'application ne le calcule pas et n'alerte pas. La disponibilité cible (99 % en heures ouvrées) est proposée, mais aucune sonde ne la mesure. Le contrat pour relier N8N à l'application est écrit, pas construit ([chapitre 10](conception/specifications-integration.md#10-contrat-prévu--n8n--application-pas-construit)).
 
 **Suite.** Afficher l'âge de chaque demande, puis alerter au-delà de 2 jours ouvrés.
 
@@ -54,7 +54,7 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 | Deux environnements séparés, une mise en ligne automatique après des tests verts | [compte-rendu-mise-en-production.md](exploitation/compte-rendu-mise-en-production.md) |
 | Un retour arrière joué en production : moins d'une minute, 9 minutes avec les vérifications | [Procès-verbal du 06/11/2026](exploitation/retour-arriere.md#essai-réel) |
 | 32 sauvegardes planifiées sans échec en 33 jours, chiffrées, hors de l'hébergeur de la base | [continuite.md](exploitation/continuite.md) |
-| Une restauration de test réussie : 6 demandes sur 6, un effacement refait | [Procès-verbal du 10/11/2026](exploitation/restauration.md#essai-réel) |
+| Deux restaurations de test réussies : 6 demandes sur 6 et un effacement refait le 10/11 ; 2 sur 2 le 07/12, après un échec dont la cause a été trouvée et corrigée | [Procès-verbaux](exploitation/restauration.md#essai-réel) |
 | 18 actions réparties entre les profils, vérifiées dans la base et par des tests | [matrice-des-droits.md](matrice-des-droits.md) |
 | Un support à deux niveaux et un registre des traitements | [support.md](support.md) ; [registre-rgpd.md](registre-rgpd.md) |
 
@@ -72,9 +72,9 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 | Un coût mesuré : environ 0,0005 $ par message | [plan de tests de l'agent](../n8n/agent/plan-de-tests.md) |
 | Les données de l'agent et leurs destinations sont listées | [registre-donnees-rag.md](../n8n/agent/registre-donnees-rag.md) |
 
-**Ce qui manque.** L'agent tourne sur un seul PC. Les 13 scénarios ont été écrits par l'auteur et joués une fois. La latence n'est pas mesurée. Il n'y a ni modération ni masquage des données sensibles. L'annonce « je suis une IA » est écrite dans les fichiers depuis le 07/12/2026, mais pas encore réimportée ni testée.
+**Ce qui manque.** L'agent tourne sur un seul PC. Les 13 scénarios ont été écrits par l'auteur et joués une fois. La latence est mesurée une seule fois : médiane 5,4 s sur 10 messages. Il n'y a ni modération ni masquage des données sensibles. L'annonce « je suis une IA » est écrite dans les fichiers depuis le 07/12/2026, mais pas encore réimportée ni testée.
 
-**Suite.** Rejouer les scénarios avec le chronomètre du script, faire écrire des questions par une autre personne, puis héberger l'agent.
+**Suite.** Rejouer les scénarios trois fois avec le chronomètre du script, faire écrire des questions par une autre personne, puis héberger l'agent.
 
 ## Ce qui reste à faire avant la soutenance
 
