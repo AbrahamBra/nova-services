@@ -81,4 +81,4 @@ Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont p
 
 Six actions, pas à pas, avec le document à mettre à jour après chacune : [avant-la-soutenance.md](avant-la-soutenance.md).
 
-Le minutage de l'oral, en 30 et en 45 minutes : [deroule-soutenance.md](deroule-soutenance.md).
+Le minutage de l'oral, en 30 et en 45 minutes : [deroule-soutenance.md](deroule-soutenance.md). Quoi dire sur chaque diapositive : [fiche-orale.md](fiche-orale.md).

@@ -20,6 +20,8 @@ Fiches courtes pour faire fonctionner l'application, aider l'équipe et répondr
 | [synthese-jury.md](synthese-jury.md) | Une page par bloc : ce qui est prouvé, la preuve, ce qui manque, la suite. |
 | [exemples-usage-ia.md](exemples-usage-ia.md) | Dix erreurs de l'IA, et comment chacune a été vue et corrigée. |
 | [avant-la-soutenance.md](avant-la-soutenance.md) | Les six actions qui restent à faire, pas à pas. |
+| [tests-utilisateurs-feuille.md](tests-utilisateurs-feuille.md) | La feuille de l'observateur pour les tests utilisateurs. |
+| [fiche-orale.md](fiche-orale.md) | Quoi dire sur chaque diapositive : phrase, chiffre, limite, question probable. |
 | [deroule-soutenance.md](deroule-soutenance.md) | Le minutage de l'oral, en 30 et en 45 minutes. |
 | [tests-utilisateurs.md](tests-utilisateurs.md) | Protocole des tests utilisateurs et compte rendu à remplir. |
 | [conception/dictionnaire-de-donnees.md](conception/dictionnaire-de-donnees.md) | Tables, colonnes, règles d'intégrité, codes d'erreur, schéma des données. |
