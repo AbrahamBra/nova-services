@@ -87,7 +87,7 @@ Ce traitement tourne **sur le PC du responsable technique seulement**, avec des 
 | Personnes concernées | Clients et prospects qui écrivent à l'agent ou envoient une demande |
 | Données | Nom, email, message ; pour l'agent : toute la conversation, qui peut contenir des données personnelles |
 | Base légale | La même que le traitement 1 : articles 6.1.b et 6.1.f |
-| Transparence | La personne doit savoir qu'elle parle à une IA (règlement européen sur l'IA, article 50). Vérifié le 07/12/2026 : le message d'accueil dit « l'assistant de Nova Services », sans le mot IA. Écart à corriger avant ouverture ([garde-fous](../n8n/agent/garde-fous.md)) |
+| Transparence | La personne doit savoir qu'elle parle à une IA (règlement européen sur l'IA, article 50). Corrigé le 07/12/2026 : l'accueil, le titre et les instructions annoncent une intelligence artificielle ; 3 réponses conformes sur 3 au test ([garde-fous](../n8n/agent/garde-fous.md)) |
 | Minimisation | Le workflow des demandes n'envoie au modèle que le message, ni le nom ni l'email. L'agent ne demande jamais de mot de passe ni de coordonnées bancaires |
 | Durée | Exécutions N8N : 14 jours, appliquée automatiquement. Feuille Google et messages Telegram : **aucune durée fixée** |
 | Effacement | L'écran d'effacement de l'application ne couvre ni la feuille Google, ni Telegram, ni les exécutions N8N : à faire à la main |

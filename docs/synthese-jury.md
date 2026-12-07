@@ -38,12 +38,12 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 |---|---|
 | L'application est en ligne et utilisable | <https://nova-services-abraham.netlify.app> |
 | 34 migrations, des contraintes dans la base, un jeu d'essai refusé par la production | `supabase/migrations/`, `supabase/essai/` |
-| 1 501 tests du code et de la base, 246 tests dans un navigateur, tous verts à la dernière exécution | [plan-de-tests.md](qualite/plan-de-tests.md), exécution du 07/12/2026 |
+| 1 507 tests du code et de la base, 246 tests dans un navigateur, tous verts à la dernière exécution | [plan-de-tests.md](qualite/plan-de-tests.md), exécution du 07/12/2026 |
 | Une fusion est refusée tant que les tests et la recherche de secrets ne sont pas verts | Règle « Protéger main », active depuis le 06/11/2026 |
 | Un workflow N8N qui reçoit, classe, enregistre et prévient : 7 cas sur 7 | [n8n/resultats-tests.md](../n8n/resultats-tests.md) |
 | Chaque erreur de l'IA repérée est notée, avec sa correction | [exemples-usage-ia.md](exemples-usage-ia.md) |
 
-**Ce qui manque.** Le workflow N8N écrit dans une feuille Google, pas dans l'application. Il n'y a pas de tableau de bord unique. 14 exécutions de tests sur 78 ont été rouges, et un test reste inexpliqué. Deux numéros de version seulement pour 19 mises en ligne.
+**Ce qui manque.** Le workflow N8N écrit dans une feuille Google, pas dans l'application. Il n'y a pas de tableau de bord unique. 14 exécutions de tests sur 90 ont été rouges, et un test reste inexpliqué. Deux numéros de version seulement pour 20 fusions sur `main`.
 
 **Suite.** Relier N8N à l'application, et publier la prochaine version sous le numéro 1.1.0.
 
@@ -73,7 +73,7 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 | Un coût mesuré : environ 0,0005 $ par message | [plan de tests de l'agent](../n8n/agent/plan-de-tests.md) |
 | Les données de l'agent et leurs destinations sont listées | [registre-donnees-rag.md](../n8n/agent/registre-donnees-rag.md) |
 
-**Ce qui manque.** L'agent tourne sur un seul PC. Les scénarios ont été écrits par l'auteur ; ils ont été rejoués trois fois le 07/12/2026, le même jour et sur le même poste. La latence est mesurée sur 30 messages seulement (médiane 5,9 s, un message à 74 s). Il n'y a ni modération ni masquage des données sensibles. La validation Telegram ne fonctionne que depuis le PC.
+**Ce qui manque.** L'agent tourne sur un seul PC. Les scénarios ont été écrits par l'auteur ; ils ont été rejoués trois fois le 07/12/2026, le même jour et sur le même poste. La latence est mesurée sur 30 messages seulement (médiane 5,7 s, 95e centile 10,9 s, un message à 74 s). Il n'y a ni modération ni masquage des données sensibles. La validation Telegram ne fonctionne que depuis le PC.
 
 **Suite.** Faire écrire des questions par une autre personne, puis héberger l'agent.
 

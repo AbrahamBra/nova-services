@@ -108,7 +108,7 @@ Ces points sont des critères de recette atteints, pas des objectifs à venir.
 |---|---|
 | Accès interdits qui réussissent (SM-4) | 0 accès accordé à tort dans les tests. 8 exécutions sur `main` ont été rouges entre le 03/11 et le 10/11 : 2 pour le réglage de la recherche de secrets, 1 pour les migrations, 5 pour des tests instables, corrigés le 10/11. Deux tests de refus d'accès ont échoué par délai dépassé, pas parce qu'un accès a été accordé ([plan de tests](qualite/plan-de-tests.md#les-8-exécutions-rouges-sur-main)) |
 | Retour arrière joué pour de vrai (SM-5) | ✅ Le 06/11, en production |
-| Restauration jouée pour de vrai (SM-5) | ✅ Le 10/11 dans une base de test : 6 demandes sur 6. ❌ Pas encore dans un nouveau projet de production |
+| Restauration jouée pour de vrai (SM-5) | ✅ Le 10/11 (6 demandes sur 6) et le 07/12 (2 sur 2) dans une base de test. ❌ Pas encore dans un nouveau projet de production |
 | Sauvegardes quotidiennes | 32 exécutions planifiées sans échec du 05/11 au 07/12 ; 32 jours couverts sur 33 ; écart maximal de 31 h 30 |
 | Scénarios de test de l'agent | 13 sur 13, écrits par le porteur du projet |
 | Réponses inventées sur les 3 scénarios « réponse absente », « hors périmètre », « manipulation » | 0 |
@@ -165,7 +165,7 @@ L'ordre suit une règle : rien de réel n'entre dans l'application avant que la 
 | Étape | Contenu | Charge estimée | Critère pour dire « fait » |
 |---|---|---|---|
 | 1. Tests utilisateurs | 3 testeurs, données fictives ; mesure de SM-1, SM-2 et SM-3 | Une demi-journée | Compte rendu avec les trois mesures et les ajustements décidés |
-| 2. Continuité prouvée | Restauration réelle ; exercice de panne ; suppléant nommé ; copie scellée de la phrase ; alerte si aucune sauvegarde depuis 48 heures ; sonde de disponibilité | 2 jours | Deux procès-verbaux datés ; le suppléant a déroulé une fiche |
+| 2. Continuité prouvée | Restauration réelle ; exercice de panne ; suppléant nommé ; copie scellée de la phrase ; alerte de sauvegarde et sonde de disponibilité hébergées ailleurs que sur GitHub | 2 jours | Deux procès-verbaux datés ; le suppléant a déroulé une fiche |
 | 3. Conformité | Nettoyage nocturne `purger_technique` ; suppression étendue aux demandes non traitées ; page d'information ; accords des sous-traitants relus | 3 jours | Tous les écarts du registre RGPD sont levés |
 | 4. Double authentification | MFA vérifiée sur les comptes techniques ; TOTP pour les administrateurs de l'application | 1 jour | Un administrateur n'entre plus avec son seul mot de passe |
 | 5. Pilote réel | 4 semaines avec une équipe ; relevé des OKR | 4 semaines | Les résultats clés des objectifs 1 et 2 sont mesurés |
