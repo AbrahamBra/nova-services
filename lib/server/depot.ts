@@ -6,7 +6,7 @@ import type { DonneesDepot } from "@/lib/schemas/depot";
 // Enregistrement d'un dépôt par `deposer_demande` et email de confirmation
 // (stories 1.3 et 1.7). Code partagé par l'action `deposer` du formulaire
 // public (lib/actions/demandes.ts), par la saisie interne (email seulement)
-// et par l'intégration N8N (lib/integrations/demandes-n8n.ts) : une seule
+// et par l'intégration N8N (lib/server/integration-n8n.ts) : une seule
 // façon d'enregistrer une demande venue de l'extérieur.
 
 export type ReponseDepot = { reference: string; jeton: string };
