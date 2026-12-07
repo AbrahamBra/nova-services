@@ -36,4 +36,4 @@ Le code de l'application a été écrit avec une IA. Ce document répond à une 
 
 - **Je sais expliquer** le chemin d'une demande, du formulaire à la base ; où chaque droit est vérifié ; pourquoi aucune table ne s'écrit directement ; ce que fait chaque tâche automatique.
 - **Je ne sais pas encore expliquer** pourquoi le test de deux actions simultanées (story 2.7) a échoué deux fois : l'état final est correct, mais l'ordre de deux lignes d'historique est inversé. La cause n'est pas établie ([plan de tests](qualite/plan-de-tests.md#ce-qui-reste-ouvert)).
-- **40 points reportés** restent ouverts sur 46, surtout des tests manquants ([deferred-work.md](../_bmad-output/implementation-artifacts/deferred-work.md)).
+- **39 points reportés** restent ouverts sur 46, surtout des tests manquants ([deferred-work.md](../_bmad-output/implementation-artifacts/deferred-work.md)).

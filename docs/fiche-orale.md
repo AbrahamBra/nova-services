@@ -139,7 +139,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 ### 22. Exploitation et support
 
 - **À dire** : « Chaque besoin de suivi a son outil : le tableau de bord pour les demandes, Sentry pour les erreurs, les tâches GitHub pour les tests et les sauvegardes. Le support a deux niveaux. »
-- **Limite** : « Pas de tableau de bord unique, pas de sonde de disponibilité : une panne est vue par l'équipe, pas par une alerte. »
+- **Limite** : « Pas de tableau de bord unique. Une tâche vérifie toutes les 15 minutes que le site répond et que la sauvegarde est récente, mais ce n'est ni une mesure de disponibilité ni une astreinte. »
 
 ## Bilan
 

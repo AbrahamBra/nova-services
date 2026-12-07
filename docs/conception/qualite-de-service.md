@@ -107,7 +107,7 @@ Le serveur écrit aussi des traces courtes dans sa console (codes seulement, jam
 
 | Manque | Conséquence | Ce qu'il faudrait |
 |---|---|---|
-| **Aucune sonde de disponibilité** | Un site coupé est vu par l'équipe ou par un client, pas par une alerte | Une sonde gratuite sur la page publique |
+| **Une sonde simple, pas une mesure de disponibilité** | Tâche GitHub « Surveillance », ajoutée le 07/12/2026 : toutes les 15 minutes, elle ouvre la page publique (3 essais) et vérifie que la dernière sauvegarde a moins de 40 heures. En cas d'échec, la tâche est rouge et GitHub envoie un email. Un passage d'essai a réussi le 07/12 ; elle ne tourne à l'heure qu'une fois fusionnée sur `main`. GitHub peut la lancer en retard : elle ne donne pas un pourcentage de disponibilité et ne remplace pas une astreinte | Un service de sonde dédié, avec historique et alerte par SMS |
 | **Aucune alerte si la sauvegarde est absente** | Une nuit sautée ou une tâche suspendue passe inaperçue jusqu'à la vérification mensuelle | Une alerte si aucune sauvegarde depuis 48 heures |
 | **Aucune mesure des temps de réponse** en production | On ne sait pas si le site ralentit | Activer le suivi des performances, ou relever les temps à intervalle fixe |
 | **Aucune alerte d'erreur pour le workflow des demandes** | Une exécution en erreur n'est vue que si on ouvre N8N | Brancher le workflow sur « Alertes d'erreur », puis le tester |
@@ -223,10 +223,10 @@ Ces mesures sont couvertes par les tests automatiques de l'application (dossiers
 | Temps de dépôt et de recherche par un utilisateur (SM-1, SM-3) | ❌ Non mesurés |
 | Temps de réponse en production et du webhook | ❌ Non mesurés |
 | Temps de réponse de l'agent | 🟠 Mesuré sur 30 messages : médiane 5,9 s, sous la cible de 10 s ; un message à 74 s |
-| Disponibilité cible | 🟠 Proposée (99 % en heures ouvrées), pas mesurée : aucune sonde |
+| Disponibilité cible | 🟠 Proposée (99 % en heures ouvrées), pas mesurée : la sonde alerte, elle ne calcule pas de pourcentage |
 | Suivi des erreurs de l'application | ✅ En place, sans donnée personnelle |
-| Détection d'un site coupé | ❌ Pas en place |
-| Alerte sur sauvegarde absente | ❌ Pas en place |
+| Détection d'un site coupé | 🟠 Tâche « Surveillance » toutes les 15 minutes, essayée le 07/12 ; active après fusion sur `main` |
+| Alerte sur sauvegarde absente | 🟠 Même tâche : rouge si la dernière sauvegarde a 40 heures ou plus ; active après fusion sur `main` |
 | Un email en échec n'annule pas l'action | ✅ En place et testé |
 | Le workflow survit à une panne du modèle | ✅ En place et observé |
 | L'agent survit à une panne du modèle | ❌ Non : message technique brut pour le client |
