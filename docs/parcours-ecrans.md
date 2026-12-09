@@ -1,6 +1,6 @@
 # Les parcours clés, écran par écran
 
-Ce document suit les trois parcours de l'application, dans l'ordre où une personne les vit : le client qui dépose une demande, le collaborateur qui la traite, l'administrateur qui règle l'outil.
+Ce document suit les parcours de l'application, dans l'ordre où une personne les vit : le client qui dépose une demande, le collaborateur qui la traite, l'administrateur qui règle l'outil. Les documents de conception décrivent quatre parcours : le quatrième, la saisie d'une demande reçue par téléphone, est rangé ici à la fin du parcours du collaborateur.
 
 **Ce que ce document est, et ce qu'il n'est pas.** Les captures viennent de l'application finie, prises le 09/12/2026 sur le poste du responsable technique, avec la base de développement et ses données fictives. Ce n'est donc pas le prototype d'avant la construction : celui-ci se limite à [3 maquettes statiques](../_bmad-output/planning-artifacts/ux-designs/ux-coursenia-2026-11-03/mockups/) et à la description des écrans dans [EXPERIENCE.md](../_bmad-output/planning-artifacts/ux-designs/ux-coursenia-2026-11-03/EXPERIENCE.md). Ce document montre le résultat, écran par écran, pour qu'un lecteur puisse juger les parcours sans ouvrir l'application.
 
@@ -92,7 +92,7 @@ Compte de test « administrateur ». Le groupe « Administration » du menu n'ap
 
 ## Relecture des parcours par l'équipe du projet (09/12/2026)
 
-**Ce n'est pas un test utilisateur.** Les quatre scénarios du [protocole](tests-utilisateurs.md) ont été joués par un script, lancé par un assistant IA, sur l'application locale. Un script ne lit pas, n'hésite pas et ne se trompe pas : il ne dit rien de la facilité d'usage. Cette relecture sert à deux choses : vérifier que les scénarios sont jouables avant de déranger un testeur, et lister ce qu'il faudra regarder pendant les séances.
+**Ce n'est pas un test utilisateur.** Les scénarios 1 à 3 du [protocole](tests-utilisateurs.md) ont été joués en entier, et le scénario 4 seulement jusqu'à l'écran de détail, par un script, lancé par un assistant IA, sur l'application locale. Un script ne lit pas, n'hésite pas et ne se trompe pas : il ne dit rien de la facilité d'usage. Cette relecture sert à deux choses : vérifier que les scénarios sont jouables avant de déranger un testeur, et lister ce qu'il faudra regarder pendant les séances.
 
 ### Ce qui a été constaté
 

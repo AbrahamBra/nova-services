@@ -8,7 +8,7 @@ Ces tests mesurent trois indicateurs du [PRD](../_bmad-output/planning-artifacts
 
 | Point | Choix |
 |---|---|
-| Testeurs | De 1 à 3 personnes qui n'ont pas participé au projet. Le chiffre de 3 vient du PRD (indicateurs SM-1 et SM-3) ; le cahier des charges de la formation ne fixe pas de nombre. Ordre de priorité si on n'en trouve pas 3 : d'abord une personne peu à l'aise avec l'informatique, puis une personne qui traite des demandes de clients dans son métier, puis une personne au choix |
+| Testeurs | De 1 à 3 personnes qui n'ont pas participé au projet. Trois est la cible : c'est le chiffre du support de la formation (séquence 9, « le groupe pilote ») et du PRD (indicateurs SM-1 et SM-3). Un ou deux testeurs sont un repli, à annoncer comme tel. Ordre de priorité si on n'en trouve pas 3 : d'abord une personne peu à l'aise avec l'informatique, puis une personne qui traite des demandes de clients dans son métier, puis une personne au choix |
 | Durée | 20 minutes par personne |
 | Lieu | Une séance par personne, en présence ou en visio avec partage d'écran |
 | Environnement | L'application de développement, avec ses données fictives. Jamais la production |

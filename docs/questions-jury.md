@@ -1,4 +1,4 @@
-# Dix questions difficiles, et quoi répondre
+# Vingt-deux questions difficiles, et quoi répondre
 
 Ces questions viennent d'une relecture sévère du dossier, faite le 07/12/2026 par une IA à qui l'on a demandé de jouer un jury. Elles visent les points faibles réels du projet. Pour chacune : la réponse courte, puis le document qui la prouve.
 
@@ -8,13 +8,13 @@ Les lignes marquées **à mettre à jour** changent dès que l'action correspond
 
 ## 1. « Vous n'avez montré votre application à personne. Sur quoi repose l'affirmation qu'elle répond au besoin ? »
 
-« Sur le cahier des charges seulement, et c'est la première limite du projet. L'entreprise est fictive : je n'avais pas d'utilisateurs à interroger. Ce que j'ai fait à la place : quatre parcours écrits pas à pas, un protocole de tests avec quatre scénarios et trois mesures, prêt à être joué. Ce que je n'ai pas : les résultats. »
+« Sur le cahier des charges seulement, et c'est la première limite du projet. L'entreprise est fictive, mais ce n'est pas une excuse : trois personnes extérieures au projet suffisaient, et je ne l'ai pas fait à temps. Ce qui existe : quatre parcours écrits pas à pas, un protocole avec quatre scénarios et trois mesures, et une relecture des scénarios par un script, qui a donné sept points à observer. Ce que je n'ai pas : le regard d'un vrai utilisateur. »
 
 **À mettre à jour** après les séances de tests. Preuve : [tests-utilisateurs.md](tests-utilisateurs.md).
 
 ## 2. « Votre base de production est détruite maintenant. En combien de temps revenez-vous, et qui le fait si vous êtes à l'hôpital ? »
 
-« Je vise un jour ouvré, et ce délai n'est pas mesuré. Ce qui est mesuré : une sauvegarde par jour depuis le 5 novembre, 32 sur 33 jours, et deux restaurations de test réussies dans une base jetable, en moins de 3 minutes. Le 7 décembre, j'ai aussi restauré à la main sur mon poste, avec la phrase de chiffrement, en 3 minutes : mais la base ne contenait que 2 demandes, et je n'ai ni créé de projet chez l'hébergeur ni basculé le site, ce qui est la partie longue. Et aujourd'hui, personne d'autre que moi ne sait la faire : c'est le risque le plus grave du projet, il est écrit dans le plan de continuité. »
+« Je vise un jour ouvré, et ce délai n'est pas mesuré. Ce qui est mesuré : une sauvegarde par jour depuis le 5 novembre, 32 sur 33 jours, et deux restaurations de test réussies dans une base jetable, en moins de 3 minutes. Le 7 décembre, la sauvegarde a aussi été restaurée à la main sur mon poste, en 3 minutes : j'ai retrouvé la phrase et déchiffré, l'assistant IA a lancé les autres commandes sous mon contrôle ; mais la base ne contenait que 2 demandes, et je n'ai ni créé de projet chez l'hébergeur ni basculé le site, ce qui est la partie longue. Et aujourd'hui, personne d'autre que moi ne sait la faire : c'est le risque le plus grave du projet, il est écrit dans le plan de continuité. »
 
 **À mettre à jour** après la restauration réelle et la nomination d'un suppléant. Preuve : [continuite.md](exploitation/continuite.md), [restauration.md](exploitation/restauration.md).
 
@@ -50,7 +50,7 @@ Preuve : [rapport-evaluation.md](../n8n/agent/rapport-evaluation.md#latence).
 
 ## 8. « Un client tape son mot de passe dans le chat. Où va-t-il ? »
 
-« Chez le fournisseur du modèle, dans la feuille Google du journal, et sur Telegram si la conversation est transmise. L'agent lui dit de ne plus le partager et de le changer, mais rien ne masque la donnée avant qu'elle parte. Ce n'est pas un garde-fou suffisant, et c'est pour cela que l'agent n'est pas ouvert au public : il tourne en local, sur des données fictives. Avant ouverture, il faut un masquage et un avertissement dans la fenêtre. »
+« Chez le fournisseur du modèle, deux fois ; dans la mémoire de la conversation ; dans la feuille Google du journal ; et sur Telegram si l'échange déclenche une alerte. L'agent lui dit de ne plus le partager et de le changer, mais rien ne masque la donnée avant qu'elle parte. Ce n'est pas un garde-fou suffisant, et c'est pour cela que l'agent n'est pas ouvert au public : il tourne en local, sur des données fictives. Avant ouverture, il faut un masquage et un avertissement dans la fenêtre. »
 
 Preuve : [garde-fous.md](../n8n/agent/garde-fous.md), « Limites connues ».
 
@@ -62,9 +62,85 @@ Preuve : [business-case.md](business-case.md), ligne « Non mesuré » ; [rappor
 
 ## 10. « Votre projet perd 930 euros par an à 50 demandes par semaine, et des outils de ticketing existent pour quelques euros par mois. Pourquoi construire ? »
 
-« Sur le seul temps de recopie, oui, il perd de l'argent en dessous de 85 demandes par semaine. Et je n'ai pas comparé avec un outil du marché : c'est un manque du cadrage. Pour une vraie entreprise de cette taille, un outil existant serait sans doute le bon choix. L'objet de ce projet est de montrer que je sais cadrer, construire, sécuriser et exploiter un produit avec l'IA, pas de prouver qu'il fallait le construire. »
+« Sur le seul temps de recopie, oui, il perd de l'argent en dessous de 85 demandes par semaine. Et je n'ai pas comparé avec un outil du marché : c'est un manque du cadrage. Pour une vraie entreprise de cette taille, un outil existant serait sans doute le bon choix. Construire ne se justifie que par deux choses : les oublis évités, que je ne sais pas encore chiffrer, et un outil exactement à la mesure du besoin. C'est le pilote qui dirait si cela suffit. »
 
 Preuve : [business-case.md](business-case.md).
+
+## Douze questions de plus, pour trente minutes de questions
+
+Elles viennent d'une deuxième relecture, faite le 09/12/2026 : une IA a joué le jury et cherché, pour trente questions probables, si le dossier y répond. Celles-ci n'avaient pas de réponse claire. Les quatre premières sont les plus probables.
+
+### 11. « Qu'avez-vous fait vous-même, et qu'a fait l'IA ? »
+
+« L'IA a écrit le code, les tests, les changements de la base et le premier jet des documents. Moi, j'ai décidé : le périmètre, les hypothèses du cahier des charges que j'ai validées une par une, ce qu'on ne construit pas. J'ai créé les comptes et les projets, et saisi toutes les clés moi-même, sans jamais les montrer à l'IA. Et j'ai contrôlé : les tests, les essais à l'écran, les relectures par une autre IA. »
+
+Preuve : [carnet-ia.md](carnet-ia.md), une ligne par story.
+
+### 12. « Vous dites que vous vérifiez à l'écran. Votre carnet dit que l'IA l'a fait à votre place. »
+
+« C'est exact pour plus de la moitié des stories. J'ai fait l'essai moi-même sur les premières et sur la mise en ligne. Ensuite je l'ai confié à l'IA : elle joue les critères dans un navigateur, avec un compte de test, et me rend ce qu'elle a vu. C'est écrit story par story dans le carnet. Ce que je n'ai jamais délégué : les décisions, les clés, et le choix de fusionner. »
+
+Preuve : [carnet-ia.md](carnet-ia.md), colonne « vérifié » : au moins 18 stories sur 32 portent « vérification déléguée ».
+
+### 13. « Trente-deux stories en quelques jours. Avez-vous lu le code ? Sauriez-vous corriger un bug sans l'IA ? »
+
+« Je sais expliquer le chemin d'une demande, du formulaire à la base, et où chaque droit est vérifié. Je ne sais pas écrire ce code seul, et il y a un échec de test que je ne sais pas expliquer : celui de deux actions faites au même instant. Ma compétence est de cadrer, de faire vérifier et de décider, pas de programmer. »
+
+**À compléter par vous** : dites ce que vous avez réellement lu, et une chose que vous savez expliquer en détail. Le dossier ne le dit pas. Preuve : [exemples-usage-ia.md](exemples-usage-ia.md).
+
+### 14. « Le titre dit "No Code". Pourquoi une application codée ? »
+
+« Le sujet demande un développement assisté par l'IA : je décris, l'IA code, je contrôle. Je n'ai pas écrit de code à la main. La partie sans code au sens strict, c'est N8N : le workflow et l'agent sont assemblés par blocs. Et je n'ai pas comparé avec un outil no-code du marché : c'est un manque du cadrage. »
+
+Preuve : [cahier-des-charges.md](cahier-des-charges.md) ; [n8n/README.md](../n8n/README.md).
+
+### 15. « BMAD, c'est quoi, en une phrase ? »
+
+« Une méthode pour construire avec une IA sans la laisser improviser : on écrit d'abord le besoin, puis les écrans et l'architecture, puis la liste des fonctions, et on construit une fonction à la fois, chacune décrite, générée, vérifiée et relue. »
+
+**À compléter par vous** : la signification du sigle, que le dossier ne donne pas. Preuve : [prompts-formation.md](prompts-formation.md) ; [exemples-usage-ia.md](exemples-usage-ia.md).
+
+### 16. « Combien d'heures y avez-vous passé, et combien ont coûté les outils d'IA ? »
+
+« Je ne les ai pas comptées, et c'est un manque : le business case ne chiffre pas la construction. Ce que l'historique montre : 9 jours de travail avec des envois de code entre le 3 novembre et le 9 décembre, et 112 commits. Pour le coût, c'est un abonnement à l'assistant de code, pas une facture à l'usage. »
+
+**À compléter par vous** : le prix de votre abonnement, et un ordre de grandeur en heures si vous pouvez l'estimer. Preuve : historique Git ; [business-case.md](business-case.md), ligne « Construction ».
+
+### 17. « Est-ce un produit, ou trois exercices posés côte à côte ? Une demande déposée en ligne passe-t-elle par N8N ? »
+
+« Aujourd'hui, ce sont trois briques qui marchent séparément. Une demande déposée sur le site ne passe pas par N8N. Dans l'autre sens, depuis le 7 décembre, le workflow enregistre ses demandes dans l'application, mais seulement sur mon poste. L'agent, lui, n'est pas relié. Le lien en production est la première étape de la suite. »
+
+Preuve : [specifications-integration.md](conception/specifications-integration.md), chapitres 1 et 10.
+
+### 18. « Le formulaire est public et quatorze écarts RGPD sont ouverts. Et si un inconnu dépose une vraie demande ? »
+
+« Sa demande serait enregistrée, avec une information incomplète sur ses droits, et elle passerait par un serveur aux États-Unis. Je pourrais l'effacer par l'écran d'effacement. Aucun client n'est dirigé vers ce site, mais rien ne l'empêche techniquement : c'est pour cela que ces écarts sont à lever avant tout pilote. »
+
+Preuve : [registre-rgpd.md](registre-rgpd.md).
+
+### 19. « L'IA a écrit des faits faux dans votre dossier. Pourquoi croire vos chiffres ? »
+
+« Parce qu'ils sont datés, que la commande qui les produit est écrite, et qu'ils ont été relus contre le code et l'historique par des IA qui ne connaissaient pas le raisonnement de la première. La dernière relecture, le 9 décembre, a encore trouvé des contradictions entre documents : elles sont corrigées. Je ne prétends pas qu'il n'en reste aucune. »
+
+Preuve : [exemples-usage-ia.md](exemples-usage-ia.md) ; [plan-de-tests.md](qualite/plan-de-tests.md).
+
+### 20. « Pourquoi Next.js, Supabase, Netlify et N8N ? Quelles alternatives avez-vous comparées ? »
+
+« Pour l'application, je n'ai pas comparé plusieurs solutions : l'architecture a été proposée par l'IA à partir du besoin, et je l'ai validée sur deux critères, des règles de sécurité placées au plus près des données et des offres gratuites pour démarrer. Pour les briques IA, deux choix sont argumentés : une recherche par mots-clés plutôt qu'une base vectorielle, parce qu'elle est gratuite et vérifiable ; un service d'email limité à l'envoi plutôt qu'un accès complet à une boîte. »
+
+Preuve : [architecture](../_bmad-output/planning-artifacts/architecture/architecture-coursenia-2026-11-03/architecture.md) ; [cadrage de l'agent](../n8n/agent/cadrage.md).
+
+### 21. « Personne ne répond sur Telegram pendant trente minutes. Que devient le client ? »
+
+« Rien n'est envoyé : la demande de rappel reste en attente, et un conseiller doit la reprendre à la main. Ce cas n'a pas été testé, et rien ne dit qui valide en mon absence. C'est une limite de l'agent tel qu'il est. »
+
+Preuve : [cadrage.md](../n8n/agent/cadrage.md) ; [garde-fous.md](../n8n/agent/garde-fous.md).
+
+### 22. « Les tests utilisateurs prennent une demi-journée, la double authentification un quart d'heure. Pourquoi n'était-ce pas fait plus tôt ? »
+
+**À compléter par vous** : le dossier ne donne pas la raison, et vous seul la connaissez. Ne pas répondre « je n'avais pas d'utilisateurs » : le protocole demande des personnes extérieures au projet, pas des clients. Si les séances ont eu lieu avant l'oral, la réponse devient : « Elles ont été faites le …, avec … personnes ; voici ce qu'elles ont changé. »
+
+Preuve : [tests-utilisateurs.md](tests-utilisateurs.md) ; [matrice-des-droits.md](matrice-des-droits.md).
 
 ## Ce que ces réponses ont en commun
 

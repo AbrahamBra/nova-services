@@ -1,6 +1,6 @@
 # Plan de tests, rapports d'exécution et corrections
 
-Ce que l'on teste, comment, ce que les exécutions ont donné, et ce qui a été corrigé. Les chiffres de ce document ont été relevés le 07/12/2026, dans le dépôt et dans l'onglet *Actions* de GitHub.
+Ce que l'on teste, comment, ce que les exécutions ont donné, et ce qui a été corrigé. Les chiffres de ce document ont été relevés le 09/12/2026, dans le dépôt et dans l'onglet *Actions* de GitHub.
 
 **Statut.** L'application en ligne est un démonstrateur de formation, sans client réel. Les tests automatiques tournent sur la base de développement, jamais sur la production.
 
@@ -24,7 +24,7 @@ Une **story** est une petite fonction à construire, avec ses critères d'accept
 | **Recherche de secrets** (gitleaks) | Aucune clé ni mot de passe dans tout l'historique Git | `.github/workflows/tests.yml`, réglages dans `.gitleaks.toml` | Automatique sur GitHub |
 | **Tests du workflow N8N** | 7 demandes d'essai : 3 catégories, 1 consigne cachée, 3 demandes incomplètes | `n8n/tester-demandes.mjs` | `node n8n/tester-demandes.mjs`, à la main, N8N lancé sur le PC |
 | **Tests de l'agent IA** | 13 scénarios : réponse connue, imprécision, absence, hors périmètre, manipulation, validation humaine, erreur simulée, aiguillage | `n8n/agent/tester-agent.mjs` | `node n8n/agent/tester-agent.mjs`, à la main |
-| **Vérification à l'écran** | Les critères d'acceptation de chaque story, par le porteur du projet | [carnet-ia.md](../carnet-ia.md), colonne « vérifié » | À la main |
+| **Vérification à l'écran** | Les critères d'acceptation de chaque story : par le porteur du projet sur les premières stories et la mise en ligne, puis confiée à l'IA (script de navigateur, compte de test) pour au moins 18 stories sur 32 | [carnet-ia.md](../carnet-ia.md), colonne « vérifié » | À la main |
 
 ### Quand les tests tournent
 
@@ -118,7 +118,7 @@ L'epic 6 (suggestion de catégorie par l'IA dans l'application, 1 story, 3 crit�
 
 ## Rapport d'exécution
 
-Source : `gh run list --workflow tests.yml`, relevé le 07/12/2026. Les heures de GitHub sont en UTC (une heure de moins qu'à Paris en hiver).
+Source : `gh run list --workflow tests.yml`, relevé le 09/12/2026. Les heures de GitHub sont en UTC (une heure de moins qu'à Paris en hiver).
 
 ### Vue d'ensemble de la tâche « Tests »
 
@@ -162,7 +162,7 @@ Les 3 tests ignorés sont prévus : ils ne se jouent que sur le format ordinateu
 - Les 2 premières sont des défauts du réglage de la recherche de secrets, corrigés en 5 minutes le premier jour. Aucun secret n'était en cause.
 - Les 6 autres viennent de la **base de développement partagée** : plusieurs séries de tests y écrivent en même temps. Aucune n'a montré un accès accordé à tort. Pour 5 d'entre elles la cause est établie ; pour le test de deux actions simultanées (story 2.7), elle ne l'est pas : voir « Ce qui reste ouvert ».
 - Deux des tests en échec vérifient un refus d'accès (stories 1.8 et 2.7). Ils ont échoué parce que la réponse est arrivée après 5 secondes, pas parce qu'un accès a été accordé.
-- La correction « Fiabilise les tests » (commit `29075e9`, 10/11) porte le délai à 30 secondes par test et à 60 secondes pour les préparations, et corrige le test de la liste des comptes. Depuis, les 4 exécutions sur `main` sont vertes (10/11 à 17 h 48 et 18 h 16, 14/11, 07/12).
+- La correction « Fiabilise les tests » (commit `29075e9`, 10/11) porte le délai à 30 secondes par test et à 60 secondes pour les préparations, et corrige le test de la liste des comptes. Depuis, les 7 exécutions terminées sur `main` sont vertes (10/11 à 17 h 48 et 18 h 16, 14/11, trois le 07/12, une le 09/12) ; une huitième a été annulée par la fusion suivante.
 - L'exécution qui a suivi la fusion de cette correction a elle-même été rouge, sur un test que la correction ne touchait pas.
 
 **Pourquoi `main` peut être rouge alors que la fusion exige des tests verts.** La règle GitHub vérifie la demande de fusion, avant la fusion. Après la fusion, la tâche « Tests » se relance sur `main`. C'est cette seconde exécution qui a échoué 6 fois. Elle ne bloque pas Netlify : le site a donc été publié ces 6 fois avec une exécution rouge sur `main`.
@@ -210,7 +210,7 @@ Anomalies trouvées puis corrigées. Les numéros d'incident renvoient à la sec
 | La construction du site échouait sur Netlify | Constructions rouges à la première mise en ligne (incident 47) | Dossier `.netlify/` exclu du lint, du typage et de Git | Demande de fusion n° 6 ; `tests/story-3-1/version-et-netlify.test.ts` |
 | La base de production était en retard sur le code | Constat pendant la mise en ligne (incident 48) | Règle ajoutée : les migrations passent en production avant la fusion | [deploiement.md](../exploitation/deploiement.md), règle 6 |
 | La tâche « Restauration de test » échouait : 17 exécutions rouges après un envoi et 1 lancée à la main, le 10/11 | Tâche rouge dans l'onglet *Actions* | Restauration en super-utilisateur dans la base jetable ; caractère invisible retiré du fichier | Demandes de fusion n° 13 et 14 ; [procès-verbal du 10/11](../exploitation/restauration.md#essai-réel) |
-| Tests instables sur la base partagée (délais de 5 secondes) | 6 exécutions rouges sur `main` (voir plus haut) | Délai de 30 secondes par test ; test de la liste des comptes corrigé | Commit `29075e9` ; `vitest.config.ts` |
+| Tests instables sur la base partagée (délais de 5 secondes) | 5 exécutions rouges sur `main` (voir plus haut) | Délai de 30 secondes par test ; test de la liste des comptes corrigé | Commit `29075e9` ; `vitest.config.ts` |
 | Tests des catégories instables en parallèle | Demande de fusion rouge le 10/11 | Le test ne désactive plus les vraies catégories ; connexions fermées proprement | Commit `0ae04ad` |
 | L'agent répondait « je n'ai pas de tarif » alors que le prix est dans sa base | Scénarios 1 et 2 du plan de tests de l'agent | Mots pondérés selon leur rareté, 4 extraits au lieu de 3 | [Plan de tests de l'agent, § 4](../../n8n/agent/plan-de-tests.md) |
 | La validation humaine de l'agent ne se déclenchait pas | Scénario 7 | Nœud Agent passé en version 3.1 | Idem |
@@ -221,7 +221,7 @@ Chaque story a aussi son propre tableau de relecture (remarque, gravité, suite 
 ### Ce qui reste ouvert
 
 - **Le test de deux actions simultanées de la story 2.7** (« libérer » et « attribuer » la même demande au même instant) a échoué 2 fois sur `main`, le 06/11 et le 10/11. L'état final de la demande était correct, mais les deux lignes d'historique sont sorties dans l'ordre inverse de celui que le test attend. Le fichier de ce test n'a pas été modifié depuis sa création. La cause n'est pas établie : défaut du test ou défaut d'ordre dans l'historique. Les 4 exécutions suivantes sur `main` sont passées.
-- **Le travail reporté.** Le fichier [deferred-work.md](../../_bmad-output/implementation-artifacts/deferred-work.md) liste 46 points notés pendant les relectures, dont 6 marqués traités. Les autres sont surtout des tests manquants (messages d'erreur à l'écran, cas de deux actions simultanées sur les comptes) et quelques faiblesses connues.
+- **Le travail reporté.** Le fichier [deferred-work.md](../../_bmad-output/implementation-artifacts/deferred-work.md) liste 46 points notés pendant les relectures, dont 7 marqués traités : 39 restent ouverts. Les autres sont surtout des tests manquants (messages d'erreur à l'écran, cas de deux actions simultanées sur les comptes) et quelques faiblesses connues.
 - **La base de développement est partagée** entre toutes les branches et le poste de développement. C'est la cause première des tests instables. Une base par exécution demanderait Docker ou une offre payante.
 
 ## Ce qui n'est pas testé

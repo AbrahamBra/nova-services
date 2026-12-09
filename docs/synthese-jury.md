@@ -2,7 +2,7 @@
 
 Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la suite. Le détail est dans les documents cités. La liste complète des livrables est dans [dossier-jury.md](dossier-jury.md).
 
-**Statut.** L'application est un démonstrateur de formation, en ligne, sans client réel. Chiffres relevés le 07/12/2026.
+**Statut.** L'application est un démonstrateur de formation, en ligne, sans client réel. Chiffres relevés le 09/12/2026.
 
 ## Bloc 1 — Besoin et gestion de projet
 
@@ -16,7 +16,7 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 
 **Ce qui manque.** Les tests utilisateurs ne sont pas faits : le protocole est prêt ([tests-utilisateurs.md](tests-utilisateurs.md)). Les chiffres du business case sont des hypothèses, car l'entreprise est fictive. Le gain principal, les oublis évités, n'est pas chiffré.
 
-**Suite.** Trois séances de test, puis un pilote de 4 semaines pour remplacer les hypothèses par des mesures.
+**Suite.** Une à trois séances de test (trois est la cible), puis un pilote de 4 semaines pour remplacer les hypothèses par des mesures.
 
 ## Bloc 2 — Conception
 
@@ -38,20 +38,20 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 |---|---|
 | L'application est en ligne et utilisable | <https://nova-services-abraham.netlify.app> |
 | 34 migrations, des contraintes dans la base, un jeu d'essai refusé par la production | `supabase/migrations/`, `supabase/essai/` |
-| 1 554 tests du code et de la base, 246 tests dans un navigateur, tous verts à la dernière exécution | [plan-de-tests.md](qualite/plan-de-tests.md), exécution du 07/12/2026 |
+| 1 554 tests du code et de la base, 246 tests dans un navigateur, tous verts à la dernière exécution | [plan-de-tests.md](qualite/plan-de-tests.md), exécution du 09/12/2026 |
 | Une fusion est refusée tant que les tests et la recherche de secrets ne sont pas verts | Règle « Protéger main », active depuis le 06/11/2026 |
 | Un workflow N8N qui reçoit, classe, enregistre et prévient : 7 cas sur 7 | [n8n/resultats-tests.md](../n8n/resultats-tests.md) |
 | Chaque erreur de l'IA repérée est notée, avec sa correction | [exemples-usage-ia.md](exemples-usage-ia.md) |
 
 **Ce qui manque.** Le workflow N8N enregistre ses demandes dans l'application depuis le 07/12/2026, mais seulement en local : en production, le secret n'est pas créé. Il n'y a pas de tableau de bord unique. 14 exécutions de tests sur 97 ont été rouges, et un test reste inexpliqué. Deux numéros de version seulement pour 23 fusions sur `main`.
 
-**Suite.** Relier N8N à l'application, et publier la prochaine version sous le numéro 1.1.0.
+**Suite.** Activer en production le lien entre N8N et l'application, et publier la prochaine version sous le numéro 1.1.0.
 
 ## Bloc 4 — Déploiement et exploitation
 
 | Prouvé | Preuve |
 |---|---|
-| Deux environnements séparés, une mise en ligne automatique après des tests verts | [compte-rendu-mise-en-production.md](exploitation/compte-rendu-mise-en-production.md) |
+| Deux environnements séparés, une mise en ligne automatique après des tests verts sur la demande de fusion (6 fois, en novembre, l'exécution relancée sur `main` a été rouge) | [compte-rendu-mise-en-production.md](exploitation/compte-rendu-mise-en-production.md) |
 | Un retour arrière joué en production : moins d'une minute, 9 minutes avec les vérifications | [Procès-verbal du 06/11/2026](exploitation/retour-arriere.md#essai-réel) |
 | 32 sauvegardes planifiées sans échec en 33 jours, chiffrées, hors de l'hébergeur de la base | [continuite.md](exploitation/continuite.md) |
 | Deux restaurations de test réussies : 6 demandes sur 6 et un effacement refait le 10/11 ; 2 sur 2 le 07/12, après un échec dont la cause a été trouvée et corrigée | [Procès-verbaux](exploitation/restauration.md#essai-réel) |

@@ -1,6 +1,6 @@
 # Registre des traitements de données personnelles
 
-Version synthétique du registre demandé par l'article 30 du RGPD. Le détail technique est dans [protection-des-donnees.md](protection-des-donnees.md). Dernière mise à jour : 07/12/2026.
+Version synthétique du registre demandé par l'article 30 du RGPD. Le détail technique est dans [protection-des-donnees.md](protection-des-donnees.md). Dernière mise à jour : 09/12/2026.
 
 ## Statut de l'application
 
@@ -41,7 +41,7 @@ Le formulaire est pourtant public. Les écarts listés [plus bas](#écarts-connu
 | Personnes concernées | Membres de l'équipe Nova |
 | Données | Nom, email, rôle, état du compte ; mot de passe, gardé sous forme d'empreinte (hachage) par Supabase, impossible à relire |
 | Base légale | **Article 6.1.f** : intérêt légitime de l'employeur à sécuriser l'outil de travail et à savoir qui a fait quoi |
-| Information | Les membres doivent être informés de cette traçabilité avant d'utiliser l'outil. Aucune note d'information n'existe aujourd'hui |
+| Information | Les membres doivent être informés de cette traçabilité avant d'utiliser l'outil. La note est écrite depuis le 09/12/2026 ([note-information-equipe.md](note-information-equipe.md)) ; elle n'est pas encore jointe à l'invitation |
 | Destinataires | Les administrateurs ; les autres membres ne voient que le nom et l'état |
 | Durée | Tant que le compte existe. Un compte désactivé n'est jamais supprimé, et le nom reste dans les historiques : aucune durée n'est fixée |
 
@@ -118,7 +118,7 @@ Relevé du 09/12/2026 sur les pages officielles des quatre sociétés en service
 | Droit | Comment il est traité aujourd'hui |
 |---|---|
 | Effacement (article 17) | ✅ Écran « Données personnelles » : l'administrateur retrouve les demandes par l'email exact de la personne et les efface, avec notes et historique |
-| Accès (article 15), rectification (16), opposition (21), limitation (18) | Pas d'écran dédié. À traiter à la main par l'administrateur, sous 1 mois (article 12.3). Aucune procédure écrite |
+| Accès (article 15), rectification (16), opposition (21), limitation (18) | Pas d'écran dédié. À traiter à la main par l'administrateur, sous 1 mois (article 12.3), en suivant la fiche [droits-des-personnes.md](droits-des-personnes.md), écrite le 09/12/2026 et pas encore utilisée |
 
 ## Mesures de sécurité communes
 
@@ -130,7 +130,7 @@ Relevé du 09/12/2026 sur les pages officielles des quatre sociétés en service
 
 ## Écarts connus, à corriger
 
-Tous sont à lever avant le premier dépôt d'un vrai client. Au 09/12/2026 : 16 écarts listés, 2 corrigés, 2 avancés en partie, 12 ouverts.
+Tous sont à lever avant le premier dépôt d'un vrai client. Au 09/12/2026 : 16 écarts listés, 2 corrigés, 14 encore ouverts, dont 2 avancés en partie.
 
 | Écart | Conséquence | Correction prévue |
 |---|---|---|

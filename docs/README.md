@@ -23,7 +23,7 @@ Fiches courtes pour faire fonctionner l'application, aider l'équipe et répondr
 | [tests-utilisateurs-feuille.md](tests-utilisateurs-feuille.md) | La feuille de l'observateur pour les tests utilisateurs. |
 | [fiche-orale.md](fiche-orale.md) | Quoi dire sur chaque diapositive : phrase, chiffre, limite, question probable. |
 | [deroule-soutenance.md](deroule-soutenance.md) | Le minutage de l'oral, en 30 et en 45 minutes. |
-| [questions-jury.md](questions-jury.md) | Dix questions difficiles, avec une réponse courte et sa preuve. |
+| [questions-jury.md](questions-jury.md) | Vingt-deux questions difficiles, avec une réponse courte et sa preuve. |
 | [tests-utilisateurs.md](tests-utilisateurs.md) | Protocole des tests utilisateurs et compte rendu à remplir. |
 | [parcours-ecrans.md](parcours-ecrans.md) | Les trois parcours clés, écran par écran, avec captures ; relecture des scénarios avant les séances. |
 | [droits-des-personnes.md](droits-des-personnes.md) | Fiche de l'administrateur : répondre à une demande d'accès, de rectification, d'opposition, de limitation ou d'effacement. |

@@ -86,6 +86,8 @@ Formule : gain par an = demandes par semaine × part passant par le formulaire �
 | Tout va mal à la fois | 25 %, 1 minute, 25 € de l'heure, 1 jour de maintenance | 770 | **Perte de 2 790 €** |
 | Cas favorable | 75 % des demandes, 3 minutes gagnées | 37 | Gain de 10 040 € |
 
+Dans ce tableau, le coût reste celui du calcul de départ : la maintenance est comptée à 35 € de l'heure dans tous les cas, sauf quand la ligne le dit. Le seuil exact du calcul de départ est 84 ; le reste du dossier l'arrondit à 85.
+
 **Lecture.** Le résultat dépend surtout de deux chiffres inconnus : la part des demandes qui passe par le formulaire et le temps de recopie réellement évité. Diviser l'un des deux par deux double le seuil. Si les deux sont mauvais en même temps, le gain de recopie ne paie jamais le projet à l'échelle d'une petite entreprise. C'est pourquoi le pilote doit mesurer ces deux chiffres avant toute décision de vraie production.
 
 Repère pour le coût de l'heure : le SMIC horaire brut est de 12,51 € (service-public.gouv.fr, page vérifiée le 01/12/2026, relevée le 09/12/2026). Les 35 € de l'hypothèse sont un coût complet pour l'employeur, charges comprises, posé sans source. Au SMIC brut, sans les charges, le seuil serait de 235 demandes par semaine : c'est un plancher, pas une estimation.
@@ -139,7 +141,7 @@ Ces points sont des critères de recette atteints, pas des objectifs à venir.
 
 | Critère | Résultat au 07/12/2026 |
 |---|---|
-| Accès interdits qui réussissent (SM-4) | 0 accès accordé à tort dans les tests. 8 exécutions sur `main` ont été rouges entre le 03/11 et le 10/11 : 2 pour le réglage de la recherche de secrets, 1 pour les migrations, 5 pour des tests instables, corrigés le 10/11. Deux tests de refus d'accès ont échoué par délai dépassé, pas parce qu'un accès a été accordé ([plan de tests](qualite/plan-de-tests.md#les-8-exécutions-rouges-sur-main)) |
+| Accès interdits qui réussissent (SM-4) | 0 accès accordé à tort dans les tests. 8 exécutions sur `main` ont été rouges entre le 03/11 et le 10/11 : 2 pour le réglage de la recherche de secrets, 1 pour les migrations, 5 pour des tests instables, corrigés le 10/11 sauf un, resté inexpliqué. Deux tests de refus d'accès ont échoué par délai dépassé, pas parce qu'un accès a été accordé ([plan de tests](qualite/plan-de-tests.md#les-8-exécutions-rouges-sur-main)) |
 | Retour arrière joué pour de vrai (SM-5) | ✅ Le 06/11, en production |
 | Restauration jouée pour de vrai (SM-5) | ✅ Le 10/11 (6 demandes sur 6) et le 07/12 (2 sur 2) dans une base de test ; le 07/12 à la main sur le poste du responsable technique. ❌ Pas encore dans un nouveau projet de production |
 | Sauvegardes quotidiennes | 32 exécutions planifiées sans échec du 05/11 au 07/12 ; 32 jours couverts sur 33 ; écart maximal de 31 h 30 |
@@ -174,7 +176,7 @@ Le pilote n'a pas eu lieu : aucun de ces résultats n'est mesuré. Les trois pre
 |---|---|
 | Questions auxquelles l'agent répond sans conseiller | 50 % |
 | Réponses fausses sur 50 conversations réelles relues | 0 |
-| Temps de réponse | À fixer après une première mesure |
+| Temps de réponse | Réponse complète en moins de 10 secondes pour la médiane. Première mesure du 07/12/2026 : 5,7 s, sur 30 messages |
 
 ## Roadmap
 
@@ -203,7 +205,7 @@ L'ordre suit une règle : rien de réel n'entre dans l'application avant que la 
 | 4. Double authentification | MFA vérifiée sur les comptes techniques ; TOTP pour les administrateurs de l'application | 1 jour | Un administrateur n'entre plus avec son seul mot de passe |
 | 5. Pilote réel | 4 semaines avec une équipe ; relevé des OKR | 4 semaines | Les résultats clés des objectifs 1 et 2 sont mesurés |
 | 6. Vraie production | Nom de domaine, emails réels, hébergement européen, numéro de version à chaque mise en ligne | 2 jours | Un vrai client reçoit son email de confirmation |
-| 7. Automatisation reliée et agent en ligne | Workflow N8N relié à l'application ; N8N hébergé ; webhook protégé ; validation sans Telegram | 5 jours | Une demande classée par N8N apparaît dans l'application ; l'agent est joignable et annonce qu'il est une IA |
+| 7. Automatisation reliée et agent en ligne | Lien N8N → application activé en production (fait en local le 07/12/2026) ; N8N hébergé ; webhook protégé ; validation sans Telegram | 5 jours | Une demande classée par N8N apparaît dans l'application en production ; l'agent est joignable en ligne |
 | 8. Plus tard | Suggestion de catégorie par l'IA dans l'application (FR-23) ; email au demandeur quand sa demande est traitée ; pièces jointes | Non estimée | — |
 
 Les charges sont des estimations, pas des mesures.
