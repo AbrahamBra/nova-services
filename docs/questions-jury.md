@@ -32,7 +32,7 @@ Preuve : [continuite.md](exploitation/continuite.md), section sur les sauvegarde
 
 ## 5. « Quelle version tourne en production ? »
 
-« Le pied de page dit v1.0.1, et ce numéro ne veut plus rien dire : il n'a pas bougé depuis le 6 novembre, alors que 11 migrations et les epics 4 et 5 ont été publiés depuis. Ma règle “une mise en ligne, un numéro” n'a pas été tenue : 2 numéros pour 22 fusions. Ce qui fait foi aujourd'hui est le numéro de commit affiché dans Netlify. »
+« Le pied de page dit v1.0.1, et ce numéro ne veut plus rien dire : il n'a pas bougé depuis le 6 novembre, alors que 11 migrations et les epics 4 et 5 ont été publiés depuis. Ma règle “une mise en ligne, un numéro” n'a pas été tenue : 2 numéros pour 23 fusions. Ce qui fait foi aujourd'hui est le numéro de commit affiché dans Netlify. »
 
 Preuve : [compte-rendu-mise-en-production.md](exploitation/compte-rendu-mise-en-production.md), « Écarts avec les règles de mise en ligne ».
 

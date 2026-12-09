@@ -124,9 +124,9 @@ Source : `gh run list --workflow tests.yml`, relevé le 07/12/2026. Les heures d
 
 | | Exécutions | Réussies | En échec | Annulées |
 |---|---|---|---|---|
-| Sur `main` (après un envoi ou une fusion) | 42 | 33 | 8 | 1 |
-| Sur les demandes de fusion (branches) | 53 | 40 | 6 | 7 |
-| **Total, du 03/11 au 07/12/2026 à 18 h 30** | **95** | **73** | **14** | **8** |
+| Sur `main` (après un envoi ou une fusion) | 43 | 34 | 8 | 1 |
+| Sur les demandes de fusion (branches) | 54 | 41 | 6 | 7 |
+| **Total, du 03/11 au 09/12/2026 à 14 h 30** | **97** | **75** | **14** | **8** |
 
 Les 8 exécutions annulées l'ont été par GitHub : un nouvel envoi sur la même branche remplace l'exécution en cours. Celle de `main` est l'exécution de la fusion n° 30, remplacée par celle de la fusion n° 28 faite dans la même minute.
 
@@ -134,13 +134,13 @@ Les 8 exécutions annulées l'ont été par GitHub : un nouvel envoi sur la mêm
 
 | Point | Valeur |
 |---|---|
-| Exécution | n° 47875389589, commit `d8f2bed` (fusion de la demande n° 28) |
-| Date | 07/12/2026, de 17 h 09 à 17 h 29 UTC |
-| Durée | 19 minutes |
+| Exécution | n° 48306726236, commit `b52ec3d` (fusion de la demande n° 31) |
+| Date | 09/12/2026, de 12 h 55 à 13 h 16 UTC |
+| Durée | 21 minutes |
 | Résultat | ✅ Réussie |
 | Recherche de secrets | ✅ Réussie |
-| Vitest | 88 fichiers, **1 554 tests réussis sur 1 554**, en 255 secondes |
-| Playwright | 249 tests : **246 réussis, 3 ignorés, 0 en échec**, en 13,0 minutes |
+| Vitest | 88 fichiers, **1 554 tests réussis sur 1 554**, en 303 secondes |
+| Playwright | 249 tests : **246 réussis, 3 ignorés, 0 en échec**, en 14,3 minutes |
 
 Les 3 tests ignorés sont prévus : ils ne se jouent que sur le format ordinateur (parcours au clavier, tableau complet).
 

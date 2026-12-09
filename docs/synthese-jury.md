@@ -43,7 +43,7 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 | Un workflow N8N qui reçoit, classe, enregistre et prévient : 7 cas sur 7 | [n8n/resultats-tests.md](../n8n/resultats-tests.md) |
 | Chaque erreur de l'IA repérée est notée, avec sa correction | [exemples-usage-ia.md](exemples-usage-ia.md) |
 
-**Ce qui manque.** Le workflow N8N enregistre ses demandes dans l'application depuis le 07/12/2026, mais seulement en local : en production, le secret n'est pas créé. Il n'y a pas de tableau de bord unique. 14 exécutions de tests sur 95 ont été rouges, et un test reste inexpliqué. Deux numéros de version seulement pour 22 fusions sur `main`.
+**Ce qui manque.** Le workflow N8N enregistre ses demandes dans l'application depuis le 07/12/2026, mais seulement en local : en production, le secret n'est pas créé. Il n'y a pas de tableau de bord unique. 14 exécutions de tests sur 97 ont été rouges, et un test reste inexpliqué. Deux numéros de version seulement pour 23 fusions sur `main`.
 
 **Suite.** Relier N8N à l'application, et publier la prochaine version sous le numéro 1.1.0.
 

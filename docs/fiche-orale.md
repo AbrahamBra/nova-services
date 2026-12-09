@@ -49,7 +49,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 ### 8. La roadmap
 
 - **À dire** : « Six jalons livrés, du cadrage le 3 novembre à l'agent le 16. Pour la suite, rien de réel n'entre dans l'application avant la continuité prouvée, la conformité et la double authentification. »
-- **Limite** : « Ma règle “une mise en ligne, un numéro de version” n'a pas été tenue : deux numéros pour 22 fusions. »
+- **Limite** : « Ma règle “une mise en ligne, un numéro de version” n'a pas été tenue : deux numéros pour 23 fusions. »
 
 ### 9. Des parcours aux écrans
 
@@ -111,7 +111,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 ### 17. Tests et qualité
 
 - **À dire** : « 1 554 tests du code et de la base, 246 dans un vrai navigateur, 30 contrôles d'accessibilité. Une fusion est refusée tant que les tests ne sont pas verts. »
-- **Limite** : « 14 exécutions sur 95 ont été rouges, surtout des tests instables sur une base partagée. Un test reste inexpliqué. Pas testés : la charge, les utilisateurs réels, Firefox et Safari, l'intrusion. »
+- **Limite** : « 14 exécutions sur 97 ont été rouges, surtout des tests instables sur une base partagée. Un test reste inexpliqué. Pas testés : la charge, les utilisateurs réels, Firefox et Safari, l'intrusion. »
 
 ### 18. Sécurité
 
