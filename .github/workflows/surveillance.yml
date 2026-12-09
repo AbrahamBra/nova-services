@@ -75,8 +75,11 @@ jobs:
           DEPOT: ${{ github.repository }}
           AGE_MAXIMAL_HEURES: "40"
         run: |
-          derniere=$(gh api "repos/$DEPOT/actions/workflows/sauvegarde-nocturne.yml/runs?status=success&event=schedule&per_page=1" \
-            --jq '.workflow_runs[0].created_at // empty')
+          # Pas de filtre « status=success » dans l'adresse : constaté le
+          # 07/12/2026, ce filtre de GitHub a plusieurs heures de retard et
+          # ne montrait pas la sauvegarde du jour. Le tri se fait ici.
+          derniere=$(gh api "repos/$DEPOT/actions/workflows/sauvegarde-nocturne.yml/runs?event=schedule&per_page=20" \
+            --jq '[.workflow_runs[] | select(.conclusion == "success")][0].created_at // empty')
           if [ -z "$derniere" ]; then
             echo "::error::Aucune sauvegarde planifiée réussie trouvée."
             exit 1

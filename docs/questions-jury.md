@@ -14,7 +14,7 @@ Les lignes marquées **à mettre à jour** changent dès que l'action correspond
 
 ## 2. « Votre base de production est détruite maintenant. En combien de temps revenez-vous, et qui le fait si vous êtes à l'hôpital ? »
 
-« Je vise un jour ouvré, et ce délai n'est pas mesuré. Ce qui est mesuré : une sauvegarde par jour depuis le 5 novembre, 32 sur 33 jours, et deux restaurations de test réussies dans une base jetable, en moins de 3 minutes. La restauration dans un nouveau projet de production n'a jamais été jouée. Et aujourd'hui, personne d'autre que moi ne sait la faire : c'est le risque le plus grave du projet, il est écrit dans le plan de continuité. »
+« Je vise un jour ouvré, et ce délai n'est pas mesuré. Ce qui est mesuré : une sauvegarde par jour depuis le 5 novembre, 32 sur 33 jours, et deux restaurations de test réussies dans une base jetable, en moins de 3 minutes. Le 7 décembre, j'ai aussi restauré à la main sur mon poste, avec la phrase de chiffrement, en 3 minutes : mais la base ne contenait que 2 demandes, et je n'ai ni créé de projet chez l'hébergeur ni basculé le site, ce qui est la partie longue. Et aujourd'hui, personne d'autre que moi ne sait la faire : c'est le risque le plus grave du projet, il est écrit dans le plan de continuité. »
 
 **À mettre à jour** après la restauration réelle et la nomination d'un suppléant. Preuve : [continuite.md](exploitation/continuite.md), [restauration.md](exploitation/restauration.md).
 
@@ -32,7 +32,7 @@ Preuve : [continuite.md](exploitation/continuite.md), section sur les sauvegarde
 
 ## 5. « Quelle version tourne en production ? »
 
-« Le pied de page dit v1.0.1, et ce numéro ne veut plus rien dire : il n'a pas bougé depuis le 6 novembre, alors que 11 migrations et les epics 4 et 5 ont été publiés depuis. Ma règle “une mise en ligne, un numéro” n'a pas été tenue : 2 numéros pour 20 fusions. Ce qui fait foi aujourd'hui est le numéro de commit affiché dans Netlify. »
+« Le pied de page dit v1.0.1, et ce numéro ne veut plus rien dire : il n'a pas bougé depuis le 6 novembre, alors que 11 migrations et les epics 4 et 5 ont été publiés depuis. Ma règle “une mise en ligne, un numéro” n'a pas été tenue : 2 numéros pour 22 fusions. Ce qui fait foi aujourd'hui est le numéro de commit affiché dans Netlify. »
 
 Preuve : [compte-rendu-mise-en-production.md](exploitation/compte-rendu-mise-en-production.md), « Écarts avec les règles de mise en ligne ».
 

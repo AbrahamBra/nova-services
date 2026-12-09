@@ -49,7 +49,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 ### 8. La roadmap
 
 - **À dire** : « Six jalons livrés, du cadrage le 3 novembre à l'agent le 16. Pour la suite, rien de réel n'entre dans l'application avant la continuité prouvée, la conformité et la double authentification. »
-- **Limite** : « Ma règle “une mise en ligne, un numéro de version” n'a pas été tenue : deux numéros pour 20 fusions. »
+- **Limite** : « Ma règle “une mise en ligne, un numéro de version” n'a pas été tenue : deux numéros pour 22 fusions. »
 
 ### 9. Des parcours aux écrans
 
@@ -89,7 +89,8 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 
 - **À dire** : « Avant, une personne lisait chaque demande, choisissait le service, recopiait et prévenait. Maintenant, un workflow reçoit la demande, l'IA la classe parmi trois catégories, une ligne s'écrit dans la feuille de suivi et un email part au bon service. »
 - **À retenir** : 7 cas sur 7. Si l'IA échoue, la demande part « à trier », elle n'est pas perdue.
-- **Limite** : « Le workflow n'est pas relié à l'application. Le contrat pour le relier est écrit, pas construit. »
+- **À dire en plus** : « Depuis le 7 décembre, la demande classée est aussi enregistrée dans l'application : elle apparaît dans l'espace équipe avec sa référence. Envoyée deux fois, elle n'est créée qu'une fois. »
+- **Limite** : « Ce lien est essayé en local, sur la base de développement. En production, il n'est pas activé. L'agent, lui, n'est pas encore relié. »
 
 ### 15. Démonstration 3 : l'agent Nova
 
@@ -109,8 +110,8 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 
 ### 17. Tests et qualité
 
-- **À dire** : « 1 507 tests du code et de la base, 246 dans un vrai navigateur, 30 contrôles d'accessibilité. Une fusion est refusée tant que les tests ne sont pas verts. »
-- **Limite** : « 14 exécutions sur 90 ont été rouges, surtout des tests instables sur une base partagée. Un test reste inexpliqué. Pas testés : la charge, les utilisateurs réels, Firefox et Safari, l'intrusion. »
+- **À dire** : « 1 554 tests du code et de la base, 246 dans un vrai navigateur, 30 contrôles d'accessibilité. Une fusion est refusée tant que les tests ne sont pas verts. »
+- **Limite** : « 14 exécutions sur 95 ont été rouges, surtout des tests instables sur une base partagée. Un test reste inexpliqué. Pas testés : la charge, les utilisateurs réels, Firefox et Safari, l'intrusion. »
 
 ### 18. Sécurité
 
@@ -134,7 +135,8 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 
 - **À dire** : « 32 sauvegardes planifiées sans échec en 33 jours, chiffrées, gardées hors de l'hébergeur de la base. Deux restaurations de test réussies. »
 - **Histoire à raconter** : « Celle du 7 décembre a d'abord échoué. La cause : la base de test était en retard sur la production, deux colonnes d'une table interne. La tâche nomme maintenant la table en cause. Corrigé le jour même. »
-- **Limite** : « La restauration réelle dans un nouveau projet n'a jamais été jouée, et une seule personne sait restaurer. »
+- **À dire en plus** : « Le 7 décembre, j'ai aussi restauré à la main sur mon poste : j'ai retrouvé la phrase, déchiffré la sauvegarde de la nuit et retrouvé les mêmes nombres, en 3 minutes. »
+- **Limite** : « La restauration dans un nouveau projet chez l'hébergeur, avec bascule du site, n'a jamais été jouée. Et une seule personne sait restaurer. »
 
 ### 22. Exploitation et support
 

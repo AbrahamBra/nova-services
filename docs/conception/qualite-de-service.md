@@ -23,7 +23,7 @@ Les exigences viennent du [PRD](../../_bmad-output/planning-artifacts/prds/prd-c
 | **SM-3** : retrouver une demande parmi 50 | Moins de 30 secondes | ❌ **Non mesuré** | Même protocole, mêmes séances à faire |
 | **OPS-1** : une erreur provoquée apparaît dans l'outil de suivi | Moins de 5 minutes | ⚠️ **Constaté, délai non noté** | Le 04/11/2026, en développement : erreur de test arrivée dans Sentry, email d'alerte reçu ([carnet](../carnet-ia.md), story 3.3). Le délai n'est pas écrit. Le dépôt ne contient pas de trace du même essai en production |
 | Retour à la version précédente | 15 minutes après la décision | ✅ **Mesuré** | Moins d'une minute après le clic, vérification complète en 8 minutes, le 06/11/2026 ([continuite.md](../exploitation/continuite.md#objectifs-de-reprise)) |
-| Reprise après perte de la base | 1 jour ouvré | ❌ **Non mesuré** | La procédure n'a jamais été jouée en production ([continuite.md](../exploitation/continuite.md#objectifs-de-reprise)) |
+| Reprise après perte de la base | 1 jour ouvré | 🟠 **Mesuré en partie** | Déchiffrer et restaurer à la main : 3 minutes le 07/12/2026, sur 2 demandes. Création du projet et bascule du site : jamais jouées ([continuite.md](../exploitation/continuite.md#objectifs-de-reprise)) |
 
 **Ce que la mesure de NFR-7 prouve, et ce qu'elle ne prouve pas.**
 
@@ -149,7 +149,7 @@ La résilience est la capacité à continuer de rendre le service quand une dép
 | **N8N arrêté**, ou PC éteint | L'agent et le workflow ne répondent plus. Aucune alerte ne part | N8N ne tourne que sur ce PC |
 | **Workflow des demandes en erreur**, appelé par l'agent | L'outil rend l'erreur à l'agent, qui dit au client qu'un conseiller reprendra la demande | Consignes de l'agent ([instructions-systeme.md](../../n8n/agent/instructions-systeme.md)) |
 
-**À retenir.** L'automatisation N8N et l'agent ne sont pas indispensables à l'activité : sans eux, l'application et le travail de l'équipe continuent. L'inverse est vrai aussi, puisque les deux ensembles ne sont pas reliés.
+**À retenir.** L'automatisation N8N et l'agent ne sont pas indispensables à l'activité : sans eux, l'application et le travail de l'équipe continuent. L'inverse est vrai aussi : si l'application ne répond pas, le workflow continue, note la demande dans la feuille et le signale dans sa réponse.
 
 ### Ce qui protège contre les pannes courtes
 

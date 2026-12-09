@@ -20,7 +20,7 @@ Chaque semaine, les clients et prospects de Nova Services envoient des demandes 
 | Workflow N8N | Classe une nouvelle demande, l'enregistre dans une feuille Google, prévient le bon service | Fonctionne sur le PC du responsable technique. **Pas encore relié à l'application** |
 | Agent IA Nova | Répond aux questions courantes à partir des ressources de l'entreprise et transmet une demande de rappel après validation humaine | Fonctionne sur le PC du responsable technique |
 
-Limite à dire clairement : le workflow N8N écrit dans une feuille Google, pas dans la base de l'application. Tant que les deux ne sont pas reliés, il reste deux endroits où vivent des demandes.
+Limite à dire clairement : depuis le 07/12/2026, le workflow N8N envoie ses demandes à l'application, mais ce lien n'a été essayé qu'en local et n'est pas activé en production. Tant qu'il ne l'est pas, il reste deux endroits où vivent des demandes : la feuille Google et l'application.
 
 ## Coûts
 
