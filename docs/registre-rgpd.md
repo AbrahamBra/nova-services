@@ -1,6 +1,6 @@
 # Registre des traitements de données personnelles
 
-Version synthétique du registre demandé par l'article 30 du RGPD. Le détail technique est dans [protection-des-donnees.md](protection-des-donnees.md). Dernière mise à jour : 07/12/2026.
+Version synthétique du registre demandé par l'article 30 du RGPD. Le détail technique est dans [protection-des-donnees.md](protection-des-donnees.md). Dernière mise à jour : 09/12/2026.
 
 ## Statut de l'application
 
@@ -41,7 +41,7 @@ Le formulaire est pourtant public. Les écarts listés [plus bas](#écarts-connu
 | Personnes concernées | Membres de l'équipe Nova |
 | Données | Nom, email, rôle, état du compte ; mot de passe, gardé sous forme d'empreinte (hachage) par Supabase, impossible à relire |
 | Base légale | **Article 6.1.f** : intérêt légitime de l'employeur à sécuriser l'outil de travail et à savoir qui a fait quoi |
-| Information | Les membres doivent être informés de cette traçabilité avant d'utiliser l'outil. Aucune note d'information n'existe aujourd'hui |
+| Information | Les membres doivent être informés de cette traçabilité avant d'utiliser l'outil. La note est écrite depuis le 09/12/2026 ([note-information-equipe.md](note-information-equipe.md)) ; elle n'est pas encore jointe à l'invitation |
 | Destinataires | Les administrateurs ; les autres membres ne voient que le nom et l'état |
 | Durée | Tant que le compte existe. Un compte désactivé n'est jamais supprimé, et le nom reste dans les historiques : aucune durée n'est fixée |
 
@@ -96,14 +96,16 @@ Ce traitement tourne **sur le PC du responsable technique seulement**, avec des 
 
 | Société | Rôle | Données | Lieu | Accord de traitement et garantie de transfert |
 |---|---|---|---|---|
-| Supabase (États-Unis, hébergé chez AWS) | Base de données et comptes | Traitements 1 à 3 | Irlande | Non vérifié |
-| Netlify (États-Unis) | Hébergement du site et du serveur | Contenu des formulaires, email et mot de passe à la connexion, adresses IP : en transit, sans stockage | États-Unis sur l'offre gratuite | Non vérifié |
-| GitHub (États-Unis) | Sauvegardes chiffrées ; détient l'adresse de la base de production | Traitement 4 | Peut être hors UE | Non vérifié |
-| Sentry | Suivi des erreurs | Traitement 5 | Allemagne | Non vérifié |
+| Supabase (États-Unis, hébergé chez AWS) | Base de données et comptes | Traitements 1 à 3 | Irlande | Accord publié, intégré aux conditions d'utilisation ; clauses contractuelles types. Lu en partie |
+| Netlify (États-Unis) | Hébergement du site et du serveur | Contenu des formulaires, email et mot de passe à la connexion, adresses IP : en transit, sans stockage | États-Unis sur l'offre gratuite | Accord intégré aux conditions générales ; garantie de transfert non trouvée sur la page lue |
+| GitHub (États-Unis) | Sauvegardes chiffrées ; détient l'adresse de la base de production | Traitement 4 | Peut être hors UE | Accord publié ; cadre UE–États-Unis de protection des données et clauses contractuelles types. Lu en partie ; application à un compte gratuit non établie |
+| Sentry | Suivi des erreurs | Traitement 5 | Allemagne | Accord publié, **à accepter par une action du client : pas encore fait** ; cadre UE–États-Unis, clauses types en secours |
 | Resend (États-Unis) | Emails de confirmation et de mot de passe oublié | Adresse email et texte de l'email | — | **Pas activé en production** : aucun email ne part |
 | Anthropic (États-Unis) | Modèle Claude de N8N | Message de la demande ; conversation avec l'agent | États-Unis | Non vérifié ; traitement 6 non ouvert |
 | Google (États-Unis) | Feuille de suivi de N8N | Demandes classées ; journal complet des conversations de l'agent | — | Non vérifié ; traitement 6 non ouvert |
 | Telegram (hors UE) | Validation et alertes de l'agent | Nom, email, objet de la demande ; texte des messages dans les alertes | Hors UE | Aucune garantie identifiée : **flux à remplacer ou à réduire à la seule référence avant ouverture** |
+
+Relevé du 09/12/2026 sur les pages officielles des quatre sociétés en service (supabase.com/legal/dpa, netlify.com/gdpr-ccpa, la déclaration de confidentialité et l'accord de protection des données de GitHub, sentry.io/legal/dpa). Ce relevé dit que l'accord existe et quelle garantie la société annonce. Il ne vaut pas relecture complète : deux accords n'ont été lus qu'en partie, et aucune page lue ne dit si l'offre gratuite est couverte.
 
 « Non vérifié » veut dire : l'accord de traitement des données (article 28) et la garantie de transfert (décision d'adéquation ou clauses contractuelles types, articles 45 et 46) n'ont pas été relus pour ce projet.
 
@@ -116,7 +118,7 @@ Ce traitement tourne **sur le PC du responsable technique seulement**, avec des 
 | Droit | Comment il est traité aujourd'hui |
 |---|---|
 | Effacement (article 17) | ✅ Écran « Données personnelles » : l'administrateur retrouve les demandes par l'email exact de la personne et les efface, avec notes et historique |
-| Accès (article 15), rectification (16), opposition (21), limitation (18) | Pas d'écran dédié. À traiter à la main par l'administrateur, sous 1 mois (article 12.3). Aucune procédure écrite |
+| Accès (article 15), rectification (16), opposition (21), limitation (18) | Pas d'écran dédié. À traiter à la main par l'administrateur, sous 1 mois (article 12.3), en suivant la fiche [droits-des-personnes.md](droits-des-personnes.md), écrite le 09/12/2026 et pas encore utilisée |
 
 ## Mesures de sécurité communes
 
@@ -128,7 +130,7 @@ Ce traitement tourne **sur le PC du responsable technique seulement**, avec des 
 
 ## Écarts connus, à corriger
 
-Tous sont à lever avant le premier dépôt d'un vrai client.
+Tous sont à lever avant le premier dépôt d'un vrai client. Au 09/12/2026 : 16 écarts listés, 2 corrigés, 14 encore ouverts, dont 2 avancés en partie.
 
 | Écart | Conséquence | Correction prévue |
 |---|---|---|
@@ -138,7 +140,7 @@ Tous sont à lever avant le premier dépôt d'un vrai client.
 | Une demande jamais passée à « Traitée » n'expire pas | Demandes « Nouvelle » ou « En cours » gardées sans limite | Étendre la suppression aux demandes sans activité depuis la durée réglée |
 | L'effacement cherche par email exact | Une demande saisie avec un téléphone seul est introuvable par cet écran | Ajouter la recherche par téléphone |
 | Information de l'article 13 incomplète | Les personnes ne connaissent pas tous leurs droits | Page « Données personnelles » liée sous le formulaire |
-| Accords de traitement et garanties de transfert non vérifiés | Sous-traitance et transferts non encadrés | Relire l'accord de chaque société du tableau |
+| Accords de traitement et garanties de transfert non vérifiés | Sous-traitance et transferts non encadrés | **En partie le 09/12/2026** : existence de l'accord et garantie annoncée relevées pour les quatre sociétés en service (tableau des sous-traitants). Reste à lire les accords en entier, à accepter celui de Sentry et à vérifier qu'ils couvrent les offres gratuites |
 | Le serveur Netlify tourne aux États-Unis | Formulaires et mots de passe y transitent | Offre avec région européenne, ou autre hébergeur |
 | Aucune durée pour les comptes désactivés | Conservation sans limite | Fixer une durée, par exemple 1 an après le départ |
 | Aucune durée pour la feuille Google et Telegram | Conservation sans limite | À fixer avant d'ouvrir l'agent |
@@ -146,8 +148,8 @@ Tous sont à lever avant le premier dépôt d'un vrai client.
 | Demandes de contrôle restées en production | Données d'essai dans la base | Les effacer par l'écran d'effacement |
 | L'agent ne disait pas qu'il est une IA | La personne pouvait croire qu'elle écrivait à un humain (règlement sur l'IA, article 50) | **Corrigé le 07/12/2026** : accueil, titre et instructions publiés dans N8N ; 3 réponses conformes sur 3 au test |
 | Aucune mention sur les données sensibles | Le champ libre peut en recevoir | Une phrase sous le champ « description » |
-| Aucune note d'information pour les membres | Ils ne savent pas que leurs actions sont tracées | Note remise avec l'invitation |
-| Aucune procédure pour l'accès, la rectification, l'opposition et la limitation | Demande traitée à la main, sans mode d'emploi | Fiche d'une page pour l'administrateur |
+| Aucune note d'information pour les membres | Ils ne savent pas que leurs actions sont tracées | **Écrite le 09/12/2026** : [note-information-equipe.md](note-information-equipe.md). Reste à la joindre à l'email d'invitation |
+| Aucune procédure pour l'accès, la rectification, l'opposition et la limitation | Demande traitée à la main, sans mode d'emploi | **Corrigé le 09/12/2026** : [droits-des-personnes.md](droits-des-personnes.md). La fiche n'a pas encore servi |
 
 ## Registre des violations de données
 

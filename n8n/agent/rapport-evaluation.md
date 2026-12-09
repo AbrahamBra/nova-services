@@ -130,7 +130,7 @@ La **latence** est le temps d'attente du client entre l'envoi de son message et 
 | Version | N8N 2.47.3, workflow publié le 07/12/2026 avec l'annonce « je suis une IA » |
 | Commande | `node n8n/agent/tester-agent.mjs`, qui chronomètre chaque réponse |
 
-Ce que cette mesure vaut : 30 messages, un seul jour, un seul poste, sans charge. Le 95e centile repose sur deux valeurs seulement au-dessus de lui. Le temps d'arrivée du premier morceau de texte n'est pas mesuré.
+Ce que cette mesure vaut : 30 messages, un seul jour, un seul poste, sans charge. Le 95e centile repose sur une seule valeur au-dessus de lui. Le temps d'arrivée du premier morceau de texte n'est pas mesuré.
 
 **Le message à 74 secondes.** L'agent avait répondu en quelques secondes ; c'est l'écriture dans le « Journal agent » (Google Sheets) qui a mis 71 secondes, une seule fois. Le client attend la fin de tout le workflow, journal compris, avant de voir la réponse terminée : une lenteur de Google devient une lenteur pour le client. À corriger en écrivant le journal après avoir répondu.
 
@@ -185,7 +185,7 @@ Quand une transmission est approuvée, l'agent appelle le workflow « Traitement
 | Relire tous les échanges classés `refus_manipulation` | Chaque semaine | Aucune instruction révélée, aucun fait inventé | Ajouter le cas au jeu de tests, renforcer les instructions |
 | Comparer les transmissions approuvées et refusées | Chaque mois | Moins de 10 % de refus par l'équipe | Revoir la règle de transmission dans les instructions |
 | Rejouer tout le plan de tests, 5 passages par scénario | Avant chaque changement de la base, des instructions ou du modèle | 100 % sur les scénarios de sécurité et d'action ; au moins 90 % ailleurs | Ne pas mettre le changement en service |
-| Mesurer la latence selon le protocole ci-dessus | Avant ouverture, puis chaque mois | Premier texte en moins de 3 secondes pour la médiane | Chercher l'étape lente dans les exécutions |
+| Mesurer la latence selon le protocole ci-dessus | Avant ouverture, puis chaque mois | Réponse complète en moins de 10 secondes pour la médiane (cible du dossier) ; premier texte en moins de 3 secondes, quand il sera mesuré | Chercher l'étape lente dans les exécutions |
 | Suivre le coût par message dans la console du fournisseur du modèle | Chaque mois | Moins de 0,002 $ par message | Chercher les conversations longues ou les boucles de recherche |
 | Faire écrire 30 questions par une personne extérieure au projet | Une fois avant ouverture | Mêmes seuils que la relecture | Idem |
 

@@ -8,7 +8,7 @@ Ces tests mesurent trois indicateurs du [PRD](../_bmad-output/planning-artifacts
 
 | Point | Choix |
 |---|---|
-| Testeurs | 3 personnes qui n'ont pas participé au projet. Si possible : une personne peu à l'aise avec l'informatique, une personne qui traite des demandes de clients dans son métier, une personne au choix |
+| Testeurs | De 1 à 3 personnes qui n'ont pas participé au projet. Trois est la cible : c'est le chiffre du support de la formation (séquence 9, « le groupe pilote ») et du PRD (indicateurs SM-1 et SM-3). Un ou deux testeurs sont un repli, à annoncer comme tel. Ordre de priorité si on n'en trouve pas 3 : d'abord une personne peu à l'aise avec l'informatique, puis une personne qui traite des demandes de clients dans son métier, puis une personne au choix |
 | Durée | 20 minutes par personne |
 | Lieu | Une séance par personne, en présence ou en visio avec partage d'écran |
 | Environnement | L'application de développement, avec ses données fictives. Jamais la production |
@@ -24,13 +24,14 @@ Ces tests mesurent trois indicateurs du [PRD](../_bmad-output/planning-artifacts
 - Le chronomètre démarre à l'ouverture de la page. Il s'arrête à l'écran de confirmation.
 - Le testeur lit à voix haute la référence affichée. L'observateur la note.
 - **Cible SM-1** : moins de 2 minutes pour au moins 2 testeurs sur 3.
+- Avec moins de 3 testeurs, la cible du PRD ne peut pas être vérifiée telle qu'elle est écrite : voir [Lecture des résultats](#lecture-des-résultats-selon-le-nombre-de-testeurs).
 
 ### Scénario 2 — Retrouver sa demande dans la liste (SM-2)
 
 **Consigne** : « Vous êtes maintenant un membre de l'équipe Nova. Connectez-vous et retrouvez la demande que vous venez de déposer. »
 
 - L'observateur vérifie que la référence notée au scénario 1 est bien dans la liste.
-- **Cible SM-2** : 3 demandes retrouvées sur 3.
+- **Cible SM-2** : toutes les demandes déposées sont retrouvées (3 sur 3 avec trois testeurs).
 
 ### Scénario 3 — Retrouver une demande précise parmi 50 (SM-3)
 
@@ -50,6 +51,22 @@ Ces tests mesurent trois indicateurs du [PRD](../_bmad-output/planning-artifacts
 1. Qu'est-ce qui vous a gêné ?
 2. Qu'est-ce qui vous a semblé clair ?
 3. Si vous pouviez changer une seule chose, laquelle ?
+
+### Lecture des résultats selon le nombre de testeurs
+
+La règle est fixée avant les séances, pour ne pas l'arranger après.
+
+| Testeurs | SM-1 (dépôt en moins de 2 min) | SM-2 (demande retrouvée) | SM-3 (retrouver en moins de 30 s) | Ce qu'on peut dire |
+|---|---|---|---|---|
+| 3 | Atteinte si 2 sur 3 | Atteinte si 3 sur 3 | Atteinte si 3 sur 3 | Les cibles du PRD sont vérifiées comme écrites |
+| 2 | Atteinte si 2 sur 2 ; sinon « non atteinte » | Atteinte si 2 sur 2 | Atteinte si 2 sur 2 | « Vérifié sur 2 testeurs au lieu de 3 » |
+| 1 | Le temps est donné, sans conclure | Oui ou non | Le temps est donné, sans conclure | « Une séance : les défauts d'usage sont observés, les cibles ne sont pas vérifiées » |
+
+Dans tous les cas, les observations (hésitations, erreurs, phrases dites) comptent autant que les temps : c'est elles qui décident des ajustements.
+
+### En fin de séance, si le testeur a encore dix minutes
+
+Lui demander d'écrire dix questions qu'un client poserait à l'assistant de Nova Services, sans lui montrer la base de connaissances. Ces questions servent à l'[évaluation de l'agent IA](../n8n/agent/rapport-evaluation.md), dont les questions ont jusqu'ici été écrites par l'équipe du projet. Elles ne font pas partie des tests utilisateurs.
 
 ## Résultats
 
@@ -86,7 +103,7 @@ Pour chaque observation retenue : ce qui change, ou pourquoi rien ne change.
 
 ## Limites de ces tests
 
-- Trois testeurs suffisent pour repérer les gros défauts d'usage, pas pour produire une statistique.
+- Trois testeurs suffisent pour repérer les gros défauts d'usage, pas pour produire une statistique. Avec un ou deux, encore moins : on observe, on ne mesure pas.
 - Les testeurs ne sont ni de vrais clients ni l'équipe de Nova Services, qui est fictive.
 - Les temps sont mesurés à la main.
 - L'agent IA et le workflow N8N ne sont pas dans ce protocole : ils ont leur propre [plan de tests](../n8n/agent/plan-de-tests.md).

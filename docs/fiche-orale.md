@@ -49,11 +49,11 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 ### 8. La roadmap
 
 - **À dire** : « Six jalons livrés, du cadrage le 3 novembre à l'agent le 16. Pour la suite, rien de réel n'entre dans l'application avant la continuité prouvée, la conformité et la double authentification. »
-- **Limite** : « Ma règle “une mise en ligne, un numéro de version” n'a pas été tenue : deux numéros pour 22 fusions. »
+- **Limite** : « Ma règle “une mise en ligne, un numéro de version” n'a pas été tenue : deux numéros pour 23 fusions. »
 
 ### 9. Des parcours aux écrans
 
-- **À dire** : « 4 parcours décrits pas à pas, 12 écrans spécifiés, 3 maquettes des écrans décisifs, un design system. L'accessibilité est contrôlée à chaque fusion. »
+- **À dire** : « 4 parcours décrits pas à pas, 14 écrans spécifiés, 3 maquettes des écrans décisifs, un design system. L'accessibilité est contrôlée à chaque fusion. »
 - **À montrer** : une maquette, puis l'écran réel.
 - **Limite** : les tests utilisateurs, tant qu'ils ne sont pas faits.
 
@@ -69,7 +69,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 
 ### 12. L'IA écrit, je garde la maîtrise
 
-- **À dire** : « Pour chaque story : je spécifie, l'IA génère le code et les tests, je vérifie par des tests, un essai à l'écran et une relecture par une autre IA, puis je note ce qui a été corrigé. »
+- **À dire** : « Pour chaque story, je décris ce que je veux. L'IA écrit le code et les tests. Puis trois contrôles : les tests automatiques, un essai à l'écran, une relecture par une autre IA. L'essai à l'écran, je l'ai fait moi-même au début ; ensuite je l'ai confié à l'IA, avec un compte de test. Enfin je note ce qui a été corrigé. »
 - **L'exemple à donner** : « L'IA avait laissé la clé secrète du serveur écrire directement dans les tables. C'est une relecture qui l'a vu, pas un test. Depuis, tout passe par des fonctions contrôlées, et un test le prouve à chaque exécution. »
 - **Question probable** : « Comprenez-vous ce code ? » Dire ce qu'on sait expliquer (le chemin d'une demande, où chaque droit est vérifié) et ce qu'on ne sait pas encore expliquer (un test de deux actions simultanées). Voir [exemples-usage-ia.md](exemples-usage-ia.md).
 
@@ -89,7 +89,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 
 - **À dire** : « Avant, une personne lisait chaque demande, choisissait le service, recopiait et prévenait. Maintenant, un workflow reçoit la demande, l'IA la classe parmi trois catégories, une ligne s'écrit dans la feuille de suivi et un email part au bon service. »
 - **À retenir** : 7 cas sur 7. Si l'IA échoue, la demande part « à trier », elle n'est pas perdue.
-- **À dire en plus** : « Depuis le 7 décembre, la demande classée est aussi enregistrée dans l'application : elle apparaît dans l'espace équipe avec sa référence. Envoyée deux fois, elle n'est créée qu'une fois. »
+- **À dire en plus** : « Depuis le 7 décembre, la demande classée est aussi enregistrée dans l'application : elle apparaît dans l'espace équipe avec sa référence. Envoyée deux fois, elle n'est créée qu'une fois dans l'application. »
 - **Limite** : « Ce lien est essayé en local, sur la base de développement. En production, il n'est pas activé. L'agent, lui, n'est pas encore relié. »
 
 ### 15. Démonstration 3 : l'agent Nova
@@ -111,7 +111,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 ### 17. Tests et qualité
 
 - **À dire** : « 1 554 tests du code et de la base, 246 dans un vrai navigateur, 30 contrôles d'accessibilité. Une fusion est refusée tant que les tests ne sont pas verts. »
-- **Limite** : « 14 exécutions sur 95 ont été rouges, surtout des tests instables sur une base partagée. Un test reste inexpliqué. Pas testés : la charge, les utilisateurs réels, Firefox et Safari, l'intrusion. »
+- **Limite** : « 14 exécutions sur 97 ont été rouges, surtout des tests instables sur une base partagée. Un test reste inexpliqué. Pas testés : la charge, les utilisateurs réels, Firefox et Safari, l'intrusion. »
 
 ### 18. Sécurité
 
@@ -121,7 +121,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 ### 19. Protection des données
 
 - **À dire** : « Un registre de six traitements. Les demandes sont gardées 2 ans, les sauvegardes 30 jours. Un écran efface les données d'une personne, et l'effacement est refait après une restauration. »
-- **Limite** : « Quinze écarts sont ouverts, à lever avant le premier client réel. C'est un démonstrateur : aucun client réel n'y est dirigé. »
+- **Limite** : « Quatorze écarts sur seize restent ouverts, à lever avant le premier client réel. C'est un démonstrateur : aucun client réel n'y est dirigé. »
 - **Question probable** : « Pourquoi pas le consentement comme base légale ? » La personne demande un service ; un consentement obligatoire pour envoyer le formulaire ne serait pas libre.
 
 ## Déploiement et exploitation
@@ -135,7 +135,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 
 - **À dire** : « 32 sauvegardes planifiées sans échec en 33 jours, chiffrées, gardées hors de l'hébergeur de la base. Deux restaurations de test réussies. »
 - **Histoire à raconter** : « Celle du 7 décembre a d'abord échoué. La cause : la base de test était en retard sur la production, deux colonnes d'une table interne. La tâche nomme maintenant la table en cause. Corrigé le jour même. »
-- **À dire en plus** : « Le 7 décembre, j'ai aussi restauré à la main sur mon poste : j'ai retrouvé la phrase, déchiffré la sauvegarde de la nuit et retrouvé les mêmes nombres, en 3 minutes. »
+- **À dire en plus** : « Le 7 décembre, la sauvegarde de la nuit a aussi été restaurée à la main sur mon poste, en 3 minutes. J'ai retrouvé la phrase secrète et déchiffré ; l'assistant IA a lancé les autres commandes, sous mon contrôle. »
 - **Limite** : « La restauration dans un nouveau projet chez l'hébergeur, avec bascule du site, n'a jamais été jouée. Et une seule personne sait restaurer. »
 
 ### 22. Exploitation et support

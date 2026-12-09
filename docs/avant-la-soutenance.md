@@ -6,7 +6,7 @@ Après chaque action, le document à mettre à jour est indiqué. Une action fai
 
 | N° | Action | Durée | Livrable concerné |
 |---|---|---|---|
-| 1 | Trois tests utilisateurs | 2 à 3 h | Bloc 1 : compte rendu de tests |
+| 1 | Tests utilisateurs : trois personnes visées, une au minimum | 2 à 3 h | Bloc 1 : compte rendu de tests |
 | 2 | Double authentification des comptes techniques | 15 à 30 min | Bloc 4 : sécurité d'accès |
 | 3 | Agent : réimporter, rejouer, chronométrer (fait en partie le 07/12) | 1 h | Bloc 7 : évaluation et garde-fous |
 | 4 | Restauration réelle et exercice de panne | Une demi-journée | Bloc 4 : continuité testée |
@@ -17,7 +17,7 @@ Après chaque action, le document à mettre à jour est indiqué. Une action fai
 
 Le protocole complet est dans [tests-utilisateurs.md](tests-utilisateurs.md). La feuille à remplir pendant chaque séance, avec le message pour trouver des testeurs, est dans [tests-utilisateurs-feuille.md](tests-utilisateurs-feuille.md).
 
-- [ ] Trouver 3 personnes qui n'ont pas participé au projet. 20 minutes chacune.
+- [ ] Trouver 3 personnes qui n'ont pas participé au projet (une au minimum, si trois ne sont pas possibles). 20 minutes chacune.
 - [ ] Préparer l'environnement de développement : `npm run donnees:remplir`, un compte « collaborateur » de test, la demande de « M. Dupont-Aïdi » présente dans la liste.
 - [ ] Dérouler les 4 scénarios. Lire la consigne, puis se taire. Chronométrer les scénarios 1 et 3.
 - [ ] Poser les trois questions de fin.
@@ -103,4 +103,4 @@ La tâche « Restauration de test », prévue chaque mois, a été relancée le 
 | Maîtrisez-vous un code écrit par une IA ? | [exemples-usage-ia.md](exemples-usage-ia.md) |
 | Quelle version tourne en production ? | [compte-rendu-mise-en-production.md](exploitation/compte-rendu-mise-en-production.md) |
 | Votre business case perd de l'argent à 50 demandes par semaine | [business-case.md](business-case.md) |
-| Pourquoi ce site est-il en ligne avec 15 écarts RGPD ouverts ? | [registre-rgpd.md](registre-rgpd.md), statut de démonstrateur |
+| Pourquoi ce site est-il en ligne avec 14 écarts RGPD encore ouverts sur 16 ? | [registre-rgpd.md](registre-rgpd.md), statut de démonstrateur |

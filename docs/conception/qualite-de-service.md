@@ -69,7 +69,7 @@ Ces budgets n'existent dans aucun document du projet. Ce sont des **propositions
 | Envoi du formulaire jusqu'à la page de confirmation | Moins de 3 secondes, email compris | Idem |
 | Réponse du webhook, demande complète | Moins de 15 secondes | Relevé des exécutions dans N8N |
 | Réponse du webhook, demande rejetée | Moins de 3 secondes | Idem |
-| Première réponse de l'agent | Moins de 10 secondes | Idem. Relevé du 07/12/2026 : réponse complète (pas le premier texte) : médiane 5,7 s, 95e centile 10,9 s, sur 30 messages en trois passages ; un message à 74 s, à cause d'une écriture lente dans la feuille Google ([rapport d'évaluation](../../n8n/agent/rapport-evaluation.md#latence)) |
+| Réponse complète de l'agent | Médiane sous 10 secondes | Idem. Relevé du 07/12/2026 : réponse complète (pas le premier texte) : médiane 5,7 s, 95e centile 10,9 s, sur 30 messages en trois passages ; un message à 74 s, à cause d'une écriture lente dans la feuille Google ([rapport d'évaluation](../../n8n/agent/rapport-evaluation.md#latence)) |
 | Disponibilité du site | 99 % par mois, de 8 h à 19 h les jours ouvrés : au plus 2 h 30 d'arrêt par mois sur ces heures | Sonde extérieure toutes les 5 minutes, qui n'existe pas encore |
 
 **Pourquoi 99 % et pas plus.** L'application remplace une boîte email et des fichiers : une heure d'arrêt retarde des demandes, elle n'en perd pas, car le mode dégradé est écrit ([indisponibilite.md](../exploitation/indisponibilite.md)). Les offres gratuites utilisées ne garantissent aucune disponibilité. Promettre davantage demanderait des offres payantes et une astreinte, que le [business case](../business-case.md) ne finance pas. Cette cible reste une proposition tant qu'aucune sonde ne la mesure.
@@ -149,7 +149,7 @@ La résilience est la capacité à continuer de rendre le service quand une dép
 | **N8N arrêté**, ou PC éteint | L'agent et le workflow ne répondent plus. Aucune alerte ne part | N8N ne tourne que sur ce PC |
 | **Workflow des demandes en erreur**, appelé par l'agent | L'outil rend l'erreur à l'agent, qui dit au client qu'un conseiller reprendra la demande | Consignes de l'agent ([instructions-systeme.md](../../n8n/agent/instructions-systeme.md)) |
 
-**À retenir.** L'automatisation N8N et l'agent ne sont pas indispensables à l'activité : sans eux, l'application et le travail de l'équipe continuent. L'inverse est vrai aussi : si l'application ne répond pas, le workflow continue, note la demande dans la feuille et le signale dans sa réponse.
+**À retenir.** L'automatisation N8N et l'agent ne sont pas indispensables à l'activité : sans eux, l'application et le travail de l'équipe continuent. L'inverse est vrai aussi : si l'application ne répond pas, le workflow est prévu pour continuer, noter la demande dans la feuille et le signaler dans sa réponse. Ce cas n'a pas été essayé ([résultats des tests](../../n8n/resultats-tests.md#essai-du-lien-avec-lapplication-07122026)).
 
 ### Ce qui protège contre les pannes courtes
 

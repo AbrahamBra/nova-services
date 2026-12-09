@@ -71,7 +71,7 @@ flowchart LR
 | Agent → Claude, Telegram, Google Sheets, workflow des demandes | ✅ En place, en local seulement |
 | Workflow des demandes → Claude, Google Sheets, Resend | ✅ En place, en local seulement |
 | **Application → N8N** | ❌ **Pas relié.** Le code de l'application ne contient aucun appel vers N8N. Une demande déposée sur le formulaire en ligne n'arrive pas dans le workflow |
-| **N8N → application** | ❌ **Pas relié.** Le workflow écrit dans une feuille Google, **pas** dans la base Supabase. Une demande transmise par l'agent n'apparaît pas dans la liste de l'application et ne reçoit pas de référence `NOVA-AAAA-NNNN` |
+| **N8N → application** | 🟠 **Relié en local depuis le 07/12/2026, pas en production** ([chapitre 10](#10-contrat-n8n--application-version-1-construite)). Le workflow enregistre la demande dans l'application, qui lui rend une référence. En production, le secret n'est pas créé : la route refuse tout appel |
 | Navigateur → Supabase | ❌ Volontairement absent : le navigateur ne parle jamais à la base (règle AD-1 de l'[architecture](../../_bmad-output/planning-artifacts/architecture/architecture-coursenia-2026-11-03/architecture.md)) |
 
 Resend apparaît deux fois, avec **deux clés distinctes** : celle de l'application (variable Netlify) et celle de N8N (identifiant chiffré dans N8N).
@@ -99,7 +99,7 @@ Source : [`n8n/workflow-nova-demandes.json`](../../n8n/workflow-nova-demandes.js
 | Point | Valeur |
 |---|---|
 | Sens | Un appelant envoie une demande à N8N |
-| Qui appelle aujourd'hui | L'outil `transmettre_a_un_conseiller` de l'agent, et le script d'essai `n8n/tester-demandes.mjs`. Pas l'application |
+| Qui appelle aujourd'hui | L'outil `transmettre_a_un_conseiller` de l'agent, et le script d'essai `n8n/tester-demandes.mjs`. L'application n'appelle jamais ce webhook |
 | Déclencheur | Une requête HTTP reçue par le nœud « Nouvelle demande » |
 | Protocole | HTTP, méthode `POST`, corps en JSON |
 | Adresse | `http://localhost:5678/webhook/nova-demande` |
@@ -135,7 +135,7 @@ Une valeur qui n'est pas un texte est traitée comme vide. Tout autre champ envo
 |---|---|
 | Demande invalide | Rejet propre : une ligne « Rejetée » dans la feuille, réponse 400, aucun email |
 | Nouvelle tentative | Aucune au niveau du webhook. L'appelant décide de renvoyer ou non |
-| Doublon | **Pas de protection.** Deux envois identiques donnent deux lignes et deux emails |
+| Doublon | **Pas de protection dans la feuille ni pour l'email** : deux envois identiques donnent deux lignes et deux emails. Dans l'application, en revanche, la demande n'est créée qu'une fois (chapitre 10) |
 | Journalisation | Chaque exécution est gardée 14 jours dans N8N (réussie ou en erreur). La feuille garde une ligne par demande, avec le numéro d'exécution |
 | Essais | 7 cas sur 7 réussis le 14 novembre 2026 ([resultats-tests.md](../../n8n/resultats-tests.md)) |
 
@@ -731,7 +731,7 @@ Uniquement ce que le dépôt montre.
 - L'autorisation Google donnée à N8N couvre toutes les feuilles du compte.
 - La clé Claude peut engager des dépenses. Le plafond mensuel est à fixer dans la console Anthropic : le dépôt ne montre pas qu'il l'est.
 - Le journal de l'agent garde les conversations entières dans la feuille Google, sans durée de conservation fixée. Les alertes Telegram contiennent le texte du client. Voir le [registre RGPD](../registre-rgpd.md#traitement-6--automatisation-n8n-et-agent-ia-nova-démonstration).
-- Les accords avec les fournisseurs (traitement des données, transferts hors Union européenne) n'ont pas été relus : [registre RGPD](../registre-rgpd.md#sous-traitants-et-transferts-hors-union-européenne).
+- Les accords avec les fournisseurs (traitement des données, transferts hors Union européenne) n'ont été relevés qu'en partie le 09/12/2026, pas relus en entier : [registre RGPD](../registre-rgpd.md#sous-traitants-et-transferts-hors-union-européenne).
 
 **Application**
 
