@@ -121,7 +121,7 @@ Règle pour tout l'oral : montrer ce qui est fait avec sa preuve, et dire soi-m�
 ### 19. Protection des données
 
 - **À dire** : « Un registre de six traitements. Les demandes sont gardées 2 ans, les sauvegardes 30 jours. Un écran efface les données d'une personne, et l'effacement est refait après une restauration. »
-- **Limite** : « Quinze écarts sont ouverts, à lever avant le premier client réel. C'est un démonstrateur : aucun client réel n'y est dirigé. »
+- **Limite** : « Quatorze écarts sur seize restent ouverts, à lever avant le premier client réel. C'est un démonstrateur : aucun client réel n'y est dirigé. »
 - **Question probable** : « Pourquoi pas le consentement comme base légale ? » La personne demande un service ; un consentement obligatoire pour envoyer le formulaire ne serait pas libre.
 
 ## Déploiement et exploitation

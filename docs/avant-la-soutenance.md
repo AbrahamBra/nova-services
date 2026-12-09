@@ -103,4 +103,4 @@ La tâche « Restauration de test », prévue chaque mois, a été relancée le 
 | Maîtrisez-vous un code écrit par une IA ? | [exemples-usage-ia.md](exemples-usage-ia.md) |
 | Quelle version tourne en production ? | [compte-rendu-mise-en-production.md](exploitation/compte-rendu-mise-en-production.md) |
 | Votre business case perd de l'argent à 50 demandes par semaine | [business-case.md](business-case.md) |
-| Pourquoi ce site est-il en ligne avec 15 écarts RGPD ouverts ? | [registre-rgpd.md](registre-rgpd.md), statut de démonstrateur |
+| Pourquoi ce site est-il en ligne avec 14 écarts RGPD encore ouverts sur 16 ? | [registre-rgpd.md](registre-rgpd.md), statut de démonstrateur |

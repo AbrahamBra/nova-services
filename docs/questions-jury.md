@@ -10,7 +10,7 @@ Les lignes marquées **à mettre à jour** changent dès que l'action correspond
 
 « Sur le cahier des charges seulement, et c'est la première limite du projet. L'entreprise est fictive : je n'avais pas d'utilisateurs à interroger. Ce que j'ai fait à la place : quatre parcours écrits pas à pas, un protocole de tests avec quatre scénarios et trois mesures, prêt à être joué. Ce que je n'ai pas : les résultats. »
 
-**À mettre à jour** après les trois séances de tests. Preuve : [tests-utilisateurs.md](tests-utilisateurs.md).
+**À mettre à jour** après les séances de tests. Preuve : [tests-utilisateurs.md](tests-utilisateurs.md).
 
 ## 2. « Votre base de production est détruite maintenant. En combien de temps revenez-vous, et qui le fait si vous êtes à l'hôpital ? »
 

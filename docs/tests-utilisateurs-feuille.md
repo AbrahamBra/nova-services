@@ -58,13 +58,15 @@ Consigne : « Prenez en charge cette demande, mettez-la en priorité haute, ajou
 
 ### Trois questions à la fin
 
+Puis, si le testeur a encore dix minutes : lui demander dix questions qu'un client poserait à l'assistant de Nova Services. Les noter mot pour mot, sur une feuille à part.
+
 | Question | Réponse, avec les mots du testeur |
 |---|---|
 | Qu'est-ce qui vous a gêné ? | … |
 | Qu'est-ce qui vous a semblé clair ? | … |
 | Si vous pouviez changer une seule chose, laquelle ? | … |
 
-## Après les trois séances
+## Après la dernière séance
 
 - [ ] Recopier les temps et les résultats dans [tests-utilisateurs.md](tests-utilisateurs.md), avec la date.
 - [ ] Classer chaque observation : bloquant, gênant ou détail.
@@ -73,4 +75,4 @@ Consigne : « Prenez en charge cette demande, mettez-la en priorité haute, ajou
 
 ## Message pour trouver des testeurs
 
-« Bonjour, je termine une formation et je dois faire tester une petite application par trois personnes avant mon jury. Cela prend 20 minutes, en personne ou en visio, avec un téléphone et un ordinateur. Il n'y a rien à préparer et rien à savoir : je vous lis quatre consignes et je regarde où l'application vous gêne. Seriez-vous disponible cette semaine ? »
+« Bonjour, je termine une formation et je dois faire tester une petite application par une à trois personnes avant mon jury. Cela prend 20 minutes, en personne ou en visio, avec un téléphone et un ordinateur. Il n'y a rien à préparer et rien à savoir : je vous lis quatre consignes et je regarde où l'application vous gêne. Seriez-vous disponible cette semaine ? »

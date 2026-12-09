@@ -17,10 +17,10 @@ Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont p
 | Livrable demandé | État | Où |
 |---|---|---|
 | Expression de besoin : personas, user stories et critères d'acceptation, périmètre | ✅ | [PRD](../_bmad-output/planning-artifacts/prds/prd-coursenia-2026-11-03/prd.md) (utilisateurs §2, périmètre §9) ; [epics et stories](../_bmad-output/planning-artifacts/epics.md) |
-| Prototype décisionnel couvrant les parcours clés | 🟠 | 3 maquettes statiques sur 12 écrans, pas encore montrées à des utilisateurs, dans [mockups/](../_bmad-output/planning-artifacts/ux-designs/ux-coursenia-2026-11-03/mockups/) ; [EXPERIENCE.md](../_bmad-output/planning-artifacts/ux-designs/ux-coursenia-2026-11-03/EXPERIENCE.md) |
-| Compte rendu de tests utilisateurs | ❌ | Protocole prêt, séances à faire : [tests-utilisateurs.md](tests-utilisateurs.md) |
-| Business case et roadmap : coûts, bénéfices, risques, KPI, OKR, jalons | 🟠 | [business-case.md](business-case.md). Chiffres posés par hypothèse : l'entreprise est fictive |
-| Exigences de sécurité et de conformité : cartographie des données, bases légales, mesures | 🟠 | [registre-rgpd.md](registre-rgpd.md) ; [matrice-des-droits.md](matrice-des-droits.md). MFA et SSO pas en place |
+| Prototype décisionnel couvrant les parcours clés | 🟠 | Les trois parcours, écran par écran, sur l'application finie : [parcours-ecrans.md](parcours-ecrans.md) (12 écrans sur 14, captures du 09/12/2026). Avant la construction : 3 maquettes statiques, pas encore montrées à des utilisateurs, dans [mockups/](../_bmad-output/planning-artifacts/ux-designs/ux-coursenia-2026-11-03/mockups/) ; [EXPERIENCE.md](../_bmad-output/planning-artifacts/ux-designs/ux-coursenia-2026-11-03/EXPERIENCE.md) |
+| Compte rendu de tests utilisateurs | ❌ | Protocole prêt pour 1 à 3 testeurs, séances à faire : [tests-utilisateurs.md](tests-utilisateurs.md). Une relecture des parcours par l'équipe du projet existe ([parcours-ecrans.md](parcours-ecrans.md#relecture-des-parcours-par-léquipe-du-projet-09122026)) : elle ne remplace pas ces tests |
+| Business case et roadmap : coûts, bénéfices, risques, KPI, OKR, jalons | 🟠 | [business-case.md](business-case.md). Chiffres posés par hypothèse : l'entreprise est fictive. Le calcul est repris avec chaque hypothèse dégradée ([sensibilité](business-case.md#et-si-les-hypothèses-sont-fausses-)) |
+| Exigences de sécurité et de conformité : cartographie des données, bases légales, mesures | 🟠 | [registre-rgpd.md](registre-rgpd.md) ; [matrice-des-droits.md](matrice-des-droits.md) ; [droits-des-personnes.md](droits-des-personnes.md) ; [note-information-equipe.md](note-information-equipe.md). MFA et SSO pas en place |
 
 ### Bloc 2 — Conception
 

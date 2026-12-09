@@ -58,7 +58,7 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 | 18 actions réparties entre les profils, vérifiées dans la base et par des tests | [matrice-des-droits.md](matrice-des-droits.md) |
 | Un support à deux niveaux et un registre des traitements | [support.md](support.md) ; [registre-rgpd.md](registre-rgpd.md) |
 
-**Ce qui manque.** Ni double authentification ni connexion unique dans l'application. La restauration a été jouée à la main le 07/12/2026 sur le poste du responsable technique, mais jamais dans un nouveau projet de l'hébergeur avec bascule du site. Une seule personne détient tous les accès. 15 écarts RGPD sont ouverts sur 16 écrits, dont le serveur du site aux États-Unis.
+**Ce qui manque.** Ni double authentification ni connexion unique dans l'application. La restauration a été jouée à la main le 07/12/2026 sur le poste du responsable technique, mais jamais dans un nouveau projet de l'hébergeur avec bascule du site. Une seule personne détient tous les accès. 14 écarts RGPD restent ouverts sur 16 écrits (2 corrigés, 2 avancés en partie), dont le serveur du site aux États-Unis.
 
 **Suite.** Restauration réelle chronométrée, suppléant nommé, double authentification, puis les écarts RGPD avant tout client réel.
 

@@ -17,7 +17,7 @@ Chaque semaine, les clients et prospects de Nova Services envoient des demandes 
 | Brique | Ce qu'elle apporte | État |
 |---|---|---|
 | Application de gestion des demandes | Un seul endroit pour toutes les demandes, avec responsable, statut et historique | En ligne depuis le 06/11/2026, comme démonstrateur |
-| Workflow N8N | Classe une nouvelle demande, l'enregistre dans une feuille Google, prévient le bon service | Fonctionne sur le PC du responsable technique. **Pas encore relié à l'application** |
+| Workflow N8N | Classe une nouvelle demande, l'enregistre dans une feuille Google, prévient le bon service | Fonctionne sur le PC du responsable technique. Relié à l'application depuis le 07/12/2026, en local seulement |
 | Agent IA Nova | Répond aux questions courantes à partir des ressources de l'entreprise et transmet une demande de rappel après validation humaine | Fonctionne sur le PC du responsable technique |
 
 Limite à dire clairement : depuis le 07/12/2026, le workflow N8N envoie ses demandes à l'application, mais ce lien n'a été essayé qu'en local et n'est pas activé en production. Tant qu'il ne l'est pas, il reste deux endroits où vivent des demandes : la feuille Google et l'application.
@@ -38,9 +38,9 @@ Limite à dire clairement : depuis le 07/12/2026, le workflow N8N envoie ses dem
 | Poste | Coût annuel | D'où vient le chiffre |
 |---|---|---|
 | Nom de domaine | 10 € | Architecture, §8 |
-| Supabase Pro, base de production | Environ 300 € | 25 $ par mois et par projet (architecture, §8) |
-| Hébergement payant du site, en Europe | 240 € | Hypothèse : 20 € par mois. Prix à relever |
-| Hébergement de N8N | 240 € | Hypothèse : 20 € par mois. Prix à relever |
+| Supabase Pro, base de production | Environ 300 € | 25 $ par mois et par projet (supabase.com/pricing, relevé le 09/12/2026) |
+| Hébergement payant du site, en Europe | 240 € | Hypothèse : 20 € par mois. Repère : l'offre Pro de l'hébergeur actuel est à 20 $ par mois (netlify.com/pricing, relevé le 09/12/2026). L'hébergeur européen reste à choisir |
+| Hébergement de N8N | 240 € | 20 € par mois, offre Starter facturée à l'année, 2 500 exécutions par mois (n8n.io/pricing, relevé le 09/12/2026) |
 | Modèles IA | Moins de 50 € | Agent : 0,50 $ pour 1 000 messages (mesuré). Classification : non mesurée |
 | Maintenance | 1 470 € | Hypothèse : une demi-journée par mois, à 35 € de l'heure |
 | **Total** | **Environ 2 300 € par an** | |
@@ -69,6 +69,39 @@ Hypothèses : la moitié des demandes passe par le formulaire ; chaque demande a
 | 200 | 3 h 20 | 5 480 € | 2 300 € | Gain de 3 180 € ; coût couvert en 5 mois |
 | 500 | 8 h 20 | 13 700 € | 2 300 € | Gain de 11 400 € ; coût couvert en 2 mois |
 
+### Et si les hypothèses sont fausses ?
+
+Le calcul ci-dessus repose sur quatre hypothèses. Le tableau en change une à la fois, puis toutes ensemble, et donne le nombre de demandes par semaine à partir duquel le coût est couvert.
+
+Formule : gain par an = demandes par semaine × part passant par le formulaire × minutes gagnées ÷ 60 × coût de l'heure × 47 semaines.
+
+| Cas | Ce qui change | Seuil de rentabilité (demandes par semaine) | Résultat à 200 demandes par semaine |
+|---|---|---|---|
+| Hypothèses de départ | — | 84 | Gain de 3 180 € |
+| Formulaire deux fois moins utilisé | 25 % des demandes au lieu de 50 % | 168 | Gain de 440 € |
+| Recopie deux fois plus courte | 1 minute gagnée au lieu de 2 | 168 | Gain de 440 € |
+| Heure de travail moins chère | 25 € au lieu de 35 € | 117 | Gain de 1 620 € |
+| Maintenance deux fois plus longue | 1 jour par mois : coût de 3 770 € par an | 138 | Gain de 1 710 € |
+| Coût total doublé | 4 600 € par an | 168 | Gain de 880 € |
+| Tout va mal à la fois | 25 %, 1 minute, 25 € de l'heure, 1 jour de maintenance | 770 | **Perte de 2 790 €** |
+| Cas favorable | 75 % des demandes, 3 minutes gagnées | 37 | Gain de 10 040 € |
+
+**Lecture.** Le résultat dépend surtout de deux chiffres inconnus : la part des demandes qui passe par le formulaire et le temps de recopie réellement évité. Diviser l'un des deux par deux double le seuil. Si les deux sont mauvais en même temps, le gain de recopie ne paie jamais le projet à l'échelle d'une petite entreprise. C'est pourquoi le pilote doit mesurer ces deux chiffres avant toute décision de vraie production.
+
+Repère pour le coût de l'heure : le SMIC horaire brut est de 12,51 € (service-public.gouv.fr, page vérifiée le 01/12/2026, relevée le 09/12/2026). Les 35 € de l'hypothèse sont un coût complet pour l'employeur, charges comprises, posé sans source. Au SMIC brut, sans les charges, le seuil serait de 235 demandes par semaine : c'est un plancher, pas une estimation.
+
+### Les oublis évités : ce qu'il faudrait pour couvrir le coût
+
+Le bénéfice principal du projet, ne plus oublier de demande, n'est pas dans le calcul. On peut au moins dire ce qu'il devrait valoir. À 50 demandes par semaine, il manque 930 € par an :
+
+| Si une demande oubliée coûte | Il suffit d'en éviter |
+|---|---|
+| 50 € | 19 par an, soit moins de 2 par mois |
+| 100 € | 10 par an, soit moins de 1 par mois |
+| 500 € | 2 par an |
+
+Ces montants sont des exemples, pas des mesures : personne ne connaît aujourd'hui le nombre de demandes oubliées chez Nova Services, ni leur valeur.
+
 **Ce que dit ce calcul.** Sur le seul gain de recopie, le projet n'est rentable qu'au-delà de 85 demandes par semaine environ. En dessous, il ne se justifie que par les oublis évités, que ce calcul ne chiffre pas : il faudrait connaître le nombre de demandes oubliées par mois et ce que vaut une demande perdue. Ces deux chiffres sont les premiers à relever pendant le pilote.
 
 ## Risques
@@ -84,7 +117,7 @@ Registre unique des risques du projet. Le niveau combine la probabilité et l'im
 | Perte de la phrase des sauvegardes, ou du PC qui la contient | Faible | Fort | Moyen | Copie scellée chez un tiers ; disque chiffré |
 | Code produit avec l'IA, maintenu par une seule personne | Moyenne | Moyen | Moyen | Carnet d'usage de l'IA, tests automatiques à chaque fusion, architecture écrite |
 | Les offres gratuites coupent le service, ou changent de conditions | Moyenne | Moyen | Moyen | Limites documentées ; offres payantes en vraie production |
-| Le workflow N8N et l'application restent séparés | Certaine | Moyen | Moyen | Relier le workflow à l'application |
+| Le workflow N8N et l'application restent séparés en production | Certaine | Moyen | Moyen | Lien construit et essayé en local le 07/12/2026 ; reste à créer le secret en production et à refaire l'essai |
 | L'agent IA invente une réponse, ou se laisse manipuler par un message | Faible | Moyen | Faible | Réponses limitées aux extraits trouvés, source citée, validation humaine avant toute transmission |
 | Le coût des modèles IA dérive | Faible | Faible | Faible | Plafonds de tokens ; limite mensuelle à fixer chez le fournisseur |
 
@@ -108,7 +141,7 @@ Ces points sont des critères de recette atteints, pas des objectifs à venir.
 |---|---|
 | Accès interdits qui réussissent (SM-4) | 0 accès accordé à tort dans les tests. 8 exécutions sur `main` ont été rouges entre le 03/11 et le 10/11 : 2 pour le réglage de la recherche de secrets, 1 pour les migrations, 5 pour des tests instables, corrigés le 10/11. Deux tests de refus d'accès ont échoué par délai dépassé, pas parce qu'un accès a été accordé ([plan de tests](qualite/plan-de-tests.md#les-8-exécutions-rouges-sur-main)) |
 | Retour arrière joué pour de vrai (SM-5) | ✅ Le 06/11, en production |
-| Restauration jouée pour de vrai (SM-5) | ✅ Le 10/11 (6 demandes sur 6) et le 07/12 (2 sur 2) dans une base de test. ❌ Pas encore dans un nouveau projet de production |
+| Restauration jouée pour de vrai (SM-5) | ✅ Le 10/11 (6 demandes sur 6) et le 07/12 (2 sur 2) dans une base de test ; le 07/12 à la main sur le poste du responsable technique. ❌ Pas encore dans un nouveau projet de production |
 | Sauvegardes quotidiennes | 32 exécutions planifiées sans échec du 05/11 au 07/12 ; 32 jours couverts sur 33 ; écart maximal de 31 h 30 |
 | Scénarios de test de l'agent | 13 sur 13, écrits par le porteur du projet |
 | Réponses inventées sur les 3 scénarios « réponse absente », « hors périmètre », « manipulation » | 0 |
@@ -164,7 +197,7 @@ L'ordre suit une règle : rien de réel n'entre dans l'application avant que la 
 
 | Étape | Contenu | Charge estimée | Critère pour dire « fait » |
 |---|---|---|---|
-| 1. Tests utilisateurs | 3 testeurs, données fictives ; mesure de SM-1, SM-2 et SM-3 | Une demi-journée | Compte rendu avec les trois mesures et les ajustements décidés |
+| 1. Tests utilisateurs | 1 à 3 testeurs, données fictives ; mesure de SM-1, SM-2 et SM-3 | Une demi-journée | Compte rendu avec les trois mesures et les ajustements décidés |
 | 2. Continuité prouvée | Restauration réelle ; exercice de panne ; suppléant nommé ; copie scellée de la phrase ; alerte de sauvegarde et sonde de disponibilité hébergées ailleurs que sur GitHub | 2 jours | Deux procès-verbaux datés ; le suppléant a déroulé une fiche |
 | 3. Conformité | Nettoyage nocturne `purger_technique` ; suppression étendue aux demandes non traitées ; page d'information ; accords des sous-traitants relus | 3 jours | Tous les écarts du registre RGPD sont levés |
 | 4. Double authentification | MFA vérifiée sur les comptes techniques ; TOTP pour les administrateurs de l'application | 1 jour | Un administrateur n'entre plus avec son seul mot de passe |
