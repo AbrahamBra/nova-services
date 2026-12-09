@@ -7,7 +7,8 @@ import {
   ChoixCategorie,
   ChoixPriorite,
 } from "@/components/nova/actions-demande";
-import { BadgePriorite, BadgeStatut } from "@/components/nova/badges";
+import { AgeDemande, BadgePriorite, BadgeStatut } from "@/components/nova/badges";
+import { ageDemande } from "@/lib/delai-de-traitement";
 import { Historique } from "@/components/nova/historique";
 import { FormulaireNote, ListeNotes } from "@/components/nova/notes";
 import { BoutonReessayer } from "@/components/nova/reessayer";
@@ -141,6 +142,16 @@ function Detail({
   const responsable = demande.responsableId
     ? (demande.nomsMembres[demande.responsableId] ?? "Membre de l'équipe")
     : "Aucun";
+  // Âge en jours ouvrés et « En retard » (lib/delai-de-traitement.ts) : rien
+  // pour une demande traitée. Calculé au rendu, côté serveur.
+  const age = ageDemande(
+    {
+      statut: demande.statut,
+      creeLe: demande.creeLe,
+      sansResponsable: demande.responsableId === null,
+    },
+    new Date(),
+  );
 
   return (
     <>
@@ -155,6 +166,7 @@ function Detail({
           <span>
             Reçue le {formaterDateHeure(demande.creeLe)} via {LIBELLES_CANAL[demande.canal]}
           </span>
+          {age ? <AgeDemande age={age} /> : null}
         </div>
       </header>
 

@@ -204,9 +204,17 @@ test.describe("liste des demandes", () => {
     await expect(l1.locator('[data-statut="en_cours"]')).toHaveText("En cours");
     await expect(l1.locator('[data-priorite="haute"]')).toHaveText("Haute");
     await expect(l1.locator("td").last()).toHaveText(compte.nom);
-    await expect(l1.locator("td").nth(1)).toHaveText(/^\d{2}\/\d{2}\/\d{4} à \d{2}:\d{2}$/);
+    // Cellule « Date » : la date, puis l'âge en jours ouvrés (demande non
+    // traitée). Les demandes de ce test sont datées dans le futur : jamais
+    // « En retard ».
+    const celluleDate = l1.locator("td").nth(1);
+    await expect(celluleDate.locator("[data-date]")).toHaveText(/^\d{2}\/\d{2}\/\d{4} à \d{2}:\d{2}$/);
+    await expect(celluleDate.locator("[data-age]")).toContainText(/^\d+ j ouvrés?/);
+    await expect(l1.locator("[data-retard]")).toHaveCount(0);
 
     await allerA(page, positions.get(traitee.reference));
+    // Demande traitée : pas d'âge.
+    await expect(ligne(page, traitee).locator("[data-age]")).toHaveCount(0);
     await expect(ligne(page, traitee).locator('[data-statut="traitee"]')).toHaveText("Traitée");
     await expect(ligne(page, traitee).locator('[data-priorite="basse"]')).toHaveText("Basse");
     await allerA(page, positions.get(nouvelle.reference));
