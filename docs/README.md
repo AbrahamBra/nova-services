@@ -17,12 +17,14 @@ Fiches courtes pour faire fonctionner l'application, aider l'équipe et répondr
 | [registre-rgpd.md](registre-rgpd.md) | Registre des traitements : finalités, bases légales, sous-traitants, durées, écarts connus, registre des violations. |
 | [exploitation/continuite.md](exploitation/continuite.md) | Politique de sauvegarde, objectifs de reprise (RPO, RTO), plan de reprise et de continuité, essais réalisés. |
 | [business-case.md](business-case.md) | Coûts, bénéfices, risques, objectifs (OKR) et roadmap. |
+| [reponse-au-sujet.md](reponse-au-sujet.md) | Les 24 exigences du sujet de la formation, chacune avec ce qui y répond et sa preuve. |
 | [synthese-jury.md](synthese-jury.md) | Une page par bloc : ce qui est prouvé, la preuve, ce qui manque, la suite. |
 | [exemples-usage-ia.md](exemples-usage-ia.md) | Dix erreurs de l'IA, et comment chacune a été vue et corrigée. |
 | [avant-la-soutenance.md](avant-la-soutenance.md) | Les six actions qui restent à faire, pas à pas. |
 | [tests-utilisateurs-feuille.md](tests-utilisateurs-feuille.md) | La feuille de l'observateur pour les tests utilisateurs. |
-| [fiche-orale.md](fiche-orale.md) | Quoi dire sur chaque diapositive : phrase, chiffre, limite, question probable. |
-| [deroule-soutenance.md](deroule-soutenance.md) | Le minutage de l'oral, en 30 et en 45 minutes. |
+| [fiches-de-revision.md](fiches-de-revision.md) | Le projet en neuf chantiers : l'idée, les phrases à savoir redire, les chiffres, la limite et le piège de chacun. |
+| [fiche-orale.md](fiche-orale.md) | Quoi dire sur chacune des 19 diapositives montrées, et sur les 5 gardées en réserve. |
+| [deroule-soutenance.md](deroule-soutenance.md) | Le minutage des 30 minutes d'oral : 25 min 30 prévues, application montrée à 3 min 45. |
 | [questions-jury.md](questions-jury.md) | Vingt-deux questions difficiles, avec une réponse courte et sa preuve. |
 | [tests-utilisateurs.md](tests-utilisateurs.md) | Protocole des tests utilisateurs et compte rendu à remplir. |
 | [parcours-ecrans.md](parcours-ecrans.md) | Les trois parcours clés, écran par écran, avec captures ; relecture des scénarios avant les séances. |

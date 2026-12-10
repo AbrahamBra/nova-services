@@ -8,6 +8,8 @@ Légende : ✅ en place et prouvé · 🟠 en place en partie, la limite est éc
 
 Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont pas été réécrits. Quand ils diffèrent des documents d'exploitation, ces derniers font foi. Exemple : le PRD annonce un hébergement à Paris ; la base est en Irlande et le serveur du site aux États-Unis ([registre RGPD](registre-rgpd.md)).
 
+**Le sujet d'abord** : [reponse-au-sujet.md](reponse-au-sujet.md) met les 24 exigences du sujet de la formation en face de leur preuve (23 tenues, 1 en partie).
+
 **Pour lire vite** : [synthese-jury.md](synthese-jury.md) donne, pour chaque bloc, ce qui est prouvé, la preuve, ce qui manque et la suite. [exemples-usage-ia.md](exemples-usage-ia.md) montre dix erreurs de l'IA et comment elles ont été vues.
 
 ## Livrables par bloc
@@ -81,4 +83,4 @@ Les documents de cadrage (PRD, architecture, UX) datent du 03/11/2026 et n'ont p
 
 Six actions, pas à pas, avec le document à mettre à jour après chacune : [avant-la-soutenance.md](avant-la-soutenance.md).
 
-Le minutage de l'oral, en 30 et en 45 minutes : [deroule-soutenance.md](deroule-soutenance.md). Quoi dire sur chaque diapositive : [fiche-orale.md](fiche-orale.md).
+Le minutage des 30 minutes d'oral : [deroule-soutenance.md](deroule-soutenance.md). Quoi dire sur chaque diapositive : [fiche-orale.md](fiche-orale.md). Le projet résumé en neuf chantiers, pour réviser : [fiches-de-revision.md](fiches-de-revision.md).

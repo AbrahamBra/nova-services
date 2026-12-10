@@ -81,8 +81,8 @@ La tâche « Restauration de test », prévue chaque mois, a été relancée le 
 
 ## 6. Répétition et plan de secours
 
-- [ ] Demander à l'école la durée exacte de l'oral, et si les questions sont comptées dedans.
-- [ ] Répéter la présentation entière avec un chronomètre, en suivant le [déroulé minuté](deroule-soutenance.md) : il existe en 30 et en 45 minutes, démonstrations comprises.
+- [x] Durée confirmée le 09/12/2026 : 30 minutes d'oral, puis 30 minutes de questions.
+- [ ] Répéter la présentation entière avec un chronomètre, en suivant le [déroulé minuté](deroule-soutenance.md) : 25 min 30 prévues sur 30, démonstrations comprises. Répéter à voix haute les quatre idées des [fiches de révision](fiches-de-revision.md).
 - [ ] Répéter les trois démonstrations dans l'ordre : l'application, le workflow N8N, l'agent.
 - [ ] **Enregistrer une vidéo de chaque démonstration.** N8N tourne sur un PC : si le réseau, Docker ou un service extérieur lâche pendant la soutenance, la vidéo remplace la démonstration.
 - [ ] Préparer avant d'entrer : N8N lancé, les onglets ouverts, une demande déjà déposée, le compte de démonstration connecté.
