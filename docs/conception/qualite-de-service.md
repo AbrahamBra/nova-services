@@ -21,7 +21,7 @@ Les exigences viennent du [PRD](../../_bmad-output/planning-artifacts/prds/prd-c
 | **NFR-7** : rapidité de la liste | Moins de 2 secondes avec 2 000 demandes fictives | ✅ **Mesuré** | Pire lecture : **438 ms**. Les autres : entre 127 et 177 ms. Preuve : [carnet d'usage de l'IA](../carnet-ia.md), ligne de la story 2.5 ; script `scripts/mesure-liste.ts` |
 | **SM-1** : dépôt d'une demande | Moins de 2 minutes, pour 2 testeurs sur 3 | ❌ **Non mesuré** | Le protocole est écrit dans [tests-utilisateurs.md](../tests-utilisateurs.md). Les séances n'ont pas eu lieu |
 | **SM-3** : retrouver une demande parmi 50 | Moins de 30 secondes | ❌ **Non mesuré** | Même protocole, mêmes séances à faire |
-| **OPS-1** : une erreur provoquée apparaît dans l'outil de suivi | Moins de 5 minutes | ⚠️ **Constaté, délai non noté** | Le 04/11/2026, en développement : erreur de test arrivée dans Sentry, email d'alerte reçu ([carnet](../carnet-ia.md), story 3.3). Le délai n'est pas écrit. Le dépôt ne contient pas de trace du même essai en production |
+| **OPS-1** : une erreur provoquée apparaît dans l'outil de suivi | Moins de 5 minutes | ✅ **Mesuré** | Le 10/11/2026, en production : erreur de test reçue en moins d'une minute ([carnet](../carnet-ia.md), incident 58). Le 04/11/2026, en développement : erreur et email d'alerte reçus |
 | Retour à la version précédente | 15 minutes après la décision | ✅ **Mesuré** | Moins d'une minute après le clic, vérification complète en 8 minutes, le 06/11/2026 ([continuite.md](../exploitation/continuite.md#objectifs-de-reprise)) |
 | Reprise après perte de la base | 1 jour ouvré | 🟠 **Mesuré en partie** | Déchiffrer et restaurer à la main : 3 minutes le 07/12/2026, sur 2 demandes. Création du projet et bascule du site : jamais jouées ([continuite.md](../exploitation/continuite.md#objectifs-de-reprise)) |
 
@@ -99,7 +99,7 @@ Le serveur écrit aussi des traces courtes dans sa console (codes seulement, jam
 
 | Fait | Date | Preuve |
 |---|---|---|
-| Une erreur de test arrive dans Sentry, sans utilisateur ni adresse IP, et déclenche un email | 04/11/2026, en développement | [Carnet](../carnet-ia.md), story 3.3 |
+| Une erreur de test arrive dans Sentry, sans utilisateur ni adresse IP, et déclenche un email | 04/11/2026, en développement ; 10/11/2026, en production (réception de l'email non notée) | [Carnet](../carnet-ia.md), story 3.3 et incident 58 |
 | Une erreur de l'agent déclenche une alerte Telegram | 16/11/2026 | [Plan de tests de l'agent](../../n8n/agent/plan-de-tests.md), test n° 12 |
 | La sauvegarde planifiée a tourné 32 fois sans échec, avec un écart maximal de 31 h 30 | Du 05/11 au 07/12/2026 | [continuite.md](../exploitation/continuite.md#politique-de-sauvegarde) |
 
@@ -175,7 +175,7 @@ La résilience est la capacité à continuer de rendre le service quand une dép
 | Validation refusée : rien n'est envoyé | ✅ Test n° 9 |
 | Retour à la version précédente | ✅ Essai réel du 06/11/2026 |
 | Restauration dans une base de test | ✅ Essais du 10/11 et du 07/12/2026 |
-| **Exercice de panne simulée** de l'application | ❌ Pas encore fait ([indisponibilite.md](../exploitation/indisponibilite.md#exercice-de-panne-simulée)) |
+| **Exercice de panne simulée** de l'application | 🟠 Fiche déroulée le 10/11/2026 par l'assistant IA ; pas encore par une autre personne ([compte rendu](../exploitation/indisponibilite.md#exercice-de-panne-simulée)) |
 | **Panne de Supabase, de Netlify ou de Telegram** | ❌ Jamais provoquée ni simulée |
 
 ## Limites des offres
@@ -231,7 +231,7 @@ Ces mesures sont couvertes par les tests automatiques de l'application (dossiers
 | Le workflow survit à une panne du modèle | ✅ En place et observé |
 | L'agent survit à une panne du modèle | ❌ Non : message technique brut pour le client |
 | Le workflow survit à une panne de Google Sheets | ❌ Non : la demande n'est pas enregistrée |
-| Exercice de panne simulée | ❌ Pas encore fait |
+| Exercice de panne simulée | 🟠 Déroulé une fois par l'assistant IA, pas par une autre personne |
 
 ## Revue
 

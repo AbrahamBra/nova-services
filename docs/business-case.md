@@ -200,7 +200,7 @@ L'ordre suit une règle : rien de réel n'entre dans l'application avant que la 
 | Étape | Contenu | Charge estimée | Critère pour dire « fait » |
 |---|---|---|---|
 | 1. Tests utilisateurs | 1 à 3 testeurs, données fictives ; mesure de SM-1, SM-2 et SM-3 | Une demi-journée | Compte rendu avec les trois mesures et les ajustements décidés |
-| 2. Continuité prouvée | Restauration réelle ; exercice de panne ; suppléant nommé ; copie scellée de la phrase ; alerte de sauvegarde et sonde de disponibilité hébergées ailleurs que sur GitHub | 2 jours | Deux procès-verbaux datés ; le suppléant a déroulé une fiche |
+| 2. Continuité prouvée | Restauration réelle ; exercice de panne par une autre personne ; suppléant nommé ; copie scellée de la phrase ; alerte de sauvegarde et sonde de disponibilité hébergées ailleurs que sur GitHub | 2 jours | Deux procès-verbaux datés ; le suppléant a déroulé une fiche |
 | 3. Conformité | Nettoyage nocturne `purger_technique` ; suppression étendue aux demandes non traitées ; page d'information ; accords des sous-traitants relus | 3 jours | Tous les écarts du registre RGPD sont levés |
 | 4. Double authentification | MFA vérifiée sur les comptes techniques ; TOTP pour les administrateurs de l'application | 1 jour | Un administrateur n'entre plus avec son seul mot de passe |
 | 5. Pilote réel | 4 semaines avec une équipe ; relevé des OKR | 4 semaines | Les résultats clés des objectifs 1 et 2 sont mesurés |

@@ -126,7 +126,7 @@ Les images à garder pour tout l'oral :
 
 **Les chiffres.** Sauvegardes gardées 30 jours. Perte maximale acceptée : 48 heures. Remise en marche : 15 minutes pour une mauvaise version, 1 jour ouvré pour une base perdue (non mesuré en entier).
 
-**La limite.** Une seule personne détient les accès et la phrase secrète. L'exercice de panne n'a pas été joué.
+**La limite.** Une seule personne détient les accès et la phrase secrète. La fiche de panne a été déroulée une fois, le 10 novembre, par l'assistant IA ; personne d'autre que moi ne l'a encore suivie seul.
 
 **Le piège.** Oublier ce que fait l'équipe pendant la panne. La phrase complète :
 

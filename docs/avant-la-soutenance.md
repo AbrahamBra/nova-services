@@ -61,7 +61,7 @@ Si une réponse est fausse, l'écrire telle quelle. Un 12 sur 13 expliqué vaut 
 - [ ] Supprimer le projet d'essai à la fin.
 - [ ] Écrire le procès-verbal dans [restauration.md](exploitation/restauration.md#restauration-réelle-en-production) : date, sauvegarde utilisée, durée de chaque étape, durée totale, écarts avec la procédure.
 
-**Exercice de panne.** La fiche est dans [indisponibilite.md](exploitation/indisponibilite.md#exercice-de-panne-simulée).
+**Exercice de panne, par une autre personne.** L'assistant IA a déroulé la [fiche](exploitation/indisponibilite.md#exercice-de-panne-simulée) le 10/11/2026. Il reste à la faire suivre par quelqu'un d'autre.
 
 - [ ] Donner la fiche à une autre personne, sans explication. Annoncer : « l'application ne répond plus ».
 - [ ] Observer : trouve-t-elle quoi faire, qui prévenir, comment noter les demandes ? Noter chaque hésitation.
@@ -75,14 +75,14 @@ La tâche « Restauration de test », prévue chaque mois, a été relancée le 
 ## 5. Ménage en production
 
 - [ ] Effacer les demandes de contrôle restées en production, par l'écran d'effacement (écart noté dans le [registre RGPD](registre-rgpd.md#écarts-connus-à-corriger)).
-- [ ] Provoquer l'erreur de test depuis la production (page `/equipe/admin/test-erreur`, voir [deploiement.md](exploitation/deploiement.md)) et vérifier qu'elle arrive dans l'outil de suivi des erreurs. Noter la date et le délai dans [tableau-de-bord.md](exploitation/tableau-de-bord.md).
+- [x] Erreur de test provoquée depuis la production : fait le 10/11/2026, reçue en moins d'une minute ([tableau-de-bord.md](exploitation/tableau-de-bord.md)).
 - [ ] Regarder dans l'hébergeur du site que les dernières constructions marquées `[skip netlify]` sont bien « Skipped », et relever le compteur de crédits.
 - [ ] Ouvrir sur GitHub les documents de `docs/conception/` et vérifier que chaque diagramme s'affiche.
 
 ## 6. Répétition et plan de secours
 
 - [x] Durée confirmée le 09/12/2026 : 30 minutes d'oral, puis 30 minutes de questions.
-- [ ] Répéter la présentation entière avec un chronomètre, en suivant le [déroulé minuté](deroule-soutenance.md) : 25 min 30 prévues sur 30, démonstrations comprises. Répéter à voix haute les quatre idées des [fiches de révision](fiches-de-revision.md).
+- [ ] Répéter la présentation entière avec un chronomètre, en suivant le [déroulé minuté](deroule-soutenance.md) : 26 minutes prévues sur 30, démonstrations comprises. Répéter à voix haute les quatre idées des [fiches de révision](fiches-de-revision.md).
 - [ ] Répéter les trois démonstrations dans l'ordre : l'application, le workflow N8N, l'agent.
 - [ ] **Enregistrer une vidéo de chaque démonstration.** N8N tourne sur un PC : si le réseau, Docker ou un service extérieur lâche pendant la soutenance, la vidéo remplace la démonstration.
 - [ ] Préparer avant d'entrer : N8N lancé, les onglets ouverts, une demande déjà déposée, le compte de démonstration connecté.

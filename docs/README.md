@@ -23,8 +23,8 @@ Fiches courtes pour faire fonctionner l'application, aider l'équipe et répondr
 | [avant-la-soutenance.md](avant-la-soutenance.md) | Les six actions qui restent à faire, pas à pas. |
 | [tests-utilisateurs-feuille.md](tests-utilisateurs-feuille.md) | La feuille de l'observateur pour les tests utilisateurs. |
 | [fiches-de-revision.md](fiches-de-revision.md) | Le projet en neuf chantiers : l'idée, les phrases à savoir redire, les chiffres, la limite et le piège de chacun. |
-| [fiche-orale.md](fiche-orale.md) | Quoi dire sur chacune des 19 diapositives montrées, et sur les 5 gardées en réserve. |
-| [deroule-soutenance.md](deroule-soutenance.md) | Le minutage des 30 minutes d'oral : 25 min 30 prévues, application montrée à 3 min 45. |
+| [fiche-orale.md](fiche-orale.md) | Quoi dire sur chacune des 20 diapositives montrées, et sur les 4 gardées en réserve. |
+| [deroule-soutenance.md](deroule-soutenance.md) | Le minutage des 30 minutes d'oral : 26 minutes prévues, application montrée à 4 min 15. |
 | [questions-jury.md](questions-jury.md) | Vingt-deux questions difficiles, avec une réponse courte et sa preuve. |
 | [tests-utilisateurs.md](tests-utilisateurs.md) | Protocole des tests utilisateurs et compte rendu à remplir. |
 | [parcours-ecrans.md](parcours-ecrans.md) | Les trois parcours clés, écran par écran, avec captures ; relecture des scénarios avant les séances. |

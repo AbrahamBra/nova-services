@@ -45,7 +45,7 @@ Ajouts permis par le sujet (« vous pouvez ajouter d'autres fonctionnalités »)
 |---|---|---|---|---|
 | 20 | Un dispositif simple pour consulter les erreurs et les événements importants | Les erreurs imprévues arrivent dans un outil de suivi (Sentry) ; les actions d'administration et les connexions bloquées sont dans le journal de l'application | [Tableau de bord d'exploitation](exploitation/tableau-de-bord.md) ; stories 3.3 et 5.1 | ✅ |
 | 21 | Sauvegarder les données, avec une procédure de restauration | Une sauvegarde chiffrée par jour ; procédure écrite ; deux restaurations de test réussies et une restauration à la main | [Continuité](exploitation/continuite.md) ; [restauration](exploitation/restauration.md) | ✅ |
-| 22 | Prévoir les actions en cas d'indisponibilité | Une fiche pas à pas. L'exercice de panne n'a pas encore été joué | [Indisponibilité](exploitation/indisponibilite.md) | ✅ |
+| 22 | Prévoir les actions en cas d'indisponibilité | Une fiche pas à pas, déroulée une fois le 10/11/2026 par l'assistant IA. Aucune autre personne ne l'a encore suivie seule | [Indisponibilité](exploitation/indisponibilite.md) | ✅ |
 | 23 | Organiser le support en deux niveaux | Un premier niveau (administrateur) et un second (responsable technique), avec ce que chacun traite | [Support](support.md) | ✅ |
 | 24 | Présenter les mesures d'accès, de sécurité et de protection des données | Quatre documents | [Matrice des droits](matrice-des-droits.md) ; [sécurité](securite.md) ; [protection des données](protection-des-donnees.md) ; [registre RGPD](registre-rgpd.md) | ✅ |
 
