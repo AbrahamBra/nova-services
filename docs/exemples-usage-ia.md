@@ -6,7 +6,7 @@ Le code de l'application a été écrit avec une IA. Ce document répond à une 
 
 1. **Spécifier.** Une story, ses critères d'acceptation, les règles d'architecture à respecter.
 2. **Générer.** L'IA écrit le code et les tests de la story, sur une branche.
-3. **Vérifier.** Les tests automatiques, un essai à l'écran par le porteur du projet, puis une relecture critique par une autre IA qui ne connaît pas le raisonnement de la première.
+3. **Vérifier.** Les tests automatiques, un essai à l'écran, puis une relecture critique par une autre IA qui ne connaît pas le raisonnement de la première. L'essai à l'écran a été fait par le porteur du projet sur les premières stories et la mise en ligne ; pour au moins 18 stories sur 32, il l'a confié à l'IA, qui a joué les critères dans un navigateur avec un compte de test ([carnet](carnet-ia.md)).
 4. **Trier.** Chaque remarque de relecture est corrigée, reportée par écrit, ou écartée après vérification.
 5. **Noter.** Ce que l'IA a produit, ce qui a été vérifié, ce qui a été corrigé.
 

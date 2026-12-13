@@ -6,7 +6,7 @@ Après chaque action, le document à mettre à jour est indiqué. Une action fai
 
 | N° | Action | Durée | Livrable concerné |
 |---|---|---|---|
-| 1 | Trois tests utilisateurs | 2 à 3 h | Bloc 1 : compte rendu de tests |
+| 1 | Tests utilisateurs : trois personnes visées, une au minimum | 2 à 3 h | Bloc 1 : compte rendu de tests |
 | 2 | Double authentification des comptes techniques | 15 à 30 min | Bloc 4 : sécurité d'accès |
 | 3 | Agent : réimporter, rejouer, chronométrer (fait en partie le 07/12) | 1 h | Bloc 7 : évaluation et garde-fous |
 | 4 | Restauration réelle et exercice de panne | Une demi-journée | Bloc 4 : continuité testée |
@@ -17,7 +17,7 @@ Après chaque action, le document à mettre à jour est indiqué. Une action fai
 
 Le protocole complet est dans [tests-utilisateurs.md](tests-utilisateurs.md). La feuille à remplir pendant chaque séance, avec le message pour trouver des testeurs, est dans [tests-utilisateurs-feuille.md](tests-utilisateurs-feuille.md).
 
-- [ ] Trouver 3 personnes qui n'ont pas participé au projet. 20 minutes chacune.
+- [ ] Trouver 3 personnes qui n'ont pas participé au projet (une au minimum, si trois ne sont pas possibles). 20 minutes chacune.
 - [ ] Préparer l'environnement de développement : `npm run donnees:remplir`, un compte « collaborateur » de test, la demande de « M. Dupont-Aïdi » présente dans la liste.
 - [ ] Dérouler les 4 scénarios. Lire la consigne, puis se taire. Chronométrer les scénarios 1 et 3.
 - [ ] Poser les trois questions de fin.
@@ -61,7 +61,7 @@ Si une réponse est fausse, l'écrire telle quelle. Un 12 sur 13 expliqué vaut 
 - [ ] Supprimer le projet d'essai à la fin.
 - [ ] Écrire le procès-verbal dans [restauration.md](exploitation/restauration.md#restauration-réelle-en-production) : date, sauvegarde utilisée, durée de chaque étape, durée totale, écarts avec la procédure.
 
-**Exercice de panne.** La fiche est dans [indisponibilite.md](exploitation/indisponibilite.md#exercice-de-panne-simulée).
+**Exercice de panne, par une autre personne.** L'assistant IA a déroulé la [fiche](exploitation/indisponibilite.md#exercice-de-panne-simulée) le 10/11/2026. Il reste à la faire suivre par quelqu'un d'autre.
 
 - [ ] Donner la fiche à une autre personne, sans explication. Annoncer : « l'application ne répond plus ».
 - [ ] Observer : trouve-t-elle quoi faire, qui prévenir, comment noter les demandes ? Noter chaque hésitation.
@@ -75,14 +75,14 @@ La tâche « Restauration de test », prévue chaque mois, a été relancée le 
 ## 5. Ménage en production
 
 - [ ] Effacer les demandes de contrôle restées en production, par l'écran d'effacement (écart noté dans le [registre RGPD](registre-rgpd.md#écarts-connus-à-corriger)).
-- [ ] Provoquer l'erreur de test depuis la production (page `/equipe/admin/test-erreur`, voir [deploiement.md](exploitation/deploiement.md)) et vérifier qu'elle arrive dans l'outil de suivi des erreurs. Noter la date et le délai dans [tableau-de-bord.md](exploitation/tableau-de-bord.md).
+- [x] Erreur de test provoquée depuis la production : fait le 10/11/2026, reçue en moins d'une minute ([tableau-de-bord.md](exploitation/tableau-de-bord.md)).
 - [ ] Regarder dans l'hébergeur du site que les dernières constructions marquées `[skip netlify]` sont bien « Skipped », et relever le compteur de crédits.
 - [ ] Ouvrir sur GitHub les documents de `docs/conception/` et vérifier que chaque diagramme s'affiche.
 
 ## 6. Répétition et plan de secours
 
-- [ ] Demander à l'école la durée exacte de l'oral, et si les questions sont comptées dedans.
-- [ ] Répéter la présentation entière avec un chronomètre, en suivant le [déroulé minuté](deroule-soutenance.md) : il existe en 30 et en 45 minutes, démonstrations comprises.
+- [x] Durée confirmée le 09/12/2026 : 30 minutes d'oral, puis 30 minutes de questions.
+- [ ] Répéter la présentation entière avec un chronomètre, en suivant le [déroulé minuté](deroule-soutenance.md) : 26 minutes prévues sur 30, démonstrations comprises. Répéter à voix haute les quatre idées des [fiches de révision](fiches-de-revision.md).
 - [ ] Répéter les trois démonstrations dans l'ordre : l'application, le workflow N8N, l'agent.
 - [ ] **Enregistrer une vidéo de chaque démonstration.** N8N tourne sur un PC : si le réseau, Docker ou un service extérieur lâche pendant la soutenance, la vidéo remplace la démonstration.
 - [ ] Préparer avant d'entrer : N8N lancé, les onglets ouverts, une demande déjà déposée, le compte de démonstration connecté.
@@ -103,4 +103,4 @@ La tâche « Restauration de test », prévue chaque mois, a été relancée le 
 | Maîtrisez-vous un code écrit par une IA ? | [exemples-usage-ia.md](exemples-usage-ia.md) |
 | Quelle version tourne en production ? | [compte-rendu-mise-en-production.md](exploitation/compte-rendu-mise-en-production.md) |
 | Votre business case perd de l'argent à 50 demandes par semaine | [business-case.md](business-case.md) |
-| Pourquoi ce site est-il en ligne avec 15 écarts RGPD ouverts ? | [registre-rgpd.md](registre-rgpd.md), statut de démonstrateur |
+| Pourquoi ce site est-il en ligne avec 14 écarts RGPD encore ouverts sur 16 ? | [registre-rgpd.md](registre-rgpd.md), statut de démonstrateur |
