@@ -18,7 +18,7 @@ Après chaque action, le document à mettre à jour est indiqué. Une action fai
 Le protocole complet est dans [tests-utilisateurs.md](tests-utilisateurs.md). La feuille à remplir pendant chaque séance, avec le message pour trouver des testeurs, est dans [tests-utilisateurs-feuille.md](tests-utilisateurs-feuille.md).
 
 - [ ] Trouver 3 personnes qui n'ont pas participé au projet (une au minimum, si trois ne sont pas possibles). 20 minutes chacune.
-- [ ] Préparer l'environnement de développement : `npm run donnees:remplir`, un compte « collaborateur » de test, la demande de « M. Dupont-Aïdi » présente dans la liste.
+- [ ] Préparer l'environnement de développement : `npm run donnees:remplir`, un compte « collaborateur » de test, la demande de « Samira Dupont-Aïdi » présente dans la liste.
 - [ ] Dérouler les 4 scénarios. Lire la consigne, puis se taire. Chronométrer les scénarios 1 et 3.
 - [ ] Poser les trois questions de fin.
 - [ ] Remplir les tableaux « Résultats », « Observations » et « Ajustements décidés ». Écrire la date des séances et retirer la phrase « les tests ne sont pas encore faits ».

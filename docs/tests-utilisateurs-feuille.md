@@ -4,9 +4,9 @@ Une feuille par testeur. Le protocole complet est dans [tests-utilisateurs.md](t
 
 ## Avant la séance (10 minutes, une seule fois)
 
-- [ ] Remplir la base de développement : `npm run donnees:remplir`. Vérifier que la demande de « M. Dupont-Aïdi » est dans la liste, et qu'il y a environ 50 demandes.
+- [ ] Remplir la base de développement : `npm run donnees:remplir`. Vérifier que la demande de « Samira Dupont-Aïdi » est dans la liste, et qu'il y a environ 50 demandes.
 - [ ] Vérifier que le compte de test « collaborateur » se connecte.
-- [ ] Ouvrir l'adresse de test sur le PC et sur un téléphone : `https://deploy-preview-26--nova-services-abraham.netlify.app`. Cette adresse utilise la base de développement, jamais la production. Netlify la protège : elle répond « 401 » tant qu'on ne s'est pas identifié. L'observateur la déverrouille lui-même sur le téléphone et sur le PC avant de les confier au testeur, sans jamais donner son mot de passe. Si le téléphone ne peut pas être déverrouillé, le scénario 1 se joue sur le PC, fenêtre réduite à la largeur d'un téléphone, et cet écart est noté dans le compte rendu.
+- [ ] Ouvrir l'adresse de test sur le PC et sur un téléphone : `https://deploy-preview-32--nova-services-abraham.netlify.app`. Cette adresse utilise la base de développement, jamais la production. Netlify la protège : elle répond « 401 » tant qu'on ne s'est pas identifié. L'observateur la déverrouille lui-même sur le téléphone et sur le PC avant de les confier au testeur, sans jamais donner son mot de passe. Si le téléphone ne peut pas être déverrouillé, le scénario 1 se joue sur le PC, fenêtre réduite à la largeur d'un téléphone, et cet écart est noté dans le compte rendu.
 - [ ] Ne rien pousser sur GitHub pendant les séances : les tests automatiques utilisent la même base et peuvent en changer le contenu.
 - [ ] Préparer un chronomètre.
 
@@ -39,7 +39,7 @@ Consigne : « Vous êtes maintenant un membre de l'équipe Nova. Connectez-vous 
 
 ### Scénario 3 — Retrouver une demande parmi 50
 
-Consigne : « Un client, M. Dupont-Aïdi, vous appelle pour savoir où en est sa demande. Retrouvez-la. »
+Consigne : « Une cliente, Mme Dupont-Aïdi, vous appelle pour savoir où en est sa demande. Retrouvez-la. »
 
 | À noter | Réponse |
 |---|---|
@@ -47,9 +47,9 @@ Consigne : « Un client, M. Dupont-Aïdi, vous appelle pour savoir où en est sa
 | Moyen utilisé (recherche, filtre, défilement) | … |
 | Hésitations, erreurs, phrases dites | … |
 
-### Scénario 4 — Traiter la demande
+### Scénario 4 — Traiter sa demande
 
-Consigne : « Prenez en charge cette demande, mettez-la en priorité haute, ajoutez une note, puis marquez-la comme traitée. »
+Consigne : « Revenez à la demande que vous avez déposée, celle de l'imprimante. Prenez-la en charge, mettez-la en priorité haute, ajoutez une note, puis marquez-la comme traitée. »
 
 | À noter | Réponse |
 |---|---|
