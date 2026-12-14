@@ -126,9 +126,9 @@ Preuve : [exemples-usage-ia.md](exemples-usage-ia.md) ; [plan-de-tests.md](quali
 
 ### 20. « Pourquoi Next.js, Supabase, Netlify et N8N ? Quelles alternatives avez-vous comparées ? »
 
-« Pour l'application, je n'ai pas comparé plusieurs solutions : l'architecture a été proposée par l'IA à partir du besoin, et je l'ai validée sur deux critères, des règles de sécurité placées au plus près des données et des offres gratuites pour démarrer. Pour les briques IA, deux choix sont argumentés : une recherche par mots-clés plutôt qu'une base vectorielle, parce qu'elle est gratuite et vérifiable ; un service d'email limité à l'envoi plutôt qu'un accès complet à une boîte. »
+« Au départ, pour l'application, je n'ai pas comparé plusieurs solutions : l'architecture a été proposée par l'IA à partir du besoin, et je l'ai validée sur deux critères, des règles de sécurité placées au plus près des données et des offres gratuites pour démarrer. En décembre, j'ai fait la comparaison complète : elle confirme Supabase et N8N, et elle me fait revoir le modèle d'IA. Pour les briques IA, deux choix sont argumentés : une recherche par mots-clés plutôt qu'une base vectorielle, parce qu'elle est gratuite et vérifiable ; un service d'email limité à l'envoi plutôt qu'un accès complet à une boîte. »
 
-Preuve : [architecture](../_bmad-output/planning-artifacts/architecture/architecture-coursenia-2026-11-03/architecture.md) ; [cadrage de l'agent](../n8n/agent/cadrage.md).
+Preuve : [veille stratégique](veille-strategique.md) ; [architecture](../_bmad-output/planning-artifacts/architecture/architecture-coursenia-2026-11-03/architecture.md) ; [cadrage de l'agent](../n8n/agent/cadrage.md).
 
 ### 21. « Personne ne répond sur Telegram pendant trente minutes. Que devient le client ? »
 

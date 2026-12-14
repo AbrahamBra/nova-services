@@ -43,7 +43,7 @@ Les images à garder pour tout l'oral :
 
 **Les chiffres.** 3 statuts, 12 passages permis, 12 tableaux dans la base, 14 écrans décrits, 3 maquettes.
 
-**La limite.** Je n'ai pas comparé plusieurs solutions techniques : j'ai validé une proposition de l'IA sur deux critères, la sécurité au plus près des données et des offres gratuites.
+**La limite.** Au départ, je n'ai pas comparé plusieurs solutions techniques : j'ai validé une proposition de l'IA sur deux critères, la sécurité au plus près des données et des offres gratuites. La comparaison complète date de décembre ([veille-strategique.md](veille-strategique.md)).
 
 ## 3. La construction
 

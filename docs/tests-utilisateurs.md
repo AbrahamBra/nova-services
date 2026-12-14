@@ -35,14 +35,16 @@ Ces tests mesurent trois indicateurs du [PRD](../_bmad-output/planning-artifacts
 
 ### Scénario 3 — Retrouver une demande précise parmi 50 (SM-3)
 
-**Consigne** : « Un client, M. Dupont-Aïdi, vous appelle pour savoir où en est sa demande. Retrouvez-la. »
+**Consigne** : « Une cliente, Mme Dupont-Aïdi, vous appelle pour savoir où en est sa demande. Retrouvez-la. »
 
 - Le chronomètre démarre à la fin de la consigne. Il s'arrête quand le détail de la demande est ouvert.
 - **Cible SM-3** : moins de 30 secondes.
 
 ### Scénario 4 — Traiter une demande (parcours UJ-2, sans chronomètre)
 
-**Consigne** : « Prenez en charge cette demande, mettez-la en priorité haute, ajoutez une note, puis marquez-la comme traitée. »
+**Consigne** : « Revenez à la demande que vous avez déposée, celle de l'imprimante. Prenez-la en charge, mettez-la en priorité haute, ajoutez une note, puis marquez-la comme traitée. »
+
+- Le scénario porte sur la demande déposée au scénario 1 : elle est nouvelle et sans responsable pour chaque testeur. La première version disait « cette demande », celle de Dupont-Aïdi, que le jeu d'essai contient déjà prise en charge et en priorité haute : le scénario ne pouvait pas être joué. Corrigé le 13/12/2026, avant toute séance.
 
 - L'observateur note seulement : réussi sans aide, réussi avec hésitation, ou abandonné.
 
