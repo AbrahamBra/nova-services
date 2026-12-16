@@ -6,9 +6,9 @@ Règle : ne pas se défendre. Dire le fait, dire la limite, dire ce qui la rédu
 
 Les lignes marquées **à mettre à jour** changent dès que l'action correspondante de [avant-la-soutenance.md](avant-la-soutenance.md) est faite.
 
-## 1. « Vous n'avez montré votre application à personne. Sur quoi repose l'affirmation qu'elle répond au besoin ? »
+## 1. « Vous n'avez fait tester votre application à personne. Sur quoi repose l'affirmation qu'elle répond au besoin ? »
 
-« Sur le cahier des charges seulement, et c'est la première limite du projet. L'entreprise est fictive, mais ce n'est pas une excuse : trois personnes extérieures au projet suffisaient, et je ne l'ai pas fait à temps. Ce qui existe : quatre parcours écrits pas à pas, un protocole avec quatre scénarios et trois mesures, et une relecture des scénarios par un script, qui a donné sept points à observer. Ce que je n'ai pas : le regard d'un vrai utilisateur. »
+« Sur le cahier des charges d'abord, et c'est la première limite du projet. L'entreprise est fictive, mais ce n'est pas une excuse : trois personnes extérieures au projet suffisaient, et je ne l'ai pas fait à temps. Ce qui existe : quatre parcours écrits pas à pas, un protocole avec quatre scénarios et trois mesures, et une relecture des scénarios par un script, qui a donné sept points à observer. J'ai aussi montré l'application à quatre proches, sans la faire tester : l'un d'eux a vu qu'aucun email de confirmation n'arrivait. Et une maquette du même parcours a été testée par une personne. Ce que je n'ai pas : l'application essayée seule, par quelqu'un que j'observe. »
 
 **À mettre à jour** après les séances de tests. Preuve : [tests-utilisateurs.md](tests-utilisateurs.md).
 

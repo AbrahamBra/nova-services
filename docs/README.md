@@ -27,7 +27,7 @@ Fiches courtes pour faire fonctionner l'application, aider l'équipe et répondr
 | [fiche-orale.md](fiche-orale.md) | Quoi dire sur chacune des 27 diapositives montrées, et sur les 3 gardées en réserve. |
 | [deroule-soutenance.md](deroule-soutenance.md) | Le minutage des 30 minutes d'oral : 28 min prévues, écrans de l'application à 1 min 30, démonstration à 11 min 15. |
 | [questions-jury.md](questions-jury.md) | Vingt-deux questions difficiles, avec une réponse courte et sa preuve. |
-| [tests-utilisateurs.md](tests-utilisateurs.md) | Protocole des tests utilisateurs et compte rendu à remplir. |
+| [tests-utilisateurs.md](tests-utilisateurs.md) | Protocole des tests utilisateurs, compte rendu à remplir et premiers retours hors protocole. |
 | [parcours-ecrans.md](parcours-ecrans.md) | Les trois parcours clés, écran par écran, avec captures ; relecture des scénarios avant les séances. |
 | [droits-des-personnes.md](droits-des-personnes.md) | Fiche de l'administrateur : répondre à une demande d'accès, de rectification, d'opposition, de limitation ou d'effacement. |
 | [note-information-equipe.md](note-information-equipe.md) | Note à remettre aux membres de l'équipe sur leurs données et la traçabilité de leurs actions. |
