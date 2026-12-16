@@ -14,7 +14,7 @@ Pour chaque bloc : ce qui est prouvé, par quelle preuve, ce qui manque, et la s
 | Un business case chiffré, avec son seuil : rentable au-delà de 85 demandes par semaine | [business-case.md](business-case.md) |
 | Les données personnelles sont cartographiées, avec leur base légale | [registre-rgpd.md](registre-rgpd.md) |
 
-**Ce qui manque.** Les tests utilisateurs ne sont pas faits : le protocole est prêt ([tests-utilisateurs.md](tests-utilisateurs.md)). Les chiffres du business case sont des hypothèses, car l'entreprise est fictive. Le gain principal, les oublis évités, n'est pas chiffré.
+**Ce qui manque.** Les tests utilisateurs de l'application ne sont pas faits : le protocole est prêt ([tests-utilisateurs.md](tests-utilisateurs.md)). Il existe seulement des retours informels de quatre proches, et le test d'une maquette par une personne ([premiers retours](tests-utilisateurs.md#premiers-retours-hors-protocole)). Les chiffres du business case sont des hypothèses, car l'entreprise est fictive. Le gain principal, les oublis évités, n'est pas chiffré.
 
 **Suite.** Une à trois séances de test (trois est la cible), puis un pilote de 4 semaines pour remplacer les hypothèses par des mesures.
 

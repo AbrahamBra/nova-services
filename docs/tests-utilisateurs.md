@@ -1,6 +1,6 @@
 # Tests utilisateurs : protocole et compte rendu
 
-**État au 07/12/2026 : le protocole est prêt, les tests ne sont pas encore faits.** Les tableaux de résultats sont vides. Ils se remplissent pendant les séances.
+**État au 16/12/2026 : le protocole est prêt, ses séances sur l'application ne sont pas encore faites.** Les tableaux de résultats sont donc vides. Deux choses existent en dehors du protocole, et elles ne le remplacent pas : des retours informels sur l'application, et le test d'une maquette par une personne. Elles sont dans [Premiers retours, hors protocole](#premiers-retours-hors-protocole).
 
 Ces tests mesurent trois indicateurs du [PRD](../_bmad-output/planning-artifacts/prds/prd-coursenia-2026-11-03/prd.md) : SM-1, SM-2 et SM-3. Ils vérifient aussi que les parcours clés se font sans aide.
 
@@ -102,6 +102,37 @@ Pour chaque observation retenue : ce qui change, ou pourquoi rien ne change.
 | Observation | Décision | Fait le |
 |---|---|---|
 | | | |
+
+## Premiers retours, hors protocole
+
+Cette partie a été écrite le 16/12/2026. Elle ne compte pas dans les résultats ci-dessus, et ne vérifie aucune cible du PRD.
+
+### L'application, montrée à quatre proches
+
+Entre fin novembre et début décembre 2026, le porteur du projet a montré l'application à quatre proches, sur son téléphone, sans aller jusqu'au bout du parcours. C'est une présentation, pas un test : rien n'a été chronométré ni noté sur le moment, et ces lignes sont écrites de mémoire.
+
+| Retour | Ce qu'on en fait |
+|---|---|
+| L'application est jugée claire | Rien à conclure : l'avis vient de proches, et personne n'a été observé en autonomie |
+| Aucun email de confirmation n'arrive | Manque réel, déjà connu : l'envoi d'emails n'est pas activé sur le site en ligne. Il fait partie de l'étape « vraie production » de la [roadmap](business-case.md#roadmap) |
+| Une remarque sur le design | Le détail n'a pas été noté : elle ne peut pas être traitée |
+
+**Ce que le porteur du projet en retient** : il avait cru qu'une petite remarque ne valait pas la peine d'être notée. L'email absent montre le contraire. Pour les séances, chaque remarque est écrite tout de suite, même un détail.
+
+### Une maquette du même parcours, testée par une personne
+
+Le 14/12/2026, un collègue du porteur du projet, technicien de maintenance, a testé seul une maquette cliquable. Elle vient d'un autre exercice de la formation (projet UMARIS) et reprend un parcours proche. **Ce n'est pas l'application Nova Services**, et ce test est postérieur à sa construction : il n'a pas servi à la concevoir.
+
+| Mission | Temps | Cible de l'exercice | Résultat |
+|---|---|---|---|
+| Déposer une demande | 1 min 21 s | 2 min | Réussie |
+| Retrouver une demande | 12 s | 30 s | Réussie |
+| Voir que l'IA a choisi la catégorie, puis la corriger | 23 s | Pas de temps visé | Réussie |
+| Confier une demande oubliée | 14 s | 1 min | Réussie |
+
+Le testeur a jugé chaque mission facile et n'a signalé aucune gêne.
+
+Limites : une seule personne, sans observateur, donc des hésitations ont pu passer inaperçues ; le formulaire de la première mission parlait déjà de l'IA, ce qui a facilité la troisième.
 
 ## Limites de ces tests
 
