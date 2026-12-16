@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { BadgePriorite, BadgeStatut } from "@/components/nova/badges";
+import { AgeDemande, BadgePriorite, BadgeStatut } from "@/components/nova/badges";
+import { ageDemande } from "@/lib/delai-de-traitement";
 import type { LigneDemande } from "@/lib/demandes";
 import { LIBELLES_CANAL } from "@/lib/domaine";
 import { adresseAvecPage, type ParametresAdresse } from "@/lib/filtres";
@@ -15,6 +16,11 @@ import { formaterDateHeure } from "@/lib/format";
 // À 1 440 px avec le menu ouvert, les 9 colonnes tiennent sans défilement
 // horizontal (story 1.6) : largeurs minimales resserrées, et le nom du
 // responsable peut se couper.
+// Âge des demandes non traitées (lib/delai-de-traitement.ts) : « 3 j ouvrés »
+// et, si le délai de prise en charge est dépassé, « En retard ». Pas de
+// nouvelle colonne : sous la date dans le tableau (les deux éléments passent
+// à la ligne plutôt que d'élargir la colonne), avec les badges sur téléphone.
+// Calculé ici, côté serveur, avec la date de dépôt déjà lue : aucune requête.
 
 /**
  * Adresse du détail. Les filtres et le numéro de page de la liste sont
@@ -53,9 +59,28 @@ type Props = {
   page?: number;
   /** Nom accessible du tableau (story 2.8 : « Mes demandes en cours »). */
   libelle?: string;
+  /** Instant de référence pour l'âge des demandes (par défaut : maintenant). */
+  maintenant?: Date;
 };
 
-export function ListeDemandes({ lignes, parametres = {}, page = 1, libelle = "Demandes" }: Props) {
+/** Âge d'une ligne non traitée, ou null (demande traitée). */
+function ageLigne(ligne: LigneDemande, maintenant: Date) {
+  return ageDemande(
+    { statut: ligne.statut, creeLe: ligne.creeLe, sansResponsable: ligne.responsable === null },
+    maintenant,
+  );
+}
+
+export function ListeDemandes({
+  lignes,
+  parametres = {},
+  page = 1,
+  libelle = "Demandes",
+  maintenant = new Date(),
+}: Props) {
+  // Un seul calcul par ligne, pour le tableau et pour les cartes.
+  const avecAge = lignes.map((ligne) => ({ ligne, age: ageLigne(ligne, maintenant) }));
+
   return (
     <>
       {/* Tablette et ordinateur. */}
@@ -75,7 +100,7 @@ export function ListeDemandes({ lignes, parametres = {}, page = 1, libelle = "De
             </tr>
           </thead>
           <tbody>
-            {lignes.map((ligne) => (
+            {avecAge.map(({ ligne, age }) => (
               <tr
                 key={ligne.id}
                 data-reference={ligne.reference}
@@ -91,7 +116,10 @@ export function ListeDemandes({ lignes, parametres = {}, page = 1, libelle = "De
                   </Link>
                 </td>
                 <td className={`${CLASSE_CELLULE} whitespace-nowrap text-foreground/80`}>
-                  {formaterDateHeure(ligne.creeLe)}
+                  <span data-date className="block">
+                    {formaterDateHeure(ligne.creeLe)}
+                  </span>
+                  {age ? <AgeDemande age={age} className="mt-1" /> : null}
                 </td>
                 <td className={`${CLASSE_CELLULE} ${ORDINATEUR} min-w-36`}>
                   <span className="block font-medium break-words">{ligne.nom}</span>
@@ -123,7 +151,7 @@ export function ListeDemandes({ lignes, parametres = {}, page = 1, libelle = "De
 
       {/* Téléphone : une carte par demande. */}
       <ul className="space-y-3 sm:hidden" aria-label={libelle}>
-        {lignes.map((ligne) => (
+        {avecAge.map(({ ligne, age }) => (
           <li
             key={ligne.id}
             data-reference={ligne.reference}
@@ -142,9 +170,10 @@ export function ListeDemandes({ lignes, parametres = {}, page = 1, libelle = "De
               </span>
             </div>
             <p className="mt-1.5 font-medium break-words">{ligne.objet}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap items-center gap-2">
               <BadgeStatut statut={ligne.statut} />
               <BadgePriorite priorite={ligne.priorite} />
+              {age ? <AgeDemande age={age} /> : null}
             </div>
             <p className="mt-2 text-[13px] break-words text-muted-foreground">
               {ligne.nom}
